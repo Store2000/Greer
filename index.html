@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Avatar Studio · আলাদা ভিডিও</title>
+<title>Avatar Studio · আপলোড ও বিশ্লেষণ</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap');
 :root{--bg:#070a12;--card:#0f1625;--ink:#eaf2ff;--muted:#8ea0bb;--line:#1f2b41;--a:#3ee6c8;--b:#8b7cf6;--warn:#f87171;--ok:#34d399;--r:16px}
@@ -47,6 +47,7 @@ button:disabled{opacity:.4;cursor:default}
 .vc .s{font-size:.7rem;color:var(--muted);white-space:nowrap}
 .vc .s.done{color:var(--ok)}
 .vc .s.error{color:var(--warn)}
+.vc .s.busy{color:var(--a)}
 .vc .x{padding:2px 8px;border:0;background:none;color:var(--muted)}
 #src{display:none;margin:12px auto 0;width:auto;max-width:100%;max-height:30vh;border-radius:12px;background:#000}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px;display:none}
@@ -110,7 +111,7 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
       </div>
       <input id="customModel" type="text" placeholder="মডেলের নাম" style="display:none;margin-top:8px">
       <label for="count">প্রতি ভিডিওতে ফ্রেম (২৪–৯০)</label>
-      <input id="count" type="number" min="24" max="90" value="60">
+      <input id="count" type="number" min="24" max="90" value="40">
       <div class="sl">
         <div>হাসির তীব্রতা <b id="intVal">70%</b><input id="intensity" type="range" min="30" max="100" value="70"></div>
         <div>গতি (FPS) <b id="fpsVal">16</b><input id="fps" type="range" min="8" max="28" value="16"></div>
@@ -128,7 +129,7 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
       </div>
       <div class="blk">
         <div class="bt">২. চোখের পলক · ১টি</div>
-        <div class="note">সামনে তাকিয়ে ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রেখে খুলুন (৩–৫ সেকেন্ড)।</div>
+        <div class="note">সামনে তাকিয়ে ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রেখে খুলুন (৩–৫ সেকেন্ড)। এর জন্য বেশি ফ্রেম (কমপক্ষে ৬০) নেওয়া হয়।</div>
         <div class="drop" id="drop-blink">পলকের ভিডিও ছাড়ুন বা ক্লিক করুন</div>
         <div class="list" id="list-blink"></div>
       </div>
@@ -205,7 +206,8 @@ const PROMPT = [
   "For EACH frame return: index (same integer as its label); yaw (head turn in degrees: negative = turned left, positive = turned right, range -45 to 45); pitch (head up or down in degrees, range -30 to 30); eye_open (0 = fully closed, 1 = fully open); smile (0 = neutral mouth, 1 = big smile).",
   'Return ONLY JSON of this form: {"frames":[{"index":0,"yaw":0,"pitch":0,"eye_open":1,"smile":0}]} with exactly one entry per frame and no other text.'
 ].join("\n");
-let videos = [], selId = null, F = [], POSE = [], BLK = [], SMI = [], N = null, busy = false, anim = null;
+let videos = [], selId = null, F = [], POSE = [], BLK = [], SMI = [], N = null;
+let busy = false, cancelRun = false, curAbort = null, anim = null;
 let fps = 16, intensity = 0.7, cursor = -1, idleId = null, replayTok = null, rec = null, chunks = [];
 const uid = () => Math.random().toString(36).slice(2, 9);
 const say = (m, c = '') => { const e = $('msg'); e.textContent = m; e.className = 'msg ' + c; };
@@ -216,7 +218,8 @@ const loadImg = src => new Promise((ok, bad) => { const im = new Image(); im.onl
 const progress = p => { $('bar').classList.add('on'); $('barFill').style.width = Math.min(100, Math.max(0, p)) + '%'; };
 const hideProgress = () => { $('bar').classList.remove('on'); $('barFill').style.width = '0%'; };
 const curModel = () => $('model').value === '__custom__' ? ($('customModel').value.trim() || 'gemini-3.6-flash') : $('model').value;
-const clampN = () => Math.min(90, Math.max(24, parseInt($('count').value, 10) || 60));
+const clampN = () => Math.min(90, Math.max(24, parseInt($('count').value, 10) || 40));
+const framesFor = v => v.role === 'blink' ? Math.max(60, clampN()) : clampN();
 const poseSet = () => POSE.length ? POSE : F;
 
 /* Settings */
@@ -255,44 +258,43 @@ const setTheme = t => { document.documentElement.dataset.theme = t; localStorage
 setTheme(localStorage.getItem('as-theme') || 'dark');
 $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
 
-/* Upload: three separate slots */
+/* Upload: three slots, always open (also while analysing) */
 ROLES.forEach(role => {
   const dz = $('drop-' + role), inp = $('f-' + role);
-  dz.onclick = () => { if (!busy) inp.click(); };
+  dz.onclick = () => inp.click();
   dz.ondragover = e => e.preventDefault();
   dz.ondrop = e => { e.preventDefault(); addFiles(e.dataTransfer.files, role); };
   inp.onchange = e => addFiles(e.target.files, role);
 });
 function addFiles(list, role) {
-  if (busy) return;
   const ok = [...list].filter(f => f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(f.name));
   $('f-' + role).value = '';
   if (!ok.length) return say('ভিডিও ফাইল পাওয়া যায়নি।', 'err');
   const room = ROLE[role].max - videos.filter(v => v.role === role).length;
   if (room <= 0) return say(ROLE[role].name + ' ভিডিও সর্বোচ্চ ' + ROLE[role].max + 'টি। আগেরটি সরান।', 'err');
-  ok.slice(0, room).forEach(f => videos.push({ id: uid(), role, name: f.name, url: URL.createObjectURL(f), status: 'pending', frames: [] }));
+  ok.slice(0, room).forEach(f => videos.push({ id: uid(), role, name: f.name, url: URL.createObjectURL(f), status: 'pending', prog: 0, frames: [] }));
   renderAll();
   if (!selId) preview(videos[videos.length - 1].id);
-  say(ROLE[role].name + ' ভিডিও যোগ হয়েছে। "বিশ্লেষণ" চাপলে সব ভিডিও একসাথে যুক্ত হবে।');
+  say(ROLE[role].name + ' ভিডিও যোগ হয়েছে। ' + (busy ? 'চলমান বিশ্লেষণের পরে এটিও নেওয়া হবে।' : '"বিশ্লেষণ শুরু করুন" চাপুন।'));
 }
 function removeVideo(id) {
-  if (busy) return;
   const v = videos.find(x => x.id === id);
   if (!v) return;
+  if (v.status === 'busy') return say('এই ভিডিও এখন বিশ্লেষণ হচ্ছে। আগে "থামান" চাপুন।', 'err');
   if (v.url) URL.revokeObjectURL(v.url);
   videos = videos.filter(x => x.id !== id);
   if (selId === id) { selId = null; pv.removeAttribute('src'); pv.style.display = 'none'; }
   rebuild(); renderAll();
 }
 function renderAll() {
-  const label = { pending: 'বাকি', busy: 'চলছে…', done: 'তৈরি', error: 'ব্যর্থ' };
+  const label = { pending: 'বাকি', busy: 'চলছে', done: 'তৈরি', error: 'ব্যর্থ' };
   ROLES.forEach(role => {
     const box = $('list-' + role), mine = videos.filter(v => v.role === role);
     box.innerHTML = '';
     mine.forEach(v => {
       const d = document.createElement('div');
       d.className = 'vc' + (v.id === selId ? ' on' : '');
-      const extra = v.status === 'done' ? ' · ' + v.frames.length + ' ফ্রেম' : '';
+      const extra = v.status === 'done' ? ' · ' + v.frames.length + ' ফ্রেম' : v.status === 'busy' ? ' ' + v.prog + '%' : '';
       d.innerHTML = `<span class="n">${esc(v.name)}</span><span class="s ${v.status}">${label[v.status]}${extra}</span><button class="x" title="সরান">×</button>`;
       d.onclick = e => { if (e.target.tagName !== 'BUTTON' && v.url) preview(v.id); };
       d.querySelector('.x').onclick = () => removeVideo(v.id);
@@ -300,9 +302,9 @@ function renderAll() {
     });
     $('drop-' + role).style.display = mine.length >= ROLE[role].max ? 'none' : '';
   });
-  const todo = videos.filter(v => v.status !== 'done').length;
-  $('go').textContent = !videos.length ? 'প্রথমে ভিডিও যোগ করুন' : todo ? `বাকি ${todo}টি ভিডিও বিশ্লেষণ করুন` : 'সব ভিডিও তৈরি ✓';
-  $('go').disabled = busy || !todo;
+  const todo = videos.filter(v => v.status !== 'done').length, go = $('go');
+  if (busy) { go.textContent = 'থামান (বিশ্লেষণ বাতিল)'; go.disabled = false; }
+  else { go.textContent = !videos.length ? 'প্রথমে ভিডিও যোগ করুন' : todo ? `বাকি ${todo}টি ভিডিও বিশ্লেষণ করুন` : 'সব ভিডিও তৈরি ✓'; go.disabled = !todo; }
 }
 function preview(id) {
   const v = videos.find(x => x.id === id);
@@ -313,40 +315,23 @@ function preview(id) {
   renderAll();
 }
 
-/* Analysis: each video is sampled and sent separately */
-function seek(el, t) {
-  return new Promise((ok, bad) => {
-    if (Math.abs(el.currentTime - t) < 0.02) return ok();
-    const fail = () => { el.removeEventListener('seeked', done); bad(new Error('ফ্রেম পড়া যায়নি')); };
-    const done = () => { el.removeEventListener('error', fail); ok(); };
-    el.addEventListener('seeked', done, { once: true });
-    el.addEventListener('error', fail, { once: true });
+/* Analysis with timeouts, so nothing can wait forever */
+function seek(el, t, ms) {
+  return new Promise(ok => {
+    if (Math.abs(el.currentTime - t) < 0.02) return ok(true);
+    const done = () => { clearTimeout(timer); el.removeEventListener('seeked', done); ok(true); };
+    const timer = setTimeout(() => { el.removeEventListener('seeked', done); ok(false); }, ms);
+    el.addEventListener('seeked', done);
     el.currentTime = t;
   });
 }
 function metaOf(el, name) {
   return new Promise((ok, bad) => {
     if (el.readyState >= 1 && el.videoWidth) return ok();
-    el.onloadedmetadata = () => ok();
-    el.onerror = () => bad(new Error('ভিডিও খোলা যায়নি: ' + name));
+    const t = setTimeout(() => bad(new Error('ভিডিও লোড হতে বেশি সময় লাগছে: ' + name)), 12000);
+    el.onloadedmetadata = () => { clearTimeout(t); ok(); };
+    el.onerror = () => { clearTimeout(t); bad(new Error('ভিডিও খোলা যায়নি: ' + name)); };
   });
-}
-async function sampleVideo(v, n, report) {
-  av.src = v.url;
-  await metaOf(av, v.name);
-  const dur = av.duration;
-  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি: ' + v.name);
-  const k = Math.min(1, 448 / av.videoWidth), c = document.createElement('canvas');
-  c.width = Math.round(av.videoWidth * k);
-  c.height = Math.round(av.videoHeight * k);
-  const g = c.getContext('2d'), out = [];
-  for (let i = 0; i < n; i++) {
-    report(0.8 * i / n);
-    await seek(av, dur * (i + 0.5) / n);
-    g.drawImage(av, 0, 0, c.width, c.height);
-    out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.7) });
-  }
-  return out;
 }
 async function ask(key, model, list) {
   const parts = [{ text: PROMPT }];
@@ -354,11 +339,22 @@ async function ask(key, model, list) {
     parts.push({ text: 'Frame ' + f.index + ':' });
     parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } });
   });
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } })
-  });
+  curAbort = new AbortController();
+  const timer = setTimeout(() => curAbort.abort(), 180000);
+  let r;
+  try {
+    r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } }),
+      signal: curAbort.signal
+    });
+  } catch (e) {
+    if (cancelRun) throw new Error('বাতিল');
+    throw new Error('Gemini-তে কল যায়নি বা সময় শেষ হয়েছে (ইন্টারনেট বা key দেখুন)');
+  } finally {
+    clearTimeout(timer);
+  }
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
   const cand = d.candidates && d.candidates[0];
@@ -370,50 +366,73 @@ async function ask(key, model, list) {
     throw new Error('মডেলের উত্তর পড়া যায়নি, আবার চেষ্টা করুন');
   }
 }
-async function analyzeOne(v, n, key, model, report) {
-  const list = await sampleVideo(v, n, report);
-  report(0.85);
+async function analyzeOne(v, n, key, model) {
+  const rep = (f, t) => { v.prog = Math.round(f * 100); progress(f * 100); say(t); renderAll(); };
+  av.src = v.url;
+  await metaOf(av, v.name);
+  const dur = av.duration;
+  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি: ' + v.name);
+  const k = Math.min(1, 320 / av.videoWidth), c = document.createElement('canvas');
+  c.width = Math.round(av.videoWidth * k);
+  c.height = Math.round(av.videoHeight * k);
+  const g = c.getContext('2d'), list = [];
+  let slow = 0;
+  for (let i = 0; i < n; i++) {
+    if (cancelRun) throw new Error('বাতিল');
+    rep(0.7 * i / n, `${v.name}: ফ্রেম ${i + 1}/${n} নেওয়া হচ্ছে`);
+    if (!(await seek(av, dur * (i + 0.5) / n, 3000))) slow++;
+    if (slow > n * 0.3) throw new Error('ভিডিওর অনেক অংশ ব্রাউজার ধরতে পারছে না। ফোনের ক্যামেরায় ভিডিও ফরম্যাট H.264 (Most compatible) রেখে আবার তুলুন, অথবা ভিডিও ছোট করুন।');
+    g.drawImage(av, 0, 0, c.width, c.height);
+    list.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.6) });
+  }
+  if (cancelRun) throw new Error('বাতিল');
+  rep(0.72, `${v.name}: Gemini বিশ্লেষণ করছে`);
   const res = await ask(key, model, list);
+  rep(0.92, `${v.name}: ফল প্রস্তুত হচ্ছে`);
   const arr = Array.isArray(res) ? res : (res.frames || []);
   const by = new Map(arr.map(r => [Number(r.index), r]));
   const out = [];
-  report(0.92);
   for (const f of list) {
     const p = by.get(f.index) || {};
     out.push({ src: v.id, img: await loadImg(f.dataUrl), dataUrl: f.dataUrl, yaw: num(p.yaw, 0), pitch: num(p.pitch, 0), eye: num(p.eye_open, 1), smile: num(p.smile, 0) });
   }
-  report(1);
+  rep(1, `${v.name}: সম্পন্ন`);
   return out;
 }
-$('go').onclick = async () => {
+async function startRun() {
   const key = $('key').value.trim();
   if (!key) return say('আগে API key দিন।', 'err');
-  const todo = videos.filter(v => v.status !== 'done');
-  if (!todo.length) return;
-  busy = true; stopAnim(); cancelReplay(); setPads(false); renderAll();
-  document.querySelectorAll('.drop').forEach(d => { d.style.pointerEvents = 'none'; });
-  const model = curModel(), total = todo.length;
-  let fails = 0;
-  for (let i = 0; i < total; i++) {
-    const v = todo[i];
-    v.status = 'busy'; renderAll();
-    say(`${i + 1}/${total} বিশ্লেষণ হচ্ছে: ${ROLE[v.role].name} · ${v.name}`);
+  videos.forEach(v => { if (v.status === 'error') v.status = 'pending'; });
+  if (!videos.some(v => v.status === 'pending')) return;
+  busy = true; cancelRun = false;
+  stopAnim(); cancelReplay(); setPads(false); renderAll();
+  const model = curModel(), errs = [];
+  let okCount = 0;
+  while (!cancelRun) {
+    const v = videos.find(x => x.status === 'pending');
+    if (!v) break;
+    v.status = 'busy'; v.prog = 0; renderAll();
     try {
-      const n = v.role === 'blink' ? 90 : clampN();
-      v.frames = await analyzeOne(v, n, key, model, f => progress((i + f) / total * 100));
-      v.status = 'done';
+      v.frames = await analyzeOne(v, framesFor(v), key, model);
+      v.status = 'done'; okCount++;
     } catch (e) {
-      v.status = 'error'; fails++;
-      say('ত্রুটি (' + v.name + '): ' + e.message + (/Failed to fetch/i.test(e.message) ? ' — ইন্টারনেট বা key দেখুন' : ''), 'err');
+      if (cancelRun) v.status = 'pending';
+      else { v.status = 'error'; errs.push(v.name + ': ' + e.message); }
     }
     rebuild(); renderAll();
   }
-  busy = false;
-  document.querySelectorAll('.drop').forEach(d => { d.style.pointerEvents = ''; });
-  hideProgress(); rebuild(); renderAll(); setPads(!!F.length);
-  if (!fails) say('সব ভিডিও তৈরি। এখন স্লাইডার, ডানে/বামে, পলক ও হাসি ব্যবহার করুন।', 'ok');
-  else say(`${total - fails}টি সফল, ${fails}টি ব্যর্থ। ব্যর্থটি আবার বিশ্লেষণ করুন।`, 'err');
-};
+  busy = false; curAbort = null; hideProgress();
+  rebuild(); renderAll(); setPads(!!F.length);
+  if (cancelRun) say('বিশ্লেষণ থামানো হয়েছে। বাকিগুলো আবার "বিশ্লেষণ শুরু করুন" চাপলে চলবে।', 'err');
+  else if (!errs.length) say('সব ভিডিও তৈরি। মোট ' + F.length + ' ফ্রেম এখন ব্যবহারের জন্য প্রস্তুত।', 'ok');
+  else say(okCount + 'টি সফল। ব্যর্থ: ' + errs.join(' ; ') + ' — ব্যর্থটি নিয়ে আবার চেষ্টা করুন।', 'err');
+}
+function stopRun() {
+  cancelRun = true;
+  if (curAbort) curAbort.abort();
+  say('বিশ্লেষণ থামানো হচ্ছে…', 'err');
+}
+$('go').onclick = () => { if (busy) stopRun(); else startRun(); };
 
 /* Pool: head videos give the pose, blink and smile videos give their own actions */
 function pickNeutral(list) {
@@ -642,11 +661,11 @@ $('exJson').onclick = () => {
   a.download = 'avatar-session.json';
   a.click();
 };
-$('imJson').onclick = () => { if (!busy) $('jsonFile').click(); };
+$('imJson').onclick = () => { if (busy) say('আগে বিশ্লেষণ থামান বা শেষ হতে দিন।', 'err'); else $('jsonFile').click(); };
 $('jsonFile').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (!f) return;
+  if (!f || busy) return;
   try {
     const d = JSON.parse(await f.text()), loaded = [], cnt = {};
     for (const entry of (d.videos || [])) {
@@ -659,7 +678,7 @@ $('jsonFile').onchange = async e => {
       }
       if (!frames.length) continue;
       cnt[role] = (cnt[role] || 0) + 1;
-      loaded.push({ id, role, name: String(entry.name || 'JSON').slice(0, 60), url: '', status: 'done', frames });
+      loaded.push({ id, role, name: String(entry.name || 'JSON').slice(0, 60), url: '', status: 'done', prog: 100, frames });
     }
     if (!loaded.length) throw new Error('বৈধ কোনো ফ্রেম নেই');
     videos.forEach(v => { if (v.url) URL.revokeObjectURL(v.url); });

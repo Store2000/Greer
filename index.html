@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Avatar Studio</title>
+<title>Avatar Studio · একাধিক ভিডিও</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap');
 :root{--bg:#070a12;--card:#0f1625;--ink:#eaf2ff;--muted:#8ea0bb;--line:#1f2b41;--a:#3ee6c8;--b:#8b7cf6;--warn:#f87171;--ok:#34d399;--r:16px}
-[data-theme="light"]{--bg:#eef2f8;--card:#ffffff;--ink:#0d1b2e;--muted:#55657e;--line:#d5deea;--a:#0b8f7d;--b:#6d4bd8;--warn:#dc2626;--ok:#15803d}
+[data-theme="light"]{--bg:#eef2f8;--card:#fff;--ink:#0d1b2e;--muted:#55657e;--line:#d5deea;--a:#0b8f7d;--b:#6d4bd8;--warn:#dc2626;--ok:#15803d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Noto Sans Bengali",system-ui,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
@@ -16,8 +16,9 @@ h1{font-size:1.2rem;margin:0}
 .sub{font-size:.75rem;color:var(--a)}
 .tools{display:flex;gap:6px;flex-wrap:wrap}
 main{display:grid;grid-template-columns:320px minmax(0,1fr) 300px;gap:14px;padding:14px;max-width:1320px;margin:0 auto}
-@media (max-width:1000px){main{grid-template-columns:1fr 1fr}.right{grid-column:1/-1}}
-@media (max-width:680px){main{grid-template-columns:1fr}}
+@media (max-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.right{grid-column:1/-1}}
+@media (max-width:680px){main{grid-template-columns:minmax(0,1fr);padding:10px}body{font-size:15.5px}.card{padding:12px}}
+main>section{min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .card+.card{margin-top:14px}
 .card h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
@@ -32,28 +33,31 @@ button:disabled{opacity:.4;cursor:default}
 .primary:hover:not(:disabled){color:#03211d;filter:brightness(1.06)}
 .row{display:flex;gap:8px}
 .row>*{flex:1}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font-size:.76rem;color:var(--muted)}
+.sl input{width:100%;accent-color:var(--a)}
 .drop{border:1.5px dashed var(--a);border-radius:12px;padding:14px;text-align:center;color:var(--a);cursor:pointer;font-weight:600}
 .drop.over{background:rgba(62,230,200,.08)}
 .list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
 .vc{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
 .vc.on{border-color:var(--a)}
 .vc .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem;font-weight:600}
-.vc .s{font-size:.7rem;color:var(--muted)}
+.vc .s{font-size:.7rem;color:var(--muted);white-space:nowrap}
 .vc .s.done{color:var(--ok)}
+.vc .s.error{color:var(--warn)}
 .vc .x{padding:2px 8px;border:0;background:none;color:var(--muted)}
-#src{width:100%;max-height:200px;border-radius:10px;background:#000;display:none}
+#src{display:none;margin:0 auto;width:auto;max-width:100%;max-height:30vh;border-radius:12px;background:#000}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px;display:none}
 .bar.on{display:block}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .25s}
-.stage{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#03050a}
+.stage{text-align:center}
 canvas{display:block;width:100%}
-.badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:var(--a);font-size:.72rem;font-weight:700}
+#cv{display:inline-block;vertical-align:top;width:auto;max-width:100%;max-height:60vh;height:auto;border-radius:14px;border:1px solid var(--line)}
+#tl{width:100%;height:80px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:block;cursor:crosshair}
+.badge{display:table;margin:0 auto 8px;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--a);font-size:.72rem;font-weight:700}
 .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .pads button{padding:12px 4px;display:flex;flex-direction:column;gap:2px;align-items:center;font-size:.8rem}
 .pads button i{font-style:normal;font-size:1.2rem}
 .pads button.on{border-color:var(--a);color:var(--a);box-shadow:0 0 14px rgba(62,230,200,.25)}
-.sl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font-size:.76rem;color:var(--muted)}
-.sl input{width:100%;accent-color:var(--a)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .msg{margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--bg);color:var(--muted);font-size:.82rem;min-height:2.6em}
 .msg.ok{color:var(--ok)}
@@ -61,7 +65,6 @@ canvas{display:block;width:100%}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat div{padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.72rem;color:var(--muted)}
 .stat b{display:block;font-size:1rem;color:var(--ink)}
-#tl{width:100%;height:80px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:block;cursor:crosshair}
 .strip{display:flex;gap:5px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
 .strip img{width:46px;height:46px;object-fit:cover;border-radius:8px;border:2px solid transparent;opacity:.7;cursor:pointer;flex:0 0 auto}
 .strip img.neu{border-color:var(--a);opacity:1}
@@ -71,14 +74,14 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
 </head>
 <body>
 <header>
-  <div><h1>Avatar Studio</h1><div class="sub">ভিডিও থেকে ঘোরা · পলক · হাসি</div></div>
+  <div><h1>Avatar Studio</h1><div class="sub">একাধিক ভিডিও · একটি অ্যাভাটার · ঘোরা · পলক · হাসি</div></div>
   <div class="tools">
     <button id="rec" disabled>● Rec</button>
     <button id="exPng" disabled>PNG</button>
     <button id="exJson" disabled>JSON</button>
     <button id="imJson">JSON লোড</button>
     <input id="jsonFile" type="file" accept=".json,application/json" hidden>
-    <button id="theme" title="থিম বদলান">◐</button>
+    <button id="theme">◐</button>
   </div>
 </header>
 <main>
@@ -97,10 +100,10 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
           <option value="gemini-2.5-pro">gemini-2.5-pro</option>
           <option value="__custom__">কাস্টম মডেল…</option>
         </select>
-        <button id="fetchModels" title="আপনার key দিয়ে লাইভ মডেল তালিকা আনুন">🔄</button>
+        <button id="fetchModels" title="লাইভ মডেল তালিকা">🔄</button>
       </div>
-      <input id="customModel" type="text" placeholder="মডেলের নাম লিখুন" style="display:none;margin-top:8px">
-      <label for="count">ফ্রেম সংখ্যা (২৪–৯০)</label>
+      <input id="customModel" type="text" placeholder="মডেলের নাম" style="display:none;margin-top:8px">
+      <label for="count">প্রতি ভিডিওতে ফ্রেম (২৪–৯০)</label>
       <input id="count" type="number" min="24" max="90" value="60">
       <div class="sl">
         <div>হাসির তীব্রতা <b id="intVal">70%</b><input id="intensity" type="range" min="30" max="100" value="70"></div>
@@ -115,17 +118,17 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
       <input id="file" type="file" accept="video/*" multiple hidden>
       <div class="list" id="list"></div>
       <video id="src" controls playsinline muted></video>
-      <button class="primary" id="go" disabled>বিশ্লেষণ শুরু করুন</button>
+      <button class="primary" id="go" disabled>প্রথমে ভিডিও যোগ করুন</button>
       <div class="bar" id="bar"><i id="barFill"></i></div>
     </div>
   </section>
 
   <section>
     <div class="card">
-      <h2>অ্যাভাটার</h2>
+      <h2>অ্যাভাটার (সব ভিডিও একসাথে)</h2>
       <div class="stage">
-        <canvas id="cv" width="512" height="512"></canvas>
         <span class="badge" id="badge">—</span>
+        <canvas id="cv" width="512" height="512"></canvas>
       </div>
       <div class="pads">
         <button id="right" disabled><i>→</i>ডানে</button>
@@ -145,12 +148,12 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
     <div class="card">
       <h2>তথ্য</h2>
       <div class="stat">
-        <div>ফ্রেম<b id="sF">—</b></div>
+        <div>মোট ফ্রেম<b id="sF">—</b></div>
+        <div>ভিডিও (তৈরি / মোট)<b id="sV">—</b></div>
         <div>ঘোরার সীমা<b id="sY">—</b></div>
         <div>সর্বোচ্চ হাসি<b id="sS">—</b></div>
-        <div>সর্বনিম্ন চোখ খোলা<b id="sE">—</b></div>
       </div>
-      <label>সময়রেখা (ক্লিক করে ফ্রেম দেখুন)</label>
+      <label>সময়রেখা (ক্লিক করে ফ্রেম দেখুন, রেখা = ভিডিওর সীমানা)</label>
       <canvas id="tl"></canvas>
       <div class="strip" id="strip"></div>
       <div class="note">শর্টকাট: <kbd>A</kbd> বামে <kbd>D</kbd> ডানে <kbd>B</kbd> পলক <kbd>S</kbd> হাসি <kbd>R</kbd> সব দেখান <kbd>N</kbd> নিউট্রাল</div>
@@ -159,25 +162,30 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const cv = $('cv'), cx = cv.getContext('2d'), tl = $('tl'), tx = tl.getContext('2d'), vid = $('src');
+const cv = $('cv'), cx = cv.getContext('2d'), tl = $('tl'), tx = tl.getContext('2d');
+const pv = $('src'), drop = $('drop'), file = $('file');
+const av = document.createElement('video');
+av.muted = true; av.playsInline = true; av.preload = 'auto';
+av.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+document.body.appendChild(av);
 const MAX = 3;
 const PROMPT = [
   "You are given numbered frames, in time order, from one person's face video.",
   "For EACH frame return: index (same integer as its label); yaw (head turn in degrees: negative = turned left, positive = turned right, range -45 to 45); pitch (head up or down in degrees, range -30 to 30); eye_open (0 = fully closed, 1 = fully open); smile (0 = neutral mouth, 1 = big smile).",
   'Return ONLY JSON of this form: {"frames":[{"index":0,"yaw":0,"pitch":0,"eye_open":1,"smile":0}]} with exactly one entry per frame and no other text.'
 ].join("\n");
-let videos = [], activeId = null, busy = false, anim = null, F = [], N = null;
+let videos = [], selId = null, F = [], N = null, busy = false, anim = null;
 let fps = 16, intensity = 0.7, cursor = -1, idleId = null, replayTok = null, rec = null, chunks = [];
-
+const uid = () => Math.random().toString(36).slice(2, 9);
 const say = (m, c = '') => { const e = $('msg'); e.textContent = m; e.className = 'msg ' + c; };
 const num = (x, d) => (typeof x === 'number' && isFinite(x)) ? x : d;
 const dist = (a, b) => Math.abs(a.yaw - b.yaw) + Math.abs(a.pitch - b.pitch);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const loadImg = src => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src; });
-const active = () => videos.find(v => v.id === activeId) || null;
-const progress = p => { $('bar').classList.add('on'); $('barFill').style.width = Math.min(100, p) + '%'; };
+const progress = p => { $('bar').classList.add('on'); $('barFill').style.width = Math.min(100, Math.max(0, p)) + '%'; };
 const hideProgress = () => { $('bar').classList.remove('on'); $('barFill').style.width = '0%'; };
 const curModel = () => $('model').value === '__custom__' ? ($('customModel').value.trim() || 'gemini-3.6-flash') : $('model').value;
+const clampN = () => Math.min(90, Math.max(24, parseInt($('count').value, 10) || 60));
 
 /* Settings */
 const savedKey = localStorage.getItem('as-key');
@@ -216,7 +224,6 @@ setTheme(localStorage.getItem('as-theme') || 'dark');
 $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
 
 /* Video deck */
-const drop = $('drop'), file = $('file');
 drop.onclick = () => { if (!busy) file.click(); };
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
@@ -229,53 +236,184 @@ function addFiles(list) {
   if (!ok.length) return say('ভিডিও ফাইল পাওয়া যায়নি।', 'err');
   const room = MAX - videos.length;
   if (room <= 0) return say('সর্বোচ্চ ৩টি ভিডিও রাখা যায়। একটি সরান।', 'err');
-  ok.slice(0, room).forEach(f => videos.push({ id: Math.random().toString(36).slice(2), name: f.name, url: URL.createObjectURL(f), F: null, N: null }));
+  ok.slice(0, room).forEach(f => videos.push({ id: uid(), name: f.name, url: URL.createObjectURL(f), status: 'pending', frames: [] }));
   file.value = '';
   renderList();
-  if (!activeId) selectVideo(videos[videos.length - 1].id);
+  if (!selId) preview(videos[videos.length - 1].id);
+  say(videos.length + 'টি ভিডিও যোগ হয়েছে। বিশ্লেষণ চাপলে সবগুলোর ফ্রেম একসাথে যুক্ত হবে।');
 }
 function removeVideo(id) {
   if (busy) return;
-  const i = videos.findIndex(v => v.id === id);
-  if (i < 0) return;
-  URL.revokeObjectURL(videos[i].url);
-  const wasActive = videos[i].id === activeId;
-  videos.splice(i, 1);
-  if (wasActive) {
-    activeId = null; F = []; N = null; clearStage();
-    if (videos.length) selectVideo(videos[0].id);
-    else { vid.removeAttribute('src'); vid.style.display = 'none'; }
-  }
-  renderList();
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+  if (v.url) URL.revokeObjectURL(v.url);
+  videos = videos.filter(x => x.id !== id);
+  if (selId === id) { selId = null; pv.removeAttribute('src'); pv.style.display = 'none'; }
+  rebuild(); renderList();
 }
 function renderList() {
   const box = $('list');
   box.innerHTML = '';
+  const label = { pending: 'বাকি', busy: 'চলছে…', done: 'তৈরি', error: 'ব্যর্থ' };
   videos.forEach(v => {
     const d = document.createElement('div');
-    d.className = 'vc' + (v.id === activeId ? ' on' : '');
-    d.innerHTML = `<span class="n">${esc(v.name)}</span><span class="s ${v.F ? 'done' : ''}">${v.F ? 'তৈরি' : 'বাকি'}</span><button class="x" title="সরান">×</button>`;
-    d.onclick = e => { if (e.target.tagName !== 'BUTTON') selectVideo(v.id); };
+    d.className = 'vc' + (v.id === selId ? ' on' : '');
+    const extra = v.status === 'done' ? ' · ' + v.frames.length + ' ফ্রেম' : '';
+    d.innerHTML = `<span class="n">${esc(v.name)}</span><span class="s ${v.status}">${label[v.status]}${extra}</span><button class="x" title="সরান">×</button>`;
+    d.onclick = e => { if (e.target.tagName !== 'BUTTON' && v.url) preview(v.id); };
     d.querySelector('.x').onclick = () => removeVideo(v.id);
     box.appendChild(d);
   });
   drop.style.display = videos.length >= MAX ? 'none' : '';
-  $('go').disabled = !active() || busy;
+  const todo = videos.filter(v => v.status !== 'done').length;
+  $('go').textContent = !videos.length ? 'প্রথমে ভিডিও যোগ করুন' : todo ? `বাকি ${todo}টি ভিডিও বিশ্লেষণ করুন` : 'সব ভিডিও তৈরি ✓';
+  $('go').disabled = busy || !todo;
 }
-function selectVideo(id) {
-  if (busy) return;
+function preview(id) {
   const v = videos.find(x => x.id === id);
-  if (!v) return;
-  activeId = id;
-  stopAnim();
-  vid.src = v.url;
-  vid.style.display = 'block';
+  if (!v || !v.url) return;
+  selId = id;
+  pv.src = v.url;
+  pv.style.display = 'block';
   renderList();
-  if (v.F && v.N) showAnalysis(v.F, v.N, 'বিশ্লেষিত ভিডিও লোড হয়েছে।');
-  else { F = []; N = null; clearStage(); say('এখন "বিশ্লেষণ শুরু করুন" চাপুন।'); }
 }
 
-/* Stage and drawing */
+/* Analysis: each video is sampled and sent separately, then pooled */
+function seek(el, t) {
+  return new Promise((ok, bad) => {
+    if (Math.abs(el.currentTime - t) < 0.02) return ok();
+    const fail = () => { el.removeEventListener('seeked', done); bad(new Error('ফ্রেম পড়া যায়নি')); };
+    const done = () => { el.removeEventListener('error', fail); ok(); };
+    el.addEventListener('seeked', done, { once: true });
+    el.addEventListener('error', fail, { once: true });
+    el.currentTime = t;
+  });
+}
+function metaOf(el, name) {
+  return new Promise((ok, bad) => {
+    if (el.readyState >= 1 && el.videoWidth) return ok();
+    el.onloadedmetadata = () => ok();
+    el.onerror = () => bad(new Error('ভিডিও খোলা যায়নি: ' + name));
+  });
+}
+async function sampleVideo(v, n, report) {
+  av.src = v.url;
+  await metaOf(av, v.name);
+  const dur = av.duration;
+  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি: ' + v.name);
+  const k = Math.min(1, 448 / av.videoWidth), c = document.createElement('canvas');
+  c.width = Math.round(av.videoWidth * k);
+  c.height = Math.round(av.videoHeight * k);
+  const g = c.getContext('2d'), out = [];
+  for (let i = 0; i < n; i++) {
+    report(0.8 * i / n);
+    await seek(av, dur * (i + 0.5) / n);
+    g.drawImage(av, 0, 0, c.width, c.height);
+    out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.7) });
+  }
+  return out;
+}
+async function ask(key, model, list) {
+  const parts = [{ text: PROMPT }];
+  list.forEach(f => {
+    parts.push({ text: 'Frame ' + f.index + ':' });
+    parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } });
+  });
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
+  const cand = d.candidates && d.candidates[0];
+  const txt = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('').trim();
+  if (!txt) throw new Error('মডেল কোনো উত্তর দেয়নি');
+  try {
+    return JSON.parse(txt.replace(/^```(json)?/i, '').replace(/```$/, '').trim());
+  } catch (_) {
+    throw new Error('মডেলের উত্তর পড়া যায়নি, আবার চেষ্টা করুন');
+  }
+}
+async function analyzeOne(v, n, key, model, report) {
+  const list = await sampleVideo(v, n, report);
+  report(0.85);
+  const res = await ask(key, model, list);
+  const arr = Array.isArray(res) ? res : (res.frames || []);
+  const by = new Map(arr.map(r => [Number(r.index), r]));
+  const out = [];
+  report(0.92);
+  for (const f of list) {
+    const p = by.get(f.index) || {};
+    out.push({ src: v.id, img: await loadImg(f.dataUrl), dataUrl: f.dataUrl, yaw: num(p.yaw, 0), pitch: num(p.pitch, 0), eye: num(p.eye_open, 1), smile: num(p.smile, 0) });
+  }
+  report(1);
+  return out;
+}
+$('go').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) return say('আগে API key দিন।', 'err');
+  const todo = videos.filter(v => v.status !== 'done');
+  if (!todo.length) return;
+  busy = true; stopAnim(); cancelReplay(); setPads(false); renderList();
+  drop.style.pointerEvents = 'none';
+  const n = clampN(), model = curModel(), total = todo.length;
+  let fails = 0;
+  for (let i = 0; i < total; i++) {
+    const v = todo[i];
+    v.status = 'busy'; renderList();
+    say(`ভিডিও ${i + 1}/${total} বিশ্লেষণ হচ্ছে: ${v.name}`);
+    try {
+      v.frames = await analyzeOne(v, n, key, model, f => progress((i + f) / total * 100));
+      v.status = 'done';
+    } catch (e) {
+      v.status = 'error'; fails++;
+      say('ত্রুটি (' + v.name + '): ' + e.message + (/Failed to fetch/i.test(e.message) ? ' — ইন্টারনেট বা key দেখুন' : ''), 'err');
+    }
+    rebuild(); renderList();
+  }
+  busy = false; drop.style.pointerEvents = '';
+  hideProgress(); rebuild(); renderList(); setPads(!!F.length);
+  if (!fails) say(`সব ভিডিও তৈরি। মোট ${F.length} ফ্রেম একসাথে ব্যবহার হবে। এখন বাটন চাপুন।`, 'ok');
+  else say(`${total - fails}টি সফল, ${fails}টি ব্যর্থ। ব্যর্থটি আবার বিশ্লেষণ করুন।`, 'err');
+};
+
+/* Pool: all finished videos form one avatar */
+function pickNeutral(list) {
+  return list.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
+    .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0]
+    || list.slice().sort((a, b) => b.eye - a.eye)[0];
+}
+function rebuild() {
+  F = videos.filter(v => v.status === 'done').flatMap(v => v.frames);
+  if (!F.length) { N = null; clearStage(); return; }
+  N = pickNeutral(F);
+  cv.height = Math.round(cv.width * N.img.height / N.img.width);
+  draw({ a: N.img });
+  cursor = F.indexOf(N);
+  $('badge').textContent = 'নিউট্রাল';
+  stats(); strip(); drawTimeline();
+}
+function stats() {
+  $('sF').textContent = F.length;
+  $('sV').textContent = videos.filter(v => v.status === 'done').length + ' / ' + videos.length;
+  const ys = F.map(f => f.yaw);
+  $('sY').textContent = Math.round(Math.min(...ys)) + '° / ' + Math.round(Math.max(...ys)) + '°';
+  $('sS').textContent = Math.max(...F.map(f => f.smile)).toFixed(2);
+}
+function clearStage() {
+  cx.fillStyle = '#03050a';
+  cx.fillRect(0, 0, cv.width, cv.height);
+  $('badge').textContent = '—';
+  ['sF', 'sV', 'sY', 'sS'].forEach(i => { $(i).textContent = '—'; });
+  $('strip').innerHTML = '';
+  cursor = -1;
+  drawTimeline();
+  setPads(false);
+}
+function setPads(on) {
+  ['left', 'right', 'blink', 'smile', 'replay', 'neutral', 'exPng', 'exJson', 'rec'].forEach(id => { $(id).disabled = !on || busy; });
+}
 function fit(img) {
   const s = Math.min(cv.width / img.width, cv.height / img.height), w = img.width * s, h = img.height * s;
   return [(cv.width - w) / 2, (cv.height - h) / 2, w, h];
@@ -286,34 +424,6 @@ function draw(s) {
   cx.fillRect(0, 0, cv.width, cv.height);
   cx.drawImage(s.a, ...fit(s.a));
   if (s.b) { cx.globalAlpha = s.t; cx.drawImage(s.b, ...fit(s.b)); cx.globalAlpha = 1; }
-}
-function clearStage() {
-  cx.fillStyle = '#03050a';
-  cx.fillRect(0, 0, cv.width, cv.height);
-  $('badge').textContent = '—';
-  ['sF', 'sY', 'sS', 'sE'].forEach(i => $(i).textContent = '—');
-  $('strip').innerHTML = '';
-  cursor = -1;
-  drawTimeline();
-  setPads(false);
-}
-function setPads(on) {
-  ['left', 'right', 'blink', 'smile', 'replay', 'neutral', 'exPng', 'exJson', 'rec'].forEach(id => { $(id).disabled = !on || busy; });
-}
-function showAnalysis(frames, neutral, text) {
-  F = frames; N = neutral;
-  cursor = F.indexOf(N);
-  draw({ a: N.img });
-  $('badge').textContent = 'নিউট্রাল';
-  stats(); strip(); drawTimeline(); setPads(true);
-  say(text, 'ok');
-}
-function stats() {
-  const ys = F.map(f => f.yaw);
-  $('sF').textContent = F.length;
-  $('sY').textContent = Math.round(Math.min(...ys)) + '° / ' + Math.round(Math.max(...ys)) + '°';
-  $('sS').textContent = Math.max(...F.map(f => f.smile)).toFixed(2);
-  $('sE').textContent = Math.min(...F.map(f => f.eye)).toFixed(2);
 }
 function drawTimeline() {
   const dpr = window.devicePixelRatio || 1, w = tl.clientWidth || 300, h = tl.clientHeight || 80;
@@ -334,6 +444,8 @@ function drawTimeline() {
   tx.closePath();
   tx.fillStyle = 'rgba(255,110,140,0.28)';
   tx.fill();
+  tx.fillStyle = 'rgba(148,163,184,0.6)';
+  F.forEach((f, i) => { if (i && f.src !== F[i - 1].src) tx.fillRect(i / dn * w, 0, 2, h); });
   if (cursor >= 0) {
     const x = cursor / dn * w;
     tx.beginPath(); tx.moveTo(x, 0); tx.lineTo(x, h);
@@ -343,7 +455,7 @@ function drawTimeline() {
 function strip() {
   const box = $('strip');
   box.innerHTML = '';
-  const step = Math.max(1, Math.floor(F.length / 14));
+  const step = Math.max(1, Math.ceil(F.length / 18));
   F.forEach((f, i) => {
     if (i % step && i !== F.length - 1) return;
     const im = new Image();
@@ -365,7 +477,7 @@ tl.onclick = e => {
 
 /* Animation engine */
 function stopAnim() {
-  if (anim) { clearInterval(anim.id); const done = anim.done; anim = null; done(); }
+  if (anim) { clearInterval(anim.id); const d = anim.done; anim = null; d(); }
   document.querySelectorAll('.pads button').forEach(b => b.classList.remove('on'));
 }
 function play(seq, endImg, label, btn) {
@@ -394,27 +506,32 @@ function play(seq, endImg, label, btn) {
   });
 }
 
-/* Gestures */
+/* Gestures across the whole pool */
+function samePref(cands, src) {
+  const same = cands.filter(f => f.src === src);
+  return same.length ? same : cands;
+}
 function sweep(side) {
   const v = F.filter(f => f.eye >= 0.55 && f.smile < 0.4), c = N.yaw;
   const list = side < 0
     ? v.filter(f => f.yaw < c - 2.5).sort((a, b) => b.yaw - a.yaw)
     : v.filter(f => f.yaw > c + 2.5).sort((a, b) => a.yaw - b.yaw);
   if (list.length < 2) return null;
-  const step = Math.max(1, Math.ceil(list.length / 12));
+  const step = Math.max(1, Math.ceil(list.length / 14));
   const out = list.filter((_, i) => i % step === 0);
   if (out[out.length - 1] !== list[list.length - 1]) out.push(list[list.length - 1]);
   return out.concat(out.slice(0, -1).reverse()).map(f => ({ a: f.img, idx: F.indexOf(f) }));
 }
 function actSweep(side) {
   const s = sweep(side);
-  if (!s) { say((side < 0 ? 'বামে' : 'ডানে') + ' ঘোরানোর ফ্রেম এই ভিডিওতে যথেষ্ট নেই। ভিডিওতে ধীরে ঘোরান।', 'err'); return null; }
+  if (!s) { say((side < 0 ? 'বামে' : 'ডানে') + ' ঘোরানোর ফ্রেম যথেষ্ট নেই। ভিডিওতে ধীরে ঘোরান।', 'err'); return null; }
   return play(s, N.img, side < 0 ? 'বামে ঘোরা' : 'ডানে ঘোরা', side < 0 ? 'left' : 'right');
 }
 function actBlink() {
   const c = F.reduce((m, f) => (f.eye < m.eye ? f : m), F[0]);
-  const o = F.filter(f => f.eye >= 0.75).sort((a, b) => dist(a, c) - dist(b, c))[0];
-  if (c.eye > 0.42 || !o) { say('পলক ঠিকমতো শনাক্ত হয়নি। ভিডিওতে ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রাখুন।', 'err'); return null; }
+  if (c.eye > 0.42) { say('পলক ঠিকমতো শনাক্ত হয়নি। ভিডিওতে ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রাখুন।', 'err'); return null; }
+  const o = samePref(F.filter(f => f.eye >= 0.75), c.src).sort((a, b) => dist(a, c) - dist(b, c))[0];
+  if (!o) { say('খোলা চোখের ফ্রেম যথেষ্ট নেই।', 'err'); return null; }
   return play([
     { a: o.img }, { a: o.img, b: c.img, t: 0.4 }, { a: c.img }, { a: c.img }, { a: c.img },
     { a: c.img, b: o.img, t: 0.4 }
@@ -423,7 +540,7 @@ function actBlink() {
 function actSmile() {
   const s = F.filter(f => f.eye >= 0.55).sort((a, b) => b.smile - a.smile)[0];
   if (!s || s.smile < 0.3) { say('হাসি শনাক্ত হয়নি। ভিডিওতে ২ সেকেন্ড হাসুন।', 'err'); return null; }
-  const n0 = F.filter(f => f.eye >= 0.55 && f.smile <= 0.18).sort((a, b) => dist(a, s) - dist(b, s))[0] || N;
+  const n0 = samePref(F.filter(f => f.eye >= 0.55 && f.smile <= 0.18), s.src).sort((a, b) => dist(a, s) - dist(b, s))[0] || N;
   const k = intensity, up = [];
   for (let i = 1; i <= 8; i++) up.push({ a: n0.img, b: s.img, t: k * i / 8 });
   const hold = Array.from({ length: 10 }, () => ({ a: n0.img, b: s.img, t: k }));
@@ -446,107 +563,19 @@ $('neutral').onclick = () => {
   if (N) { draw({ a: N.img }); cursor = F.indexOf(N); drawTimeline(); $('badge').textContent = 'নিউট্রাল'; }
 };
 
-/* Analysis */
-function meta() {
-  return new Promise((ok, bad) => {
-    if (vid.readyState >= 1 && vid.videoWidth) return ok();
-    vid.onloadedmetadata = () => ok();
-    vid.onerror = () => bad(new Error('ভিডিও খোলা যায়নি'));
-  });
-}
-function seek(t) {
-  return new Promise((ok, bad) => {
-    if (Math.abs(vid.currentTime - t) < 0.02) return ok();
-    const fail = () => { vid.removeEventListener('seeked', done); bad(new Error('ফ্রেম পড়া যায়নি')); };
-    const done = () => { vid.removeEventListener('error', fail); ok(); };
-    vid.addEventListener('seeked', done, { once: true });
-    vid.addEventListener('error', fail, { once: true });
-    vid.currentTime = t;
-  });
-}
-async function sample(v, n) {
-  vid.src = v.url;
-  await meta();
-  const dur = vid.duration;
-  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি');
-  const k = Math.min(1, 448 / vid.videoWidth), c = document.createElement('canvas');
-  c.width = Math.round(vid.videoWidth * k);
-  c.height = Math.round(vid.videoHeight * k);
-  const g = c.getContext('2d'), out = [];
-  for (let i = 0; i < n; i++) {
-    progress(5 + 50 * i / n);
-    await seek(dur * (i + 0.5) / n);
-    g.drawImage(vid, 0, 0, c.width, c.height);
-    out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.7) });
-  }
-  return out;
-}
-async function ask(key, model, list) {
-  const parts = [{ text: PROMPT }];
-  list.forEach(f => {
-    parts.push({ text: 'Frame ' + f.index + ':' });
-    parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } });
-  });
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } })
-  });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
-  const cand = d.candidates && d.candidates[0];
-  const txt = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('').trim();
-  if (!txt) throw new Error('মডেল কোনো উত্তর দেয়নি');
-  try {
-    return JSON.parse(txt.replace(/^```(json)?/i, '').replace(/```$/, '').trim());
-  } catch (_) {
-    throw new Error('মডেলের উত্তর পড়া যায়নি, আবার চেষ্টা করুন');
-  }
-}
-$('go').onclick = async () => {
-  const v = active(), key = $('key').value.trim();
-  if (!key) return say('আগে API key দিন।', 'err');
-  if (!v) return say('আগে একটি ভিডিও বাছুন।', 'err');
-  busy = true; cancelReplay(); stopAnim(); setPads(false);
-  $('go').disabled = true; drop.style.pointerEvents = 'none';
-  const n = Math.min(90, Math.max(24, parseInt($('count').value, 10) || 60)), model = curModel();
-  try {
-    const list = await sample(v, n);
-    say(model + ' দিয়ে বিশ্লেষণ চলছে… কয়েক সেকেন্ড লাগতে পারে।');
-    progress(58);
-    const res = await ask(key, model, list);
-    progress(88);
-    const arr = Array.isArray(res) ? res : (res.frames || []);
-    const by = new Map(arr.map(r => [Number(r.index), r]));
-    const frames = [];
-    for (const f of list) {
-      const p = by.get(f.index) || {};
-      frames.push({ img: await loadImg(f.dataUrl), dataUrl: f.dataUrl, yaw: num(p.yaw, 0), pitch: num(p.pitch, 0), eye: num(p.eye_open, 1), smile: num(p.smile, 0) });
-    }
-    const neutral = frames.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
-      .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0] || frames[0];
-    v.F = frames; v.N = neutral;
-    if (activeId === v.id) showAnalysis(frames, neutral, 'বিশ্লেষণ সম্পন্ন। এখন বাটন চাপুন।');
-    progress(100);
-    setTimeout(hideProgress, 500);
-  } catch (e) {
-    hideProgress();
-    say('ত্রুটি: ' + e.message + (/Failed to fetch/i.test(e.message) ? ' (ইন্টারনেট বা key দেখুন)' : ''), 'err');
-  } finally {
-    busy = false;
-    drop.style.pointerEvents = '';
-    renderList();
-    setPads(!!F.length);
-  }
-};
-
 /* Export, import, record */
 $('exPng').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'avatar.png'; a.click(); };
 $('exJson').onclick = () => {
-  const data = { model: curModel(), neutralIndex: F.indexOf(N), frames: F.map(f => ({ dataUrl: f.dataUrl, yaw: f.yaw, pitch: f.pitch, eye: f.eye, smile: f.smile })) };
+  const data = {
+    model: curModel(),
+    videos: videos.filter(v => v.status === 'done').map(v => ({
+      name: v.name,
+      frames: v.frames.map(f => ({ dataUrl: f.dataUrl, yaw: f.yaw, pitch: f.pitch, eye: f.eye, smile: f.smile }))
+    }))
+  };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-  a.download = 'avatar-analysis.json';
+  a.download = 'avatar-combined.json';
   a.click();
 };
 $('imJson').onclick = () => { if (!busy) $('jsonFile').click(); };
@@ -555,15 +584,21 @@ $('jsonFile').onchange = async e => {
   e.target.value = '';
   if (!f) return;
   try {
-    const d = JSON.parse(await f.text()), frames = [];
-    for (const r of d.frames || []) {
-      if (typeof r.dataUrl !== 'string' || !r.dataUrl.startsWith('data:image/')) continue;
-      frames.push({ img: await loadImg(r.dataUrl), dataUrl: r.dataUrl, yaw: num(r.yaw, 0), pitch: num(r.pitch, 0), eye: num(r.eye, 1), smile: num(r.smile, 0) });
+    const d = JSON.parse(await f.text()), loaded = [];
+    for (const entry of (d.videos || []).slice(0, MAX)) {
+      const id = uid(), frames = [];
+      for (const r of entry.frames || []) {
+        if (typeof r.dataUrl !== 'string' || !r.dataUrl.startsWith('data:image/')) continue;
+        frames.push({ src: id, img: await loadImg(r.dataUrl), dataUrl: r.dataUrl, yaw: num(r.yaw, 0), pitch: num(r.pitch, 0), eye: num(r.eye, 1), smile: num(r.smile, 0) });
+      }
+      if (frames.length) loaded.push({ id, name: String(entry.name || 'JSON').slice(0, 60), url: '', status: 'done', frames });
     }
-    if (!frames.length) throw new Error('বৈধ কোনো ফ্রেম নেই');
-    activeId = null;
-    renderList();
-    showAnalysis(frames, frames[d.neutralIndex] || frames[0], 'JSON থেকে লোড হয়েছে।');
+    if (!loaded.length) throw new Error('বৈধ কোনো ফ্রেম নেই');
+    videos.forEach(v => { if (v.url) URL.revokeObjectURL(v.url); });
+    videos = loaded;
+    selId = null; pv.removeAttribute('src'); pv.style.display = 'none';
+    rebuild(); renderList(); setPads(true);
+    say('JSON থেকে ' + loaded.length + 'টি ভিডিওর ফ্রেম লোড হয়েছে।', 'ok');
   } catch (err) { say('JSON লোড ব্যর্থ: ' + err.message, 'err'); }
 };
 $('rec').onclick = () => {
@@ -595,8 +630,8 @@ addEventListener('keydown', e => {
 });
 addEventListener('resize', drawTimeline);
 
-clearStage();
 renderList();
+clearStage();
 </script>
 </body>
 </html>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Avatar Studio · Ultra Multi</title>
+<title>Avatar Studio · Ultra Multi Pro</title>
 <style>
 :root {
   --bg: #070b10;
-  --panel: rgba(12,18,28,0.75);
-  --panel2: rgba(18,26,40,0.88);
-  --border: rgba(100,220,255,0.12);
-  --border2: rgba(100,220,255,0.22);
+  --panel: rgba(12,18,28,0.78);
+  --panel2: rgba(18,26,40,0.9);
+  --border: rgba(100,220,255,0.13);
+  --border2: rgba(100,220,255,0.25);
   --ink: #eaf2ff;
   --muted: #7a90a8;
   --cyan: #2ee6d6;
@@ -19,22 +19,22 @@
   --pink: #f472b6;
   --ok: #4ade80;
   --danger: #f87171;
-  --glow: 0 0 60px rgba(46,230,214,0.12);
+  --glow: 0 0 60px rgba(46,230,214,0.14);
   --radius: 18px;
   --font: "Segoe UI", system-ui, "Noto Sans Bengali", sans-serif;
 }
 [data-theme="light"] {
   --bg: #eef3f9;
-  --panel: rgba(255,255,255,0.82);
-  --panel2: rgba(255,255,255,0.94);
-  --border: rgba(15,80,100,0.12);
-  --border2: rgba(15,80,100,0.2);
+  --panel: rgba(255,255,255,0.84);
+  --panel2: rgba(255,255,255,0.95);
+  --border: rgba(15,80,100,0.13);
+  --border2: rgba(15,80,100,0.22);
   --ink: #0f1c2e;
   --muted: #4a6078;
   --cyan: #0d9488;
   --violet: #7c3aed;
   --pink: #db2777;
-  --glow: 0 0 50px rgba(13,148,136,0.1);
+  --glow: 0 0 50px rgba(13,148,136,0.12);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -62,7 +62,7 @@ body::before {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent);
   pointer-events: none;
 }
-.shell { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+.shell { max-width: 1320px; margin: 0 auto; padding: 20px 18px 52px; }
 
 header {
   display: flex; align-items: center; justify-content: space-between;
@@ -77,23 +77,24 @@ header {
 }
 h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
-.header-actions { display: flex; gap: 8px; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .icon-btn {
-  width: 38px; height: 38px; border-radius: 11px;
+  height: 38px; min-width: 38px; padding: 0 10px; border-radius: 11px;
   border: 1px solid var(--border); background: var(--panel);
-  color: var(--ink); cursor: pointer; font-size: 1.05rem;
-  display: grid; place-items: center; transition: 0.2s;
+  color: var(--ink); cursor: pointer; font-size: 0.92rem; font-weight: 650;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;
 }
-.icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.icon-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
 .icon-btn:disabled { opacity: 0.35; cursor: default; }
+.icon-btn.rec { border-color: var(--danger); color: var(--danger); background: rgba(248,113,113,0.12); }
 
 .layout {
   display: grid;
-  grid-template-columns: 360px 1fr 300px;
+  grid-template-columns: 375px 1fr 315px;
   gap: 16px;
   align-items: start;
 }
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
   .layout { grid-template-columns: 1fr 1fr; }
   .col-stats { grid-column: 1 / -1; }
 }
@@ -111,7 +112,7 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 .card h2 {
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--muted);
-  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 
 .field { margin-bottom: 12px; }
@@ -126,19 +127,24 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
   box-shadow: 0 0 0 3px rgba(46,230,214,0.12);
 }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.inline-row { display: flex; gap: 6px; align-items: center; }
+.inline-row .mini-btn {
+  padding: 10px 11px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--panel2); color: var(--ink); cursor: pointer; font-weight: 650; white-space: nowrap;
+}
+.inline-row .mini-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.note { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
 
 .drop {
   border: 1.5px dashed var(--border2); border-radius: 14px;
-  padding: 18px 14px; text-align: center; color: var(--muted);
+  padding: 16px 14px; text-align: center; color: var(--muted);
   cursor: pointer; transition: 0.25s; margin-bottom: 12px;
 }
 .drop:hover, .drop.over {
   border-color: var(--cyan); background: rgba(46,230,214,0.05); color: var(--ink);
 }
-.drop .big { font-size: 1.5rem; margin-bottom: 4px; }
+.drop .big { font-size: 1.45rem; margin-bottom: 4px; }
 
-/* Video list */
 .video-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 .vcard {
   display: flex; align-items: center; gap: 10px;
@@ -224,7 +230,7 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 canvas { display: block; width: 100%; background: #05080d; }
 .badge {
   position: absolute; top: 10px; left: 10px; z-index: 3;
-  background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.62); backdrop-filter: blur(8px);
   color: #fff; font-size: 0.7rem; font-weight: 600;
   padding: 4px 10px; border-radius: 7px;
 }
@@ -233,18 +239,18 @@ canvas { display: block; width: 100%; background: #05080d; }
   display: flex; gap: 6px; flex-wrap: wrap;
 }
 .chip {
-  background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.58); backdrop-filter: blur(6px);
   color: #c8d8e8; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px;
 }
 
 .expr-pad {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px;
 }
 .expr {
-  padding: 13px 8px; border-radius: 13px;
+  padding: 12px 8px; border-radius: 13px;
   border: 1px solid var(--border); background: var(--panel2);
   color: var(--ink); cursor: pointer; font: inherit; font-weight: 650;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
   transition: 0.2s;
 }
 .expr:hover:not(:disabled) {
@@ -252,17 +258,24 @@ canvas { display: block; width: 100%; background: #05080d; }
   transform: translateY(-2px);
 }
 .expr:disabled { opacity: 0.3; cursor: default; transform: none; }
-.expr .ico { font-size: 1.35rem; }
+.expr .ico { font-size: 1.3rem; }
 .expr .lbl { font-size: 0.8rem; }
-.expr.active { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(46,230,214,0.2); }
+.expr.active { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(46,230,214,0.22); }
 
 .ctrl-row {
   display: flex; gap: 8px; margin-top: 12px; align-items: center;
 }
 .ctrl-row label { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 .ctrl-row input[type="range"] { flex: 1; accent-color: var(--cyan); }
-.mini-btns { display: flex; gap: 6px; margin-top: 10px; }
-.mini-btns .btn { padding: 8px 10px; font-size: 0.8rem; }
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px; padding: 8px 12px; border-radius: 11px;
+  background: var(--panel2); border: 1px solid var(--border); font-size: 0.8rem;
+}
+.toggle-row input { accent-color: var(--cyan); width: 16px; height: 16px; cursor: pointer; }
+
+.mini-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.mini-btns .btn { padding: 8px 8px; font-size: 0.78rem; }
 
 .status {
   margin-top: 12px; padding: 10px 12px; border-radius: 11px;
@@ -285,7 +298,7 @@ canvas { display: block; width: 100%; background: #05080d; }
 .tl-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; }
 .tl-track {
   height: 64px; border-radius: 10px; background: var(--panel2);
-  border: 1px solid var(--border); overflow: hidden;
+  border: 1px solid var(--border); overflow: hidden; cursor: crosshair;
 }
 .frame-strip {
   display: flex; gap: 5px; overflow-x: auto; padding: 8px 0 4px;
@@ -309,7 +322,6 @@ canvas { display: block; width: 100%; background: #05080d; }
   background: rgba(255,255,255,0.08); border: 1px solid var(--border);
   font-size: 0.72rem; font-family: ui-monospace, monospace;
 }
-.hidden { display: none !important; }
 </style>
 </head>
 <body>
@@ -321,11 +333,15 @@ canvas { display: block; width: 100%; background: #05080d; }
       <div class="logo">◈</div>
       <div>
         <h1>Avatar Studio</h1>
-        <div class="sub">Ultra Multi · Gemini Face Engine</div>
+        <div class="sub">Ultra Multi Pro · Gemini Face Engine</div>
       </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" id="btnExport" title="PNG ডাউনলোড" disabled>⬇</button>
+      <button class="icon-btn" id="btnRecord" title="WebM ভিডিও রেকর্ড" disabled>🎥 Rec</button>
+      <button class="icon-btn" id="btnExportJson" title="JSON এক্সপোর্ট" disabled>{} JSON</button>
+      <button class="icon-btn" id="btnImportJson" title="JSON ইমপোর্ট">📂 Load</button>
+      <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+      <button class="icon-btn" id="btnExport" title="PNG ডাউনলোড" disabled>⬇ PNG</button>
       <button class="icon-btn" id="btnTheme" title="থিম">☾</button>
     </div>
   </header>
@@ -340,14 +356,47 @@ canvas { display: block; width: 100%; background: #05080d; }
           <label>Gemini API Key</label>
           <input id="key" type="password" autocomplete="off" placeholder="AIza…">
         </div>
+        <div class="field">
+          <label>মডেল (সব Gemini মডেল + কাস্টম)</label>
+          <div class="inline-row">
+            <select id="model">
+              <optgroup label="Gemini 4 / Frontier">
+                <option value="gemini-helium">gemini-helium (Fast General)</option>
+                <option value="gemini-4-carbon">gemini-4-carbon (Deep Reasoning)</option>
+                <option value="gemini-4-neon">gemini-4-neon (Frontier Work)</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+              </optgroup>
+              <optgroup label="Gemini 3.x">
+                <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
+                <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+              </optgroup>
+              <optgroup label="Gemini 2.5 / Legacy">
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
+                <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+                <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+              </optgroup>
+              <option value="__custom__">✦ কাস্টম মডেল ID…</option>
+            </select>
+            <button class="mini-btn" id="btnFetchModels" title="API থেকে মডেল তালিকা আনুন">🔄</button>
+          </div>
+          <input id="customModel" type="text" placeholder="যেমন: gemini-4-carbon বা নতুন মডেল ID" style="margin-top:8px;display:none">
+        </div>
         <div class="row2">
           <div class="field">
-            <label>মডেল</label>
-            <select id="model">
-              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-              <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            <label>Thinking Level</label>
+            <select id="thinking">
+              <option value="">ডিফল্ট</option>
+              <option value="minimal">minimal</option>
+              <option value="low">low</option>
+              <option value="medium">medium</option>
+              <option value="high">high</option>
             </select>
           </div>
           <div class="field">
@@ -355,7 +404,7 @@ canvas { display: block; width: 100%; background: #05080d; }
             <input id="count" type="number" min="16" max="80" value="36">
           </div>
         </div>
-        <p class="note">Key শুধু এই সেশনে থাকে। সর্বোচ্চ ৩টি ভিডিও একসাথে রাখা যায়।</p>
+        <p class="note">Key শুধু এই সেশনে থাকে। নতুন মডেল এলে 🔄 চাপুন বা কাস্টম ID দিন।</p>
       </section>
 
       <section class="card" style="margin-top:14px">
@@ -426,9 +475,15 @@ canvas { display: block; width: 100%; background: #05080d; }
           <label id="smileVal">70%</label>
         </div>
 
+        <label class="toggle-row">
+          <span>অটো পলক (Idle Auto-Blink)</span>
+          <input type="checkbox" id="autoBlink">
+        </label>
+
         <div class="mini-btns">
-          <button class="btn btn-ghost" id="btnReplay" disabled>▶ সব রিপ্লে</button>
+          <button class="btn btn-ghost" id="btnReplay" disabled>▶ রিপ্লে</button>
           <button class="btn btn-ghost" id="btnNeutral" disabled>নিউট্রাল</button>
+          <button class="btn btn-ghost" id="btnSaveCache" disabled>💾 সেভ</button>
         </div>
 
         <div id="status" class="status info">২–৩টা ভিডিও যোগ করে একটি সিলেক্ট করুন</div>
@@ -446,8 +501,8 @@ canvas { display: block; width: 100%; background: #05080d; }
           <div class="stat"><div class="v" id="sEye">—</div><div class="k">মিন আই</div></div>
         </div>
 
-        <div class="tl-label">Yaw · Smile টাইমলাইন</div>
-        <div class="tl-track">
+        <div class="tl-label">Yaw · Smile টাইমলাইন (ক্লিক করে স্ক্রাব করুন)</div>
+        <div class="tl-track" id="tlTrack">
           <canvas id="tl" width="600" height="128"></canvas>
         </div>
         <div class="frame-strip" id="strip"></div>
@@ -457,10 +512,9 @@ canvas { display: block; width: 100%; background: #05080d; }
         <h2>✦ গাইড</h2>
         <div style="font-size:0.8rem;color:var(--muted);line-height:1.55">
           <ol style="margin-left:16px">
-            <li>২–৩টা ভিডিও যোগ করুন</li>
-            <li>একটি কার্ডে ক্লিক করে সিলেক্ট করুন</li>
-            <li>বিশ্লেষণ চাপুন</li>
-            <li>অন্য ভিডিওতে সুইচ করে আবার বিশ্লেষণ করতে পারবেন</li>
+            <li>API Key দিয়ে 🔄 চাপলে আপনার অ্যাকাউন্টের লাইভ মডেল লিস্ট আসবে</li>
+            <li>২–৩টা ভিডিও যোগ করে একটি সিলেক্ট করুন</li>
+            <li>বিশ্লেষণ শেষে JSON সেভ বা WebM রেকর্ড করতে পারবেন</li>
           </ol>
         </div>
       </section>
@@ -476,9 +530,11 @@ const tl = $('tl'), tx = tl.getContext('2d');
 const vid = $('src');
 
 const MAX_VIDEOS = 3;
-let videos = [];       // { id, file, url, name, duration, F, N, analyzed }
+let videos = [];
 let activeId = null;
-let anim = null, fps = 16, smileThreshold = 0.7, busy = false;
+let anim = null, idleTimer = null, fps = 16, smileThreshold = 0.7, busy = false;
+let F = [], N = null;
+let recorder = null, recChunks = [];
 
 const PROMPT = [
   "You are given numbered frames, in time order, from one person's face video.",
@@ -514,9 +570,52 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[m]));
 
-function getActive() {
-  return videos.find(v => v.id === activeId) || null;
+function getActive() { return videos.find(v => v.id === activeId) || null; }
+function getSelectedModel() {
+  const sel = $('model').value;
+  return sel === '__custom__' ? ($('customModel').value.trim() || 'gemini-helium') : sel;
 }
+
+/* Model select toggle */
+$('model').onchange = () => {
+  $('customModel').style.display = $('model').value === '__custom__' ? 'block' : 'none';
+};
+
+/* Fetch live models from Gemini API */
+$('btnFetchModels').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) return say('মডেল লিস্ট আনতে আগে API Key দিন।', 'err');
+  $('btnFetchModels').disabled = true;
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': key }
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error?.message || ('HTTP ' + r.status));
+    const models = (data.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name.replace(/^models\//, ''));
+    if (!models.length) throw new Error('কোনো generateContent মডেল পাওয়া যায়নি।');
+
+    const sel = $('model');
+    const grp = document.createElement('optgroup');
+    grp.label = `Live API Models (${models.length})`;
+    models.forEach(id => {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = id;
+      grp.appendChild(opt);
+    });
+    sel.prepend(grp);
+    sel.value = models[0];
+    $('customModel').style.display = 'none';
+    say(`${models.length}টি লাইভ Gemini মডেল লোড হয়েছে।`, 'ok');
+  } catch (e) {
+    say('মডেল লিস্ট আনা যায়নি: ' + e.message, 'err');
+  } finally {
+    $('btnFetchModels').disabled = false;
+  }
+};
 
 /* Theme */
 const themeBtn = $('btnTheme');
@@ -532,62 +631,41 @@ themeBtn.onclick = () => {
 };
 
 /* Speed & Intensity */
-$('speed').oninput = e => {
-  fps = +e.target.value;
-  $('speedVal').textContent = fps + ' fps';
-};
-$('smileInt').oninput = e => {
-  smileThreshold = e.target.value / 100;
-  $('smileVal').textContent = e.target.value + '%';
+$('speed').oninput = e => { fps = +e.target.value; $('speedVal').textContent = fps + ' fps'; };
+$('smileInt').oninput = e => { smileThreshold = e.target.value / 100; $('smileVal').textContent = e.target.value + '%'; };
+
+/* Auto-Blink */
+$('autoBlink').onchange = e => {
+  clearInterval(idleTimer);
+  if (e.target.checked && F.length && N) {
+    idleTimer = setInterval(() => {
+      if (!anim && !busy) $('blink').click();
+    }, 4200);
+  }
 };
 
-/* ===== Multi File Upload ===== */
-const drop = $('drop');
-const fileInput = $('file');
-const btnChoose = $('btnChoose');
-
-function openFilePicker() {
-  if (busy) return;
-  fileInput.value = '';
-  fileInput.click();
-}
+/* Multi File Upload */
+const drop = $('drop'), fileInput = $('file'), btnChoose = $('btnChoose');
+function openFilePicker() { if (!busy) { fileInput.value = ''; fileInput.click(); } }
 btnChoose.onclick = openFilePicker;
 drop.onclick = openFilePicker;
-
 drop.ondragover = e => { e.preventDefault(); if (!busy) drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
-drop.ondrop = e => {
-  e.preventDefault();
-  drop.classList.remove('over');
-  if (!busy) addFiles([...e.dataTransfer.files]);
-};
-fileInput.onchange = e => {
-  if (!busy) addFiles([...e.target.files]);
-};
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (!busy) addFiles([...e.dataTransfer.files]); };
+fileInput.onchange = e => { if (!busy) addFiles([...e.target.files]); };
 
 function addFiles(fileList) {
   const vids = fileList.filter(f => f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(f.name));
-  if (!vids.length) {
-    say('কোনো ভিডিও ফাইল পাওয়া যায়নি।', 'err');
-    return;
-  }
+  if (!vids.length) return say('কোনো ভিডিও ফাইল পাওয়া যায়নি।', 'err');
   const remaining = MAX_VIDEOS - videos.length;
-  if (remaining <= 0) {
-    say('সর্বোচ্চ ৩টি ভিডিও রাখা যায়। আগে একটি ডিলিট করুন।', 'err');
-    return;
-  }
-  const toAdd = vids.slice(0, remaining);
-  toAdd.forEach(f => {
-    const id = 'v' + Date.now() + Math.random().toString(36).slice(2, 6);
-    const url = URL.createObjectURL(f);
+  if (remaining <= 0) return say('সর্বোচ্চ ৩টি ভিডিও রাখা যায়।', 'err');
+  vids.slice(0, remaining).forEach(f => {
     videos.push({
-      id, file: f, url, name: f.name,
+      id: 'v' + Date.now() + Math.random().toString(36).slice(2, 6),
+      file: f, url: URL.createObjectURL(f), name: f.name,
       duration: 0, F: null, N: null, analyzed: false
     });
   });
-  if (toAdd.length < vids.length) {
-    say(`শুধু ${toAdd.length}টি যোগ করা হয়েছে (ম্যাক্স ${MAX_VIDEOS})।`, 'info');
-  }
   renderVideoList();
   if (!activeId && videos.length) selectVideo(videos[videos.length - 1].id);
 }
@@ -596,18 +674,15 @@ function removeVideo(id) {
   if (busy) return;
   const idx = videos.findIndex(v => v.id === id);
   if (idx < 0) return;
-  const v = videos[idx];
-  URL.revokeObjectURL(v.url);
+  URL.revokeObjectURL(videos[idx].url);
   videos.splice(idx, 1);
   if (activeId === id) {
     activeId = videos.length ? videos[0].id : null;
-    if (activeId) {
-      selectVideo(activeId);
-    } else {
+    if (activeId) selectVideo(activeId);
+    else {
       $('vwrap').classList.remove('show');
       vid.removeAttribute('src');
-      F = [];
-      N = null;
+      F = []; N = null;
       clearAvatar();
       $('go').disabled = true;
       enableExpr(false);
@@ -639,20 +714,12 @@ function renderVideoList() {
         if (isFinite(this.duration)) {
           v.duration = this.duration;
           const infoEl = card.querySelector('.info');
-          if (infoEl) {
-            infoEl.innerHTML = `${v.duration.toFixed(1)}s <span class="tag ${v.analyzed ? 'done' : 'wait'}">${v.analyzed ? 'বিশ্লেষিত' : 'অপেক্ষমাণ'}</span>`;
-          }
+          if (infoEl) infoEl.innerHTML = `${v.duration.toFixed(1)}s <span class="tag ${v.analyzed ? 'done' : 'wait'}">${v.analyzed ? 'বিশ্লেষিত' : 'অপেক্ষমাণ'}</span>`;
         }
       }, { once: true });
     }
-    card.onclick = e => {
-      if (busy || e.target.classList.contains('del')) return;
-      selectVideo(v.id);
-    };
-    card.querySelector('.del').onclick = e => {
-      e.stopPropagation();
-      removeVideo(v.id);
-    };
+    card.onclick = e => { if (!busy && !e.target.classList.contains('del')) selectVideo(v.id); };
+    card.querySelector('.del').onclick = e => { e.stopPropagation(); removeVideo(v.id); };
     list.appendChild(card);
   });
   drop.style.display = videos.length >= MAX_VIDEOS ? 'none' : 'block';
@@ -668,61 +735,42 @@ function selectVideo(id) {
   $('go').disabled = busy;
   renderVideoList();
   stopAnim();
+  if (v.analyzed && v.F && v.N) applyFramesToView(v.F, v.N, 'এই ভিডিও ইতিমধ্যে বিশ্লেষিত।');
+  else { F = []; N = null; clearAvatar(); enableExpr(false); say('এই ভিডিও সিলেক্ট করা হয়েছে। বিশ্লেষণ চাপুন।', 'info'); }
+}
 
-  if (v.analyzed && v.F && v.N) {
-    F = v.F;
-    N = v.N;
-    cv.width = 512;
-    cv.height = Math.round(512 * N.img.height / N.img.width);
-    draw({ a: N.img });
-    updateStats();
-    drawTimeline();
-    showStrip();
-    enableExpr(true);
-    say('এই ভিডিও ইতিমধ্যে বিশ্লেষিত। এক্সপ্রেশন ব্যবহার করুন।', 'ok');
-    $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
-  } else {
-    F = [];
-    N = null;
-    clearAvatar();
-    enableExpr(false);
-    say('এই ভিডিও সিলেক্ট করা হয়েছে। বিশ্লেষণ চাপুন।', 'info');
-  }
+function applyFramesToView(frames, neutral, msg) {
+  F = frames; N = neutral;
+  cv.width = 512;
+  cv.height = Math.max(256, Math.round(512 * N.img.height / N.img.width));
+  draw({ a: N.img });
+  updateStats(); drawTimeline(); showStrip(); enableExpr(true);
+  $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
+  say(msg, 'ok');
+  if ($('autoBlink').checked) $('autoBlink').dispatchEvent(new Event('change'));
 }
 
 function clearAvatar() {
   cx.clearRect(0, 0, cv.width, cv.height);
   $('badge').textContent = '—';
-  $('liveMeta').innerHTML = '';
-  $('strip').innerHTML = '';
-  $('sFrames').textContent = '—';
-  $('sYaw').textContent = '—';
-  $('sSmile').textContent = '—';
-  $('sEye').textContent = '—';
-  if (tx) {
-    tx.setTransform(1, 0, 0, 1, 0, 0);
-    tx.clearRect(0, 0, tl.width, tl.height);
-  }
+  $('liveMeta').innerHTML = ''; $('strip').innerHTML = '';
+  ['sFrames','sYaw','sSmile','sEye'].forEach(id => $(id).textContent = '—');
+  if (tx) { tx.setTransform(1, 0, 0, 1, 0, 0); tx.clearRect(0, 0, tl.width, tl.height); }
 }
 
 function enableExpr(on) {
-  ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => {
+  ['left','right','blink','smile','btnReplay','btnNeutral','btnExport','btnExportJson','btnSaveCache','btnRecord'].forEach(id => {
     $(id).disabled = !on || busy;
   });
 }
 
-/* ===== Analysis helpers ===== */
-let F = [], N = null;
-
+/* Video sampling & Gemini */
 function metaReady() {
   return new Promise((ok, bad) => {
     if (vid.readyState >= 1 && vid.videoWidth) return ok();
+    const cleanup = () => { vid.removeEventListener('loadedmetadata', onMeta); vid.removeEventListener('error', onErr); };
     const onMeta = () => { cleanup(); ok(); };
     const onErr = () => { cleanup(); bad(new Error('ভিডিও খোলা যায়নি')); };
-    const cleanup = () => {
-      vid.removeEventListener('loadedmetadata', onMeta);
-      vid.removeEventListener('error', onErr);
-    };
     vid.addEventListener('loadedmetadata', onMeta, { once: true });
     vid.addEventListener('error', onErr, { once: true });
   });
@@ -730,18 +778,14 @@ function metaReady() {
 function seekTo(t) {
   return new Promise((ok, bad) => {
     if (Math.abs(vid.currentTime - t) < 0.012) return ok();
-    const cleanup = () => {
-      vid.removeEventListener('seeked', done);
-      vid.removeEventListener('error', fail);
-    };
-    const fail = () => { cleanup(); bad(new Error('ফ্রেম পড়া যায়নি')); };
+    const cleanup = () => { vid.removeEventListener('seeked', done); vid.removeEventListener('error', fail); };
     const done = () => { cleanup(); ok(); };
+    const fail = () => { cleanup(); bad(new Error('ফ্রেম পড়া যায়নি')); };
     vid.addEventListener('seeked', done, { once: true });
     vid.addEventListener('error', fail, { once: true });
     vid.currentTime = t;
   });
 }
-
 async function sampleFrames(n) {
   await metaReady();
   const dur = vid.duration;
@@ -753,54 +797,44 @@ async function sampleFrames(n) {
   const g = c.getContext('2d');
   const out = [];
   for (let i = 0; i < n; i++) {
-    const t = Number((dur * (i + 0.5) / n).toFixed(3));
     setProg((i / n) * 42, `ফ্রেম স্যাম্পল: ${i + 1}/${n}`);
-    await seekTo(t);
+    await seekTo(Number((dur * (i + 0.5) / n).toFixed(3)));
     g.drawImage(vid, 0, 0, c.width, c.height);
     out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.65) });
   }
   return out;
 }
-
 async function askGemini(key, model, list) {
   const parts = [{ text: PROMPT }];
   for (const f of list) {
     parts.push({ text: 'Frame ' + f.index + ':' });
     parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } });
   }
-  setProg(52, 'Gemini-কে পাঠানো হচ্ছে…');
+  const genCfg = { responseMimeType: 'application/json', temperature: 0.15 };
+  const think = $('thinking').value;
+  if (think) genCfg.thinkingConfig = { thinkingLevel: think };
+
+  setProg(52, `${model}-কে পাঠানো হচ্ছে…`);
   const r = await fetch(
     'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.15 }
-      })
+      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: genCfg })
     }
   );
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + r.status));
-  const cand = data.candidates && data.candidates[0];
-  const text = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('').trim();
+  const text = ((data.candidates?.[0]?.content?.parts) || []).map(p => p.text || '').join('').trim();
   if (!text) throw new Error('মডেল কোনো উত্তর দেয়নি');
-  try {
-    return JSON.parse(text.replace(/^```(json)?/i, '').replace(/```$/, '').trim());
-  } catch {
-    throw new Error('JSON পার্স ব্যর্থ');
-  }
+  try { return JSON.parse(text.replace(/^```(json)?/i, '').replace(/```$/, '').trim()); }
+  catch { throw new Error('JSON পার্স ব্যর্থ'); }
 }
 
 function draw(s) {
-  const W = cv.width, H = cv.height;
   cx.globalAlpha = 1;
-  cx.drawImage(s.a, 0, 0, W, H);
-  if (s.b) {
-    cx.globalAlpha = s.t;
-    cx.drawImage(s.b, 0, 0, W, H);
-    cx.globalAlpha = 1;
-  }
+  cx.drawImage(s.a, 0, 0, cv.width, cv.height);
+  if (s.b) { cx.globalAlpha = s.t; cx.drawImage(s.b, 0, 0, cv.width, cv.height); cx.globalAlpha = 1; }
 }
 function stopAnim() {
   if (anim) clearInterval(anim);
@@ -822,9 +856,7 @@ function run(seq, endImg = N && N.img, label = 'নিউট্রাল', btnId
 
 function updateStats() {
   if (!F.length) return;
-  const yaws = F.map(f => f.yaw);
-  const smiles = F.map(f => f.smile);
-  const eyes = F.map(f => f.eye);
+  const yaws = F.map(f => f.yaw), smiles = F.map(f => f.smile), eyes = F.map(f => f.eye);
   $('sFrames').textContent = F.length;
   $('sYaw').textContent = Math.min(...yaws).toFixed(0) + '°…' + Math.max(...yaws).toFixed(0) + '°';
   $('sSmile').textContent = Math.max(...smiles).toFixed(2);
@@ -834,75 +866,56 @@ function updateStats() {
 function drawTimeline() {
   if (!F.length) return;
   const dpr = window.devicePixelRatio || 1;
-  const w = Math.max(100, tl.parentElement.clientWidth);
-  const h = 64;
-  tl.width = Math.round(w * dpr);
-  tl.height = Math.round(h * dpr);
-  tl.style.width = w + 'px';
-  tl.style.height = h + 'px';
-  tx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  tx.clearRect(0, 0, w, h);
+  const w = Math.max(100, tl.parentElement.clientWidth), h = 64;
+  tl.width = Math.round(w * dpr); tl.height = Math.round(h * dpr);
+  tl.style.width = w + 'px'; tl.style.height = h + 'px';
+  tx.setTransform(dpr, 0, 0, dpr, 0, 0); tx.clearRect(0, 0, w, h);
 
   const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  const yawColor = isLight ? '#0d9488' : '#2ee6d6';
-  const smileColor = isLight ? '#db2777' : '#f472b6';
-
+  const yawColor = isLight ? '#0d9488' : '#2ee6d6', smileColor = isLight ? '#db2777' : '#f472b6';
   tx.strokeStyle = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
-  tx.beginPath();
-  tx.moveTo(0, h / 2); tx.lineTo(w, h / 2); tx.stroke();
+  tx.beginPath(); tx.moveTo(0, h / 2); tx.lineTo(w, h / 2); tx.stroke();
 
-  const yawMax = Math.max(25, ...F.map(f => Math.abs(f.yaw)));
-  const denom = Math.max(1, F.length - 1);
-  tx.beginPath();
-  tx.strokeStyle = yawColor;
-  tx.lineWidth = 1.8;
+  const yawMax = Math.max(25, ...F.map(f => Math.abs(f.yaw))), denom = Math.max(1, F.length - 1);
+  tx.beginPath(); tx.strokeStyle = yawColor; tx.lineWidth = 1.8;
   F.forEach((f, i) => {
-    const x = (i / denom) * w;
-    const y = h / 2 - (f.yaw / yawMax) * (h * 0.42);
+    const x = (i / denom) * w, y = h / 2 - (f.yaw / yawMax) * (h * 0.42);
     i === 0 ? tx.moveTo(x, y) : tx.lineTo(x, y);
   });
   tx.stroke();
 
-  tx.beginPath();
-  tx.fillStyle = smileColor + '33';
-  tx.moveTo(0, h);
-  F.forEach((f, i) => {
-    const x = (i / denom) * w;
-    const y = h - f.smile * (h * 0.55);
-    tx.lineTo(x, y);
-  });
-  tx.lineTo(w, h);
-  tx.closePath();
-  tx.fill();
+  tx.beginPath(); tx.fillStyle = smileColor + '33'; tx.moveTo(0, h);
+  F.forEach((f, i) => tx.lineTo((i / denom) * w, h - f.smile * (h * 0.55)));
+  tx.lineTo(w, h); tx.closePath(); tx.fill();
 }
 
+$('tlTrack').onclick = e => {
+  if (!F.length) return;
+  const rect = $('tlTrack').getBoundingClientRect();
+  const idx = Math.min(F.length - 1, Math.max(0, Math.round(((e.clientX - rect.left) / rect.width) * (F.length - 1))));
+  stopAnim(); draw({ a: F[idx].img }); $('badge').textContent = 'ফ্রেম ' + idx;
+};
+
 function showStrip() {
-  const strip = $('strip');
-  strip.innerHTML = '';
+  const strip = $('strip'); strip.innerHTML = '';
   const step = Math.max(1, Math.floor(F.length / 16));
   F.forEach((f, i) => {
     if (i % step && i !== F.length - 1) return;
     const img = document.createElement('img');
     img.src = f.img.src;
     img.className = (f === N ? 'neu' : '');
-    img.title = '#' + i + '  yaw ' + f.yaw.toFixed(0) + '°  smile ' + f.smile.toFixed(2);
+    img.title = `#${i} yaw ${f.yaw.toFixed(0)}° smile ${f.smile.toFixed(2)}`;
     img.onclick = () => {
-      stopAnim();
-      draw({ a: f.img });
-      $('badge').textContent = 'ফ্রেম ' + i;
-      strip.querySelectorAll('img').forEach(x => x.classList.remove('sel'));
-      img.classList.add('sel');
+      stopAnim(); draw({ a: f.img }); $('badge').textContent = 'ফ্রেম ' + i;
+      strip.querySelectorAll('img').forEach(x => x.classList.remove('sel')); img.classList.add('sel');
       $('liveMeta').innerHTML =
-        '<span class="chip">yaw ' + f.yaw.toFixed(1) + '°</span>' +
-        '<span class="chip">pitch ' + f.pitch.toFixed(1) + '°</span>' +
-        '<span class="chip">eye ' + f.eye.toFixed(2) + '</span>' +
-        '<span class="chip">smile ' + f.smile.toFixed(2) + '</span>';
+        `<span class="chip">yaw ${f.yaw.toFixed(1)}°</span><span class="chip">pitch ${f.pitch.toFixed(1)}°</span>` +
+        `<span class="chip">eye ${f.eye.toFixed(2)}</span><span class="chip">smile ${f.smile.toFixed(2)}</span>`;
     };
     strip.appendChild(img);
   });
 }
 
-/* ===== Analyze active video ===== */
 $('go').onclick = async () => {
   if (busy) return;
   const key = $('key').value.trim();
@@ -911,21 +924,12 @@ $('go').onclick = async () => {
   if (!v) return say('আগে একটি ভিডিও সিলেক্ট করুন।', 'err');
 
   const n = Math.min(80, Math.max(16, parseInt($('count').value, 10) || 36));
-  const model = $('model').value;
+  const model = getSelectedModel();
 
-  busy = true;
-  $('go').disabled = true;
-  btnChoose.disabled = true;
-  enableExpr(false);
-  renderVideoList();
-  stopAnim();
-  $('strip').innerHTML = '';
-
+  busy = true; $('go').disabled = true; btnChoose.disabled = true; enableExpr(false); renderVideoList(); stopAnim(); $('strip').innerHTML = '';
   try {
-    vid.src = v.url;
-    await metaReady();
+    vid.src = v.url; await metaReady();
     const list = await sampleFrames(n);
-    setProg(48, 'Gemini বিশ্লেষণ…');
     const res = await askGemini(key, model, list);
     setProg(78, 'ফ্রেম প্রসেসিং…');
 
@@ -935,53 +939,27 @@ $('go').onclick = async () => {
     for (const f of list) {
       const p = by.get(f.index) || {};
       frames.push({
-        img: await loadImg(f.dataUrl),
-        yaw: num(p.yaw, 0),
-        pitch: num(p.pitch, 0),
-        eye: num(p.eye_open, 1),
-        smile: num(p.smile, 0)
+        img: await loadImg(f.dataUrl), dataUrl: f.dataUrl,
+        yaw: num(p.yaw, 0), pitch: num(p.pitch, 0), eye: num(p.eye_open, 1), smile: num(p.smile, 0)
       });
     }
-
     const neutral = frames.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
       .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0] || frames[0];
 
-    v.F = frames;
-    v.N = neutral;
-    v.analyzed = true;
-
-    if (activeId === v.id) {
-      F = frames;
-      N = neutral;
-      cv.width = 512;
-      cv.height = Math.round(512 * N.img.height / N.img.width);
-      draw({ a: N.img });
-      updateStats();
-      drawTimeline();
-      showStrip();
-      $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
-    }
-
-    setProg(100, 'সম্পন্ন');
-    setTimeout(hideProg, 800);
-    say('বিশ্লেষণ সম্পন্ন! এক্সপ্রেশন ব্যবহার করুন।', 'ok');
+    v.F = frames; v.N = neutral; v.analyzed = true;
+    if (activeId === v.id) applyFramesToView(frames, neutral, `${model} দিয়ে বিশ্লেষণ সম্পন্ন!`);
+    setProg(100, 'সম্পন্ন'); setTimeout(hideProg, 800);
   } catch (err) {
-    hideProg();
-    say('ত্রুটি: ' + err.message + hint(err), 'err');
+    hideProg(); say('ত্রুটি: ' + err.message + hint(err), 'err');
   } finally {
-    busy = false;
-    $('go').disabled = !getActive();
-    btnChoose.disabled = false;
-    enableExpr(Boolean(F.length && N));
-    renderVideoList();
+    busy = false; $('go').disabled = !getActive(); btnChoose.disabled = false; enableExpr(Boolean(F.length && N)); renderVideoList();
   }
 };
 
-/* ===== Expressions ===== */
+/* Expressions */
 function sweep(side) {
   if (!F.length || !N) return null;
-  const v = F.filter(f => f.eye >= 0.55 && f.smile < 0.4);
-  const c = N.yaw;
+  const v = F.filter(f => f.eye >= 0.55 && f.smile < 0.4), c = N.yaw;
   const list = side < 0 ? v.filter(f => f.yaw < c - 2.5) : v.filter(f => f.yaw > c + 2.5);
   if (list.length < 2) return null;
   list.sort((a, b) => (side < 0 ? b.yaw - a.yaw : a.yaw - b.yaw));
@@ -990,74 +968,115 @@ function sweep(side) {
   if (out[out.length - 1] !== list[list.length - 1]) out.push(list[list.length - 1]);
   return out.concat(out.slice(0, -1).reverse()).map(f => ({ a: f.img }));
 }
-
-$('left').onclick = () => {
-  const seq = sweep(-1);
-  if (!seq) return say('বামে ঘোরা শনাক্ত হয়নি।', 'err');
-  run(seq, N.img, 'বামে ঘোরা', 'left');
-};
-$('right').onclick = () => {
-  const seq = sweep(1);
-  if (!seq) return say('ডানে ঘোরা শনাক্ত হয়নি।', 'err');
-  run(seq, N.img, 'ডানে ঘোরা', 'right');
-};
+$('left').onclick = () => { const seq = sweep(-1); seq ? run(seq, N.img, 'বামে ঘোরা', 'left') : say('বামে ঘোরা শনাক্ত হয়নি।', 'err'); };
+$('right').onclick = () => { const seq = sweep(1); seq ? run(seq, N.img, 'ডানে ঘোরা', 'right') : say('ডানে ঘোরা শনাক্ত হয়নি।', 'err'); };
 $('blink').onclick = () => {
   if (!F.length) return;
   const c = F.reduce((m, f) => f.eye < m.eye ? f : m, F[0]);
   if (c.eye > 0.42) return say('পলক শনাক্ত হয়নি।', 'err');
   const o = F.filter(f => f.eye >= 0.75).sort((a, b) => dist(a, c) - dist(b, c))[0];
   if (!o) return say('খোলা চোখের ফ্রেম কম।', 'err');
-  run([
-    { a: o.img }, { a: o.img, b: c.img, t: 0.4 },
-    { a: c.img }, { a: c.img }, { a: c.img }, { a: c.img },
-    { a: c.img, b: o.img, t: 0.4 }
-  ], o.img, 'পলক', 'blink');
+  run([{ a: o.img }, { a: o.img, b: c.img, t: 0.4 }, { a: c.img }, { a: c.img }, { a: c.img }, { a: c.img }, { a: c.img, b: o.img, t: 0.4 }], o.img, 'পলক', 'blink');
 };
 $('smile').onclick = () => {
   if (!F.length) return;
   const s = F.filter(f => f.eye >= 0.55).sort((a, b) => b.smile - a.smile)[0];
   if (!s || s.smile < smileThreshold * 0.5) return say('হাসি শনাক্ত হয়নি বা ইনটেনসিটি কম।', 'err');
   const n0 = F.filter(f => f.eye >= 0.55 && f.smile <= 0.18).sort((a, b) => dist(a, s) - dist(b, s))[0] || N;
-  const steps = 8;
   const seq = [];
-  for (let k = 1; k <= steps; k++) seq.push({ a: n0.img, b: s.img, t: k / steps });
+  for (let k = 1; k <= 8; k++) seq.push({ a: n0.img, b: s.img, t: k / 8 });
   for (let k = 0; k < 14; k++) seq.push({ a: s.img });
-  for (let k = 1; k <= steps; k++) seq.push({ a: s.img, b: n0.img, t: k / steps });
+  for (let k = 1; k <= 8; k++) seq.push({ a: s.img, b: n0.img, t: k / 8 });
   run(seq, n0.img, 'হাসি', 'smile');
 };
 
-$('btnNeutral').onclick = () => {
-  stopAnim();
-  if (N) draw({ a: N.img });
-  $('badge').textContent = 'নিউট্রাল';
-};
+$('btnNeutral').onclick = () => { stopAnim(); if (N) draw({ a: N.img }); $('badge').textContent = 'নিউট্রাল'; };
 $('btnReplay').onclick = async () => {
   if (!F.length) return;
-  const play = () => new Promise(r => setTimeout(r, 1500));
-  $('left').click(); await play();
-  $('right').click(); await play();
-  $('blink').click(); await play();
-  $('smile').click(); await play();
+  const wait = () => new Promise(r => setTimeout(r, 1500));
+  $('left').click(); await wait(); $('right').click(); await wait(); $('blink').click(); await wait(); $('smile').click(); await wait();
   say('সব এক্সপ্রেশন রিপ্লে শেষ।', 'ok');
 };
+
+/* Export PNG, JSON, Local Cache & WebM Recording */
 $('btnExport').onclick = () => {
   if (!cv.width) return;
   const a = document.createElement('a');
   a.download = 'avatar-studio-' + Date.now() + '.png';
-  a.href = cv.toDataURL('image/png');
-  a.click();
+  a.href = cv.toDataURL('image/png'); a.click();
   say('PNG ডাউনলোড হয়েছে।', 'ok');
+};
+
+function buildPayload() {
+  return {
+    model: getSelectedModel(),
+    neutralIndex: Math.max(0, F.indexOf(N)),
+    frames: F.map(f => ({ dataUrl: f.dataUrl || f.img.src, yaw: f.yaw, pitch: f.pitch, eye: f.eye, smile: f.smile }))
+  };
+}
+$('btnExportJson').onclick = () => {
+  if (!F.length) return;
+  const blob = new Blob([JSON.stringify(buildPayload())], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'avatar-data-' + Date.now() + '.json';
+  a.click();
+  say('JSON এক্সপোর্ট হয়েছে।', 'ok');
+};
+$('btnSaveCache').onclick = () => {
+  if (!F.length) return;
+  try {
+    localStorage.setItem('as-ultra-cache', JSON.stringify(buildPayload()));
+    say('ব্রাউজারে সেশন সেভ হয়েছে।', 'ok');
+  } catch { say('ক্যাশ সাইজ বড়, JSON এক্সপোর্ট ব্যবহার করুন।', 'err'); }
+};
+$('btnImportJson').onclick = () => { $('jsonFile').value = ''; $('jsonFile').click(); };
+$('jsonFile').onchange = async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const frames = [];
+    for (const r of (data.frames || [])) {
+      frames.push({ img: await loadImg(r.dataUrl), dataUrl: r.dataUrl, yaw: num(r.yaw, 0), pitch: num(r.pitch, 0), eye: num(r.eye, 1), smile: num(r.smile, 0) });
+    }
+    if (!frames.length) throw new Error('ফ্রেম নেই');
+    applyFramesToView(frames, frames[data.neutralIndex] || frames[0], 'JSON ডেটা লোড হয়েছে।');
+  } catch (err) { say('JSON লোড ব্যর্থ: ' + err.message, 'err'); }
+};
+
+$('btnRecord').onclick = () => {
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+    return;
+  }
+  if (!cv.captureStream || typeof MediaRecorder === 'undefined') return say('এই ব্রাউজারে WebM রেকর্ড সাপোর্ট নেই।', 'err');
+  recChunks = [];
+  const stream = cv.captureStream(fps);
+  recorder = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+  recorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(recChunks, { type: 'video/webm' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'avatar-rec-' + Date.now() + '.webm';
+    a.click();
+    $('btnRecord').classList.remove('rec');
+    $('btnRecord').textContent = '🎥 Rec';
+    say('WebM ভিডিও ডাউনলোড হয়েছে।', 'ok');
+  };
+  recorder.start();
+  $('btnRecord').classList.add('rec');
+  $('btnRecord').textContent = '⏹ Stop';
+  $('btnReplay').click();
 };
 
 window.addEventListener('keydown', e => {
   if (e.target.matches('input, select, textarea')) return;
   const k = e.key.toLowerCase();
-  if (k === 'a') $('left').click();
-  if (k === 'd') $('right').click();
-  if (k === 'b') $('blink').click();
-  if (k === 's') $('smile').click();
-  if (k === 'r') $('btnReplay').click();
-  if (k === 'n') $('btnNeutral').click();
+  if (k === 'a') $('left').click(); if (k === 'd') $('right').click();
+  if (k === 'b') $('blink').click(); if (k === 's') $('smile').click();
+  if (k === 'r') $('btnReplay').click(); if (k === 'n') $('btnNeutral').click();
 });
 window.addEventListener('resize', () => { if (F.length) drawTimeline(); });
 </script>

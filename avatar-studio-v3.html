@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Avatar Studio</title>
+<style>
+:root{--paper:#f3f4f1;--surface:#e8ebe9;--ink:#17202a;--muted:#5d6977;--rule:#d3d9df;--accent:#0f6e80;--blink:#c94425;--ok:#2d6a4b}
+@media (prefers-color-scheme:dark){:root{--paper:#11161c;--surface:#1a212a;--ink:#e6eaef;--muted:#95a1af;--rule:#29323c;--accent:#5fb4c4;--blink:#ff7a57;--ok:#72c59a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans Bengali","Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:1.5rem;font-weight:650;margin:0 0 4px}
+h2{font-size:1rem;font-weight:650;margin:0 0 12px}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.block{border-top:1px solid var(--rule);padding:18px 0 24px}
+.fields{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:14px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+button{font:inherit;padding:9px 18px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:.88rem;color:var(--muted);margin:12px 0 0;max-width:72ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.status{min-height:1.5em;margin-top:14px;font-size:.95rem}
+.ok{color:var(--ok)}
+.err{color:var(--blink)}
+video,canvas{display:block;width:100%;background:#000;border-radius:6px}
+#src{max-height:220px;margin-top:6px}
+#cv{max-width:420px;margin:0 auto}
+@media (max-width:720px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Avatar Studio</h1>
+<p class="lede">একটি ভিডিও থেকে মুখের ডানে-বামে ঘোরা, পলক ও হাসি তুলে এনে বাটন চাপলে সেগুলো দেখায়।</p>
+
+<section class="block">
+<h2>সেটিংস</h2>
+<div class="fields">
+<div><label for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" placeholder="আপনার key বসান"></div>
+<div><label for="model">মডেলের নাম</label><input id="model" value="gemini-3.6-flash" spellcheck="false"></div>
+<div><label for="count">ফ্রেম সংখ্যা (২৪ থেকে ১২০)</label><input id="count" type="number" min="24" max="120" value="72"></div>
+</div>
+<p class="note">key শুধু এই পেজের মেমোরিতে থাকে। কোথাও সেভ হয় না, শুধু Google-এর Gemini API-তে পাঠানো হয়।</p>
+</section>
+
+<section class="block">
+<h2>ভিডিও</h2>
+<p class="note">ভিডিও ১০ থেকে ১৫ সেকেন্ড হলে ভালো। সামনে তাকিয়ে সোজা বসুন, তারপর ধীরে মাথা একবার বামে ও একবার ডানে ঘোরান, এরপর ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রাখুন, শেষে ২ সেকেন্ড হাসুন।</p>
+<label for="file" style="margin-top:14px">ভিডিও ফাইল বাছুন</label>
+<input id="file" type="file" accept="video/*">
+<video id="src" controls playsinline muted></video>
+<div class="row"><button id="go" disabled>ভিডিও বিশ্লেষণ করুন</button></div>
+</section>
+
+<section class="block">
+<h2>অ্যাভাটার</h2>
+<canvas id="cv" width="512" height="512" aria-label="অ্যাভাটার"></canvas>
+<div class="row">
+<button id="right" disabled>ডানে</button>
+<button id="left" disabled>বামে</button>
+<button id="blink" disabled>পলক</button>
+<button id="smile" disabled>হাসি</button>
+</div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), cx = cv.getContext('2d'), vid = $('src');
+let F = [], N = null, anim = null;
+
+const PROMPT = [
+  "You are given numbered frames, in time order, from one person's face video.",
+  "For EACH frame return: index (same integer as its label); yaw (head turn in degrees: negative = turned left, positive = turned right, range -45 to 45); pitch (head up or down in degrees, range -30 to 30); eye_open (0 = fully closed, 1 = fully open); smile (0 = neutral mouth, 1 = big smile).",
+  'Return ONLY JSON of this form: {"frames":[{"index":0,"yaw":0,"pitch":0,"eye_open":1,"smile":0}]} with exactly one entry per frame and no other text.'
+].join("\n");
+
+const say = (msg, cls = '') => { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; };
+const num = (x, d) => (typeof x === 'number' && isFinite(x)) ? x : d;
+const dist = (a, b) => Math.abs(a.yaw - b.yaw) + Math.abs(a.pitch - b.pitch);
+const hint = e => /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? ' — Google-এ কল যায়নি। ইন্টারনেট ও key দেখুন।' : '';
+const loadImg = src => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src; });
+
+$('file').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  vid.src = URL.createObjectURL(f);
+  $('go').disabled = false;
+  say('ভিডিও লোড হচ্ছে…');
+  vid.onloadedmetadata = () => say('ভিডিও প্রস্তুত। এবার "ভিডিও বিশ্লেষণ করুন" চাপুন।', 'ok');
+};
+
+function metaReady() {
+  return new Promise((ok, bad) => {
+    if (vid.readyState >= 1 && vid.videoWidth) return ok();
+    vid.addEventListener('loadedmetadata', () => ok(), { once: true });
+    vid.addEventListener('error', () => bad(new Error('ভিডিওটি খোলা যাচ্ছে না')), { once: true });
+  });
+}
+
+function seekTo(t) {
+  return new Promise((ok, bad) => {
+    if (Math.abs(vid.currentTime - t) < 0.01) return ok();
+    const fail = () => { vid.removeEventListener('seeked', done); bad(new Error('ভিডিওর একটি ফ্রেম পড়া যায়নি')); };
+    const done = () => { vid.removeEventListener('error', fail); ok(); };
+    vid.addEventListener('seeked', done, { once: true });
+    vid.addEventListener('error', fail, { once: true });
+    vid.currentTime = t;
+  });
+}
+
+async function sampleFrames(n) {
+  await metaReady();
+  const dur = vid.duration;
+  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পড়া যাচ্ছে না');
+  const k = Math.min(1, 384 / vid.videoWidth);
+  const c = document.createElement('canvas');
+  c.width = Math.round(vid.videoWidth * k);
+  c.height = Math.round(vid.videoHeight * k);
+  const g = c.getContext('2d');
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = Number((dur * (i + 0.5) / n).toFixed(2));
+    say('ফ্রেম নেওয়া হচ্ছে: ' + (i + 1) + ' / ' + n);
+    await seekTo(t);
+    g.drawImage(vid, 0, 0, c.width, c.height);
+    out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.7) });
+  }
+  return out;
+}
+
+async function askGemini(key, model, list) {
+  const parts = [{ text: PROMPT }];
+  for (const f of list) {
+    parts.push({ text: 'Frame ' + f.index + ':' });
+    parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } });
+  }
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } })
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + r.status));
+  const cand = data.candidates && data.candidates[0];
+  const text = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('').trim();
+  if (!text) throw new Error('মডেল কোনো উত্তর দেয়নি');
+  try {
+    return JSON.parse(text.replace(/^```(json)?/i, '').replace(/```$/, '').trim());
+  } catch (_) {
+    throw new Error('মডেলের উত্তর JSON হিসেবে পড়া যায়নি');
+  }
+}
+
+function draw(s) {
+  const W = cv.width, H = cv.height;
+  cx.globalAlpha = 1;
+  cx.drawImage(s.a, 0, 0, W, H);
+  if (s.b) { cx.globalAlpha = s.t; cx.drawImage(s.b, 0, 0, W, H); cx.globalAlpha = 1; }
+}
+
+function stopAnim() { if (anim) clearInterval(anim); anim = null; }
+
+function run(seq, endImg = N.img) {
+  stopAnim();
+  let i = 0;
+  anim = setInterval(() => {
+    if (i < seq.length) return draw(seq[i++]);
+    stopAnim();
+    draw({ a: endImg });
+  }, 1000 / 15);
+}
+
+$('go').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) return say('আগে আপনার Gemini API key বসান।', 'err');
+  if (!vid.src) return say('আগে একটি ভিডিও বাছুন।', 'err');
+  const n = Math.min(120, Math.max(24, parseInt($('count').value, 10) || 72));
+  const model = $('model').value.trim().replace(/^models\//, '');
+  $('go').disabled = true;
+  ['left', 'right', 'blink', 'smile'].forEach(id => $(id).disabled = true);
+  stopAnim();
+  try {
+    const list = await sampleFrames(n);
+    say('Gemini ভিডিওটি বিশ্লেষণ করছে। কয়েক সেকেন্ড লাগতে পারে…');
+    const res = await askGemini(key, model, list);
+    const arr = Array.isArray(res) ? res : (res.frames || []);
+    const by = new Map(arr.map(r => [Number(r.index), r]));
+    F = [];
+    for (const f of list) {
+      const p = by.get(f.index) || {};
+      F.push({ img: await loadImg(f.dataUrl), yaw: num(p.yaw, 0), pitch: num(p.pitch, 0), eye: num(p.eye_open, 1), smile: num(p.smile, 0) });
+    }
+    cv.width = 512;
+    cv.height = Math.round(512 * F[0].img.height / F[0].img.width);
+    N = F.filter(f => f.eye >= 0.7 && f.smile <= 0.25)
+         .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0] || F[0];
+    draw({ a: N.img });
+    ['left', 'right', 'blink', 'smile'].forEach(id => $(id).disabled = false);
+    say('প্রস্তুত। এবার যে বাটনে চাপ দেবেন, সেই অভিব্যক্তি দেখা যাবে।', 'ok');
+  } catch (err) {
+    say('ত্রুটি: ' + err.message + hint(err), 'err');
+  } finally {
+    $('go').disabled = false;
+  }
+};
+
+function sweep(side) {
+  const v = F.filter(f => f.eye >= 0.6 && f.smile < 0.4);
+  const c = N.yaw;
+  const list = side < 0 ? v.filter(f => f.yaw < c - 3) : v.filter(f => f.yaw > c + 3);
+  if (list.length < 2) return null;
+  list.sort((a, b) => (side < 0 ? b.yaw - a.yaw : a.yaw - b.yaw));
+  const step = Math.max(1, Math.ceil(list.length / 12));
+  const out = list.filter((_, i) => i % step === 0);
+  if (out[out.length - 1] !== list[list.length - 1]) out.push(list[list.length - 1]);
+  return out.concat(out.slice(0, -1).reverse()).map(f => ({ a: f.img }));
+}
+
+$('left').onclick = () => {
+  const seq = sweep(-1);
+  if (!seq) return say('এই ভিডিওতে বামে মাথা ঘোরানো শনাক্ত হয়নি। ভিডিওতে ধীরে বামে ঘোরান।', 'err');
+  run(seq, N.img);
+};
+
+$('right').onclick = () => {
+  const seq = sweep(1);
+  if (!seq) return say('এই ভিডিওতে ডানে মাথা ঘোরানো শনাক্ত হয়নি। ভিডিওতে ধীরে ডানে ঘোরান।', 'err');
+  run(seq, N.img);
+};
+
+$('blink').onclick = () => {
+  const c = F.reduce((m, f) => (f.eye < m.eye ? f : m), F[0]);
+  if (c.eye > 0.45) return say('এই ভিডিওতে পলক শনাক্ত হয়নি। ভিডিওতে ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রাখুন।', 'err');
+  const o = F.filter(f => f.eye >= 0.75).sort((a, b) => dist(a, c) - dist(b, c))[0];
+  if (!o) return say('খোলা চোখের ফ্রেম যথেষ্ট নেই।', 'err');
+  run([
+    { a: o.img }, { a: o.img, b: c.img, t: 0.5 }, { a: c.img }, { a: c.img },
+    { a: c.img }, { a: c.img, b: o.img, t: 0.5 }
+  ], o.img);
+};
+
+$('smile').onclick = () => {
+  const s = F.filter(f => f.eye >= 0.6).sort((a, b) => b.smile - a.smile)[0];
+  if (!s || s.smile < 0.35) return say('এই ভিডিওতে হাসি শনাক্ত হয়নি। ভিডিওতে ২ সেকেন্ড হাসুন।', 'err');
+  const n0 = F.filter(f => f.eye >= 0.6 && f.smile <= 0.2).sort((a, b) => dist(a, s) - dist(b, s))[0] || N;
+  const seq = [];
+  for (let k = 1; k <= 6; k++) seq.push({ a: n0.img, b: s.img, t: k / 6 });
+  for (let k = 0; k < 10; k++) seq.push({ a: s.img });
+  for (let k = 1; k <= 6; k++) seq.push({ a: s.img, b: n0.img, t: k / 6 });
+  run(seq, n0.img);
+};
+</script>
+</body>
+</html>

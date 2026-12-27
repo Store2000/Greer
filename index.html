@@ -173,7 +173,8 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
   border: none; background: transparent; color: var(--muted);
   cursor: pointer; font-size: 1rem; flex-shrink: 0;
 }
-.vcard .del:hover { color: var(--danger); background: rgba(248,113,113,0.1); }
+.vcard .del:hover:not(:disabled) { color: var(--danger); background: rgba(248,113,113,0.1); }
+.vcard .del:disabled { opacity: 0.35; cursor: default; }
 
 .video-box {
   display: none; border-radius: 12px; overflow: hidden;
@@ -343,17 +344,15 @@ canvas { display: block; width: 100%; background: #05080d; }
           <div class="field">
             <label>মডেল</label>
             <select id="model">
-              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
               <option value="gemini-2.0-flash">gemini-2.0-flash</option>
               <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
-              <option value="gemini-1.5-flash">gemini-1.5-flash</option>
-              <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
             </select>
           </div>
           <div class="field">
             <label>ফ্রেম সংখ্যা</label>
-            <input id="count" type="number" min="24" max="120" value="72">
+            <input id="count" type="number" min="16" max="80" value="36">
           </div>
         </div>
         <p class="note">Key শুধু এই সেশনে থাকে। সর্বোচ্চ ৩টি ভিডিও একসাথে রাখা যায়।</p>
@@ -479,7 +478,7 @@ const vid = $('src');
 const MAX_VIDEOS = 3;
 let videos = [];       // { id, file, url, name, duration, F, N, analyzed }
 let activeId = null;
-let anim = null, fps = 16, smileThreshold = 0.7;
+let anim = null, fps = 16, smileThreshold = 0.7, busy = false;
 
 const PROMPT = [
   "You are given numbered frames, in time order, from one person's face video.",
@@ -511,6 +510,9 @@ const loadImg = src => new Promise((ok, bad) => {
   im.onerror = bad;
   im.src = src;
 });
+const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[m]));
 
 function getActive() {
   return videos.find(v => v.id === activeId) || null;
@@ -526,7 +528,7 @@ themeBtn.onclick = () => {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('as-ultra-theme', next);
   themeBtn.textContent = next === 'light' ? '☀' : '☾';
-  if (getActive()?.F?.length) drawTimeline();
+  if (F.length) drawTimeline();
 };
 
 /* Speed & Intensity */
@@ -545,20 +547,23 @@ const fileInput = $('file');
 const btnChoose = $('btnChoose');
 
 function openFilePicker() {
+  if (busy) return;
   fileInput.value = '';
   fileInput.click();
 }
 btnChoose.onclick = openFilePicker;
 drop.onclick = openFilePicker;
 
-drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragover = e => { e.preventDefault(); if (!busy) drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = e => {
   e.preventDefault();
   drop.classList.remove('over');
-  addFiles([...e.dataTransfer.files]);
+  if (!busy) addFiles([...e.dataTransfer.files]);
 };
-fileInput.onchange = e => addFiles([...e.target.files]);
+fileInput.onchange = e => {
+  if (!busy) addFiles([...e.target.files]);
+};
 
 function addFiles(fileList) {
   const vids = fileList.filter(f => f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(f.name));
@@ -588,6 +593,7 @@ function addFiles(fileList) {
 }
 
 function removeVideo(id) {
+  if (busy) return;
   const idx = videos.findIndex(v => v.id === id);
   if (idx < 0) return;
   const v = videos[idx];
@@ -595,12 +601,16 @@ function removeVideo(id) {
   videos.splice(idx, 1);
   if (activeId === id) {
     activeId = videos.length ? videos[0].id : null;
-    if (activeId) selectVideo(activeId);
-    else {
+    if (activeId) {
+      selectVideo(activeId);
+    } else {
       $('vwrap').classList.remove('show');
       vid.removeAttribute('src');
+      F = [];
+      N = null;
       clearAvatar();
       $('go').disabled = true;
+      enableExpr(false);
       say('ভিডিও যোগ করুন।', 'info');
     }
   }
@@ -614,21 +624,29 @@ function renderVideoList() {
     const card = document.createElement('div');
     card.className = 'vcard' + (v.id === activeId ? ' active' : '');
     card.innerHTML = `
-      <video src="${v.url}" muted playsinline></video>
+      <video src="${v.url}" muted playsinline preload="metadata"></video>
       <div class="meta">
-        <div class="name">${v.name}</div>
+        <div class="name">${escapeHtml(v.name)}</div>
         <div class="info">${v.duration ? v.duration.toFixed(1) + 's' : 'লোড হচ্ছে…'}
-          <span class="tag \( {v.analyzed ? 'done' : 'wait'}"> \){v.analyzed ? 'বিশ্লেষিত' : 'অপেক্ষমাণ'}</span>
+          <span class="tag ${v.analyzed ? 'done' : 'wait'}">${v.analyzed ? 'বিশ্লেষিত' : 'অপেক্ষমাণ'}</span>
         </div>
       </div>
-      <button class="del" title="মুছুন">×</button>
+      <button class="del" title="মুছুন" ${busy ? 'disabled' : ''}>×</button>
     `;
-    card.querySelector('video').addEventListener('loadedmetadata', function() {
-      v.duration = this.duration;
-      renderVideoList();
-    }, { once: true });
+    const thumb = card.querySelector('video');
+    if (!v.duration) {
+      thumb.addEventListener('loadedmetadata', function() {
+        if (isFinite(this.duration)) {
+          v.duration = this.duration;
+          const infoEl = card.querySelector('.info');
+          if (infoEl) {
+            infoEl.innerHTML = `${v.duration.toFixed(1)}s <span class="tag ${v.analyzed ? 'done' : 'wait'}">${v.analyzed ? 'বিশ্লেষিত' : 'অপেক্ষমাণ'}</span>`;
+          }
+        }
+      }, { once: true });
+    }
     card.onclick = e => {
-      if (e.target.classList.contains('del')) return;
+      if (busy || e.target.classList.contains('del')) return;
       selectVideo(v.id);
     };
     card.querySelector('.del').onclick = e => {
@@ -647,7 +665,7 @@ function selectVideo(id) {
   if (!v) return;
   vid.src = v.url;
   $('vwrap').classList.add('show');
-  $('go').disabled = false;
+  $('go').disabled = busy;
   renderVideoList();
   stopAnim();
 
@@ -664,6 +682,8 @@ function selectVideo(id) {
     say('এই ভিডিও ইতিমধ্যে বিশ্লেষিত। এক্সপ্রেশন ব্যবহার করুন।', 'ok');
     $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
   } else {
+    F = [];
+    N = null;
     clearAvatar();
     enableExpr(false);
     say('এই ভিডিও সিলেক্ট করা হয়েছে। বিশ্লেষণ চাপুন।', 'info');
@@ -679,12 +699,15 @@ function clearAvatar() {
   $('sYaw').textContent = '—';
   $('sSmile').textContent = '—';
   $('sEye').textContent = '—';
-  tx && tx.clearRect(0, 0, tl.width, tl.height);
+  if (tx) {
+    tx.setTransform(1, 0, 0, 1, 0, 0);
+    tx.clearRect(0, 0, tl.width, tl.height);
+  }
 }
 
 function enableExpr(on) {
   ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => {
-    $(id).disabled = !on;
+    $(id).disabled = !on || busy;
   });
 }
 
@@ -694,15 +717,25 @@ let F = [], N = null;
 function metaReady() {
   return new Promise((ok, bad) => {
     if (vid.readyState >= 1 && vid.videoWidth) return ok();
-    vid.addEventListener('loadedmetadata', () => ok(), { once: true });
-    vid.addEventListener('error', () => bad(new Error('ভিডিও খোলা যায়নি')), { once: true });
+    const onMeta = () => { cleanup(); ok(); };
+    const onErr = () => { cleanup(); bad(new Error('ভিডিও খোলা যায়নি')); };
+    const cleanup = () => {
+      vid.removeEventListener('loadedmetadata', onMeta);
+      vid.removeEventListener('error', onErr);
+    };
+    vid.addEventListener('loadedmetadata', onMeta, { once: true });
+    vid.addEventListener('error', onErr, { once: true });
   });
 }
 function seekTo(t) {
   return new Promise((ok, bad) => {
     if (Math.abs(vid.currentTime - t) < 0.012) return ok();
-    const fail = () => { vid.removeEventListener('seeked', done); bad(new Error('ফ্রেম পড়া যায়নি')); };
-    const done = () => { vid.removeEventListener('error', fail); ok(); };
+    const cleanup = () => {
+      vid.removeEventListener('seeked', done);
+      vid.removeEventListener('error', fail);
+    };
+    const fail = () => { cleanup(); bad(new Error('ফ্রেম পড়া যায়নি')); };
+    const done = () => { cleanup(); ok(); };
     vid.addEventListener('seeked', done, { once: true });
     vid.addEventListener('error', fail, { once: true });
     vid.currentTime = t;
@@ -713,18 +746,18 @@ async function sampleFrames(n) {
   await metaReady();
   const dur = vid.duration;
   if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিও দৈর্ঘ্য পড়া যায়নি');
-  const k = Math.min(1, 400 / vid.videoWidth);
+  const k = Math.min(1, 320 / vid.videoWidth);
   const c = document.createElement('canvas');
-  c.width = Math.round(vid.videoWidth * k);
-  c.height = Math.round(vid.videoHeight * k);
+  c.width = Math.max(1, Math.round(vid.videoWidth * k));
+  c.height = Math.max(1, Math.round(vid.videoHeight * k));
   const g = c.getContext('2d');
   const out = [];
   for (let i = 0; i < n; i++) {
     const t = Number((dur * (i + 0.5) / n).toFixed(3));
-    setProg((i / n) * 42, `ফ্রেম স্যাম্পল: \( {i + 1}/ \){n}`);
+    setProg((i / n) * 42, `ফ্রেম স্যাম্পল: ${i + 1}/${n}`);
     await seekTo(t);
     g.drawImage(vid, 0, 0, c.width, c.height);
-    out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.74) });
+    out.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.65) });
   }
   return out;
 }
@@ -801,10 +834,10 @@ function updateStats() {
 function drawTimeline() {
   if (!F.length) return;
   const dpr = window.devicePixelRatio || 1;
-  const w = tl.parentElement.clientWidth;
+  const w = Math.max(100, tl.parentElement.clientWidth);
   const h = 64;
-  tl.width = w * dpr;
-  tl.height = h * dpr;
+  tl.width = Math.round(w * dpr);
+  tl.height = Math.round(h * dpr);
   tl.style.width = w + 'px';
   tl.style.height = h + 'px';
   tx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -819,11 +852,12 @@ function drawTimeline() {
   tx.moveTo(0, h / 2); tx.lineTo(w, h / 2); tx.stroke();
 
   const yawMax = Math.max(25, ...F.map(f => Math.abs(f.yaw)));
+  const denom = Math.max(1, F.length - 1);
   tx.beginPath();
   tx.strokeStyle = yawColor;
   tx.lineWidth = 1.8;
   F.forEach((f, i) => {
-    const x = (i / (F.length - 1)) * w;
+    const x = (i / denom) * w;
     const y = h / 2 - (f.yaw / yawMax) * (h * 0.42);
     i === 0 ? tx.moveTo(x, y) : tx.lineTo(x, y);
   });
@@ -833,7 +867,7 @@ function drawTimeline() {
   tx.fillStyle = smileColor + '33';
   tx.moveTo(0, h);
   F.forEach((f, i) => {
-    const x = (i / (F.length - 1)) * w;
+    const x = (i / denom) * w;
     const y = h - f.smile * (h * 0.55);
     tx.lineTo(x, y);
   });
@@ -870,16 +904,20 @@ function showStrip() {
 
 /* ===== Analyze active video ===== */
 $('go').onclick = async () => {
+  if (busy) return;
   const key = $('key').value.trim();
   if (!key) return say('API key বসান।', 'err');
   const v = getActive();
   if (!v) return say('আগে একটি ভিডিও সিলেক্ট করুন।', 'err');
 
-  const n = Math.min(120, Math.max(24, parseInt($('count').value, 10) || 72));
+  const n = Math.min(80, Math.max(16, parseInt($('count').value, 10) || 36));
   const model = $('model').value;
 
+  busy = true;
   $('go').disabled = true;
+  btnChoose.disabled = true;
   enableExpr(false);
+  renderVideoList();
   stopAnim();
   $('strip').innerHTML = '';
 
@@ -912,27 +950,30 @@ $('go').onclick = async () => {
     v.N = neutral;
     v.analyzed = true;
 
-    F = frames;
-    N = neutral;
-
-    cv.width = 512;
-    cv.height = Math.round(512 * N.img.height / N.img.width);
-    draw({ a: N.img });
-    updateStats();
-    drawTimeline();
-    showStrip();
-    enableExpr(true);
-    renderVideoList();
+    if (activeId === v.id) {
+      F = frames;
+      N = neutral;
+      cv.width = 512;
+      cv.height = Math.round(512 * N.img.height / N.img.width);
+      draw({ a: N.img });
+      updateStats();
+      drawTimeline();
+      showStrip();
+      $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
+    }
 
     setProg(100, 'সম্পন্ন');
     setTimeout(hideProg, 800);
     say('বিশ্লেষণ সম্পন্ন! এক্সপ্রেশন ব্যবহার করুন।', 'ok');
-    $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
   } catch (err) {
     hideProg();
     say('ত্রুটি: ' + err.message + hint(err), 'err');
   } finally {
-    $('go').disabled = false;
+    busy = false;
+    $('go').disabled = !getActive();
+    btnChoose.disabled = false;
+    enableExpr(Boolean(F.length && N));
+    renderVideoList();
   }
 };
 

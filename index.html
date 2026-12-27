@@ -1,692 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Avatar Studio Pro · Multi-Role Engine</title>
+<title>AVATAR // Studio X</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
-:root{--bg:#070a12;--card:#0f1625;--card2:#141e33;--ink:#eaf2ff;--muted:#8ea0bb;--line:#1f2b41;--a:#3ee6c8;--b:#8b7cf6;--c:#ff6e8c;--warn:#f87171;--ok:#34d399;--r:16px}
-[data-theme="light"]{--bg:#eef2f8;--card:#fff;--card2:#f4f7fb;--ink:#0d1b2e;--muted:#55657e;--line:#d5deea;--a:#0b8f7d;--b:#6d4bd8;--c:#db2777;--warn:#dc2626;--ok:#15803d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Space Grotesk","Noto Sans Bengali",system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
-h1{font-size:1.18rem;margin:0;display:flex;align-items:center;gap:8px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
-.sub{font-size:.74rem;color:var(--a)}
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-main{display:grid;grid-template-columns:330px minmax(0,1fr) 310px;gap:14px;padding:14px;max-width:1360px;margin:0 auto}
-@media (max-width:1040px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.right{grid-column:1/-1}}
-@media (max-width:700px){main{grid-template-columns:minmax(0,1fr);padding:10px}body{font-size:15px}.card{padding:12px}}
-main>section{min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.card+.card{margin-top:14px}
-.card h2{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
-.blk{padding:10px 0;border-top:1px solid var(--line)}
-.blk:first-of-type{border-top:0;padding-top:0}
-.bt{font-weight:700;font-size:.86rem;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
-.pill{font-size:.66rem;padding:2px 7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--a)}
-label{display:block;font-size:.76rem;color:var(--muted);margin:8px 0 4px}
-.check{display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer}
-input,select,button{font:inherit}
-input[type=password],input[type=text],input[type=number],select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-input:focus,select:focus{outline:none;border-color:var(--a)}
-button{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-weight:600;transition:.15s}
-button:hover:not(:disabled){border-color:var(--a);color:var(--a)}
-button:disabled{opacity:.4;cursor:default}
-.primary{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--a),#14b8a6);border-color:transparent;color:#03211d}
-.primary:hover:not(:disabled){color:#03211d;filter:brightness(1.06)}
-.danger{border-color:rgba(248,113,113,.45);color:var(--warn)}
-.row{display:flex;gap:8px}
-.row>*{flex:1}
-.sl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font-size:.76rem;color:var(--muted)}
-.sl input{width:100%;accent-color:var(--a)}
-.drop{border:1.5px dashed var(--a);border-radius:12px;padding:11px;text-align:center;color:var(--a);cursor:pointer;font-weight:600;font-size:.83rem;margin-bottom:6px;background:rgba(62,230,200,.03)}
-.drop.over{background:rgba(62,230,200,.12)}
-.list{display:flex;flex-direction:column;gap:6px}
-.vc{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
-.vc.on{border-color:var(--a);box-shadow:inset 3px 0 0 var(--a)}
-.vc .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem;font-weight:600}
-.vc .s{font-size:.7rem;color:var(--muted);white-space:nowrap}
-.vc .s.done{color:var(--ok)}.vc .s.error{color:var(--warn)}.vc .s.busy{color:var(--a)}
-.vc .x{padding:2px 8px;border:0;background:none;color:var(--muted)}
-#src{display:none;margin:12px auto 0;width:auto;max-width:100%;max-height:28vh;border-radius:12px;background:#000}
-.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px;display:none}
-.bar.on{display:block}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));transition:width .25s}
-.stage{text-align:center;position:relative}
-canvas{display:block;width:100%}
-#cv{display:inline-block;vertical-align:top;width:auto;max-width:100%;max-height:56vh;height:auto;border-radius:14px;border:1px solid var(--line);background:#03050a}
-#tl{width:100%;height:84px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:block;cursor:ew-resize;touch-action:none}
-.badge{display:inline-flex;align-items:center;gap:6px;margin:0 auto 8px;padding:4px 12px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--a);font-size:.72rem;font-weight:700}
-.meta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:.7rem;padding:2px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
-.slide{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.8rem;color:var(--muted)}
-.slide input{flex:1;min-width:0;accent-color:var(--a)}
-.slide-v{text-align:center;font-size:.78rem;color:var(--muted);margin-top:2px}
-.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.pads button{padding:12px 4px;display:flex;flex-direction:column;gap:2px;align-items:center;font-size:.8rem}
-.pads button i{font-style:normal;font-size:1.2rem}
-.pads button.on{border-color:var(--a);color:var(--a);box-shadow:0 0 14px rgba(62,230,200,.25)}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.msg{margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:.82rem;min-height:2.6em}
-.msg.ok{color:var(--ok);border-color:rgba(52,211,153,.35)}.msg.err{color:var(--warn);border-color:rgba(248,113,113,.35)}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat div{padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.72rem;color:var(--muted)}
-.stat b{display:block;font-size:1rem;color:var(--ink)}
-.strip{display:flex;gap:5px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
-.strip img{width:46px;height:46px;object-fit:cover;border-radius:8px;border:2px solid transparent;opacity:.7;cursor:pointer;flex:0 0 auto}
-.strip img.neu{border-color:var(--a);opacity:1}.strip img.sel{border-color:var(--b);opacity:1}
-.note{font-size:.74rem;color:var(--muted);margin-top:4px;line-height:1.6}
-kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7rem;background:var(--card2)}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+:root{--bg:#080b13;--panel:#101725;--panel2:#151f30;--panel3:#1b2940;--ink:#eef5ff;--muted:#91a2bc;--line:#25334a;--mint:#55f0cf;--violet:#9b8cff;--pink:#ff789b;--red:#ff667d;--green:#57e6a5;--shadow:0 18px 60px #0005;--radius:18px}
+[data-theme=light]{--bg:#edf2f8;--panel:#fff;--panel2:#f5f8fc;--panel3:#eaf0f8;--ink:#142238;--muted:#64748b;--line:#dbe4ef;--mint:#078d79;--violet:#7055dc;--pink:#d94680;--red:#dc445c;--green:#159b68;--shadow:0 18px 60px #26364a18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19364b66,transparent 55%),var(--bg);color:var(--ink);font:14px/1.5 Manrope,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-weight:700;transition:.18s}button:hover:not(:disabled){border-color:var(--mint);transform:translateY(-1px)}button:disabled{opacity:.38;cursor:not-allowed;transform:none}.primary{background:linear-gradient(120deg,var(--mint),#7cebdc);color:#06241e;border:0}.danger{color:var(--red)}input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;outline:none}input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px #55f0cf18}input[type=range],input[type=checkbox]{accent-color:var(--mint)}input[type=checkbox]{width:auto}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px clamp(14px,3vw,34px);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--mint),var(--violet));display:grid;place-items:center;color:#07141b;font-size:20px;font-weight:900;box-shadow:0 0 28px #55f0cf35}.brand h1{font-size:15px;letter-spacing:.13em;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:.1em}.top-actions{display:flex;gap:7px;flex-wrap:wrap}
+main{max-width:1600px;margin:auto;padding:20px;display:grid;grid-template-columns:310px minmax(360px,1fr) 300px;gap:15px;align-items:start}.col{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}.panel+.panel{margin-top:15px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panel-head h2{margin:0;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}.eyebrow{font:10px 'DM Mono';letter-spacing:.12em;color:var(--mint)}.field{margin:11px 0}.field label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:10px 0}.drop{padding:15px;border:1px dashed #55f0cf88;border-radius:13px;text-align:center;color:var(--mint);background:#55f0cf08;cursor:pointer;font-weight:700;font-size:12px}.drop.over{background:#55f0cf20;border-style:solid}.drop small{display:block;color:var(--muted);font-weight:500;margin-top:3px}.role{padding:12px 0;border-top:1px solid var(--line)}.role:first-of-type{border-top:0}.role-title{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:5px}.role-title span{font:10px 'DM Mono';color:var(--muted)}.filelist{display:grid;gap:6px;margin-top:8px}.file{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px}.file .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{color:var(--muted);font:10px 'DM Mono'}.status.done{color:var(--green)}.status.error{color:var(--red)}.remove{padding:1px 6px;background:transparent;border:0;color:var(--muted)}
+.viewer{overflow:hidden}.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.viewer-top h2{font-size:11px;letter-spacing:.15em;color:var(--muted);margin:0}.live{font:10px 'DM Mono';color:var(--mint);border:1px solid #55f0cf55;padding:4px 8px;border-radius:99px}.stage{position:relative;display:grid;place-items:center;min-height:360px;background:radial-gradient(circle at 50% 40%,#1d3148 0,#0a101b 66%);border:1px solid var(--line);border-radius:15px;overflow:hidden}.stage:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff0b;border-radius:10px;pointer-events:none}.stage canvas{display:block;max-width:100%;max-height:62vh;object-fit:contain}.stage-label{position:absolute;left:13px;top:12px;font:10px 'DM Mono';color:#b4c7df;background:#08111dcc;border:1px solid #ffffff18;padding:5px 8px;border-radius:8px}.stage-bottom{position:absolute;bottom:12px;right:12px;display:flex;gap:6px}.stage-bottom span{font:10px 'DM Mono';background:#08111dcc;color:#c5d5e9;padding:5px 8px;border-radius:7px}
+.metrics{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.metric{font:10px 'DM Mono';color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:5px 8px;border-radius:8px}.control-row{display:flex;align-items:center;gap:12px;margin-top:13px;color:var(--muted);font-size:11px}.control-row input{flex:1;padding:0}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.actions button{padding:13px 4px;font-size:11px}.actions b{display:block;font-size:19px;font-weight:500;margin-bottom:3px}.transport{display:flex;gap:8px;margin-top:9px}.transport>*{flex:1}.timeline{margin-top:15px}.timeline-head{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:6px}.timeline canvas{display:block;width:100%;height:88px;border-radius:10px;background:var(--bg);border:1px solid var(--line);touch-action:none}.thumbs{display:flex;gap:6px;overflow:auto;padding:9px 0 2px}.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:8px;opacity:.65;border:2px solid transparent;cursor:pointer;flex:none}.thumbs img.active{opacity:1;border-color:var(--mint)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--panel2);border:1px solid var(--line);padding:11px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font:700 19px 'DM Mono';display:block;margin-top:4px}.meter{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--violet));transition:width .25s}.message{margin-top:12px;padding:10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;color:var(--muted);font-size:11px;min-height:40px}.message.ok{color:var(--green)}.message.err{color:var(--red)}.hint{color:var(--muted);font-size:10px;line-height:1.7;margin-top:9px}.keyhint{font:10px 'DM Mono';border:1px solid var(--line);border-radius:5px;padding:2px 5px;color:var(--muted)}.footer{max-width:1600px;margin:0 auto;padding:0 20px 24px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:1120px){main{grid-template-columns:290px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}.right .panel+.panel{margin:0}}
+@media(max-width:760px){.top{align-items:flex-start}.top-actions button{padding:7px 9px;font-size:11px}.brand h1{font-size:13px}main{display:flex;flex-direction:column;padding:10px}.col{width:100%}.viewer{order:-1}.right{display:block;width:100%}.right .panel+.panel{margin-top:12px}.stage{min-height:280px}.actions{grid-template-columns:repeat(4,1fr)}.footer{padding:0 12px 20px;display:block}}
+</style></head>
 <body>
-<header>
-  <div>
-    <h1><span class="dot"></span>Avatar Studio Pro</h1>
-    <div class="sub">Multi-Role Face Engine · মাথা ঘোরানো · পলক · হাসি</div>
-  </div>
-  <div class="tools">
-    <button id="rec" disabled>● Rec</button>
-    <button id="exPng" disabled>PNG</button>
-    <button id="exJson" disabled>JSON</button>
-    <button id="imJson">JSON লোড</button>
-    <input id="jsonFile" type="file" accept=".json,application/json" hidden>
-    <button id="clearAll" class="danger" title="সব মুছুন">রিসেট</button>
-    <button id="theme" title="থিম">◐</button>
-  </div>
+<header class="top">
+ <div class="brand"><div class="logo">✳</div><div><h1>AVATAR / STUDIO X</h1><small>MULTI-ROLE FACE ENGINE · BUILD 02.7</small></div></div>
+ <div class="top-actions"><button id="theme">◐ Theme</button><button id="import">⇧ Import</button><button id="export">⇩ Export JSON</button><button id="png" disabled>PNG</button><button id="reset" class="danger">Reset</button><input id="jsonfile" type="file" accept=".json,application/json" hidden></div>
 </header>
 <main>
-  <section>
-    <div class="card">
-      <h2>সেটিংস</h2>
-      <label for="key">Gemini API key</label>
-      <input id="key" type="password" autocomplete="off" placeholder="AIza…">
-      <label class="check"><input type="checkbox" id="remember"> এই ব্রাউজারে key মনে রাখুন (ঝুঁকি আছে)</label>
-      <label for="model">মডেল</label>
-      <div class="row">
-        <select id="model">
-          <optgroup label="Gemini 4 / Frontier">
-            <option value="gemini-helium">gemini-helium</option>
-            <option value="gemini-4-carbon">gemini-4-carbon</option>
-            <option value="gemini-4-neon">gemini-4-neon</option>
-          </optgroup>
-          <optgroup label="Gemini 3.x">
-            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-            <option value="gemini-3.6-flash" selected>gemini-3.6-flash</option>
-            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
-          </optgroup>
-          <optgroup label="Gemini 2.5 / Legacy">
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-          </optgroup>
-          <option value="__custom__">কাস্টম মডেল…</option>
-        </select>
-        <button id="fetchModels" title="লাইভ মডেল তালিকা">🔄</button>
-      </div>
-      <input id="customModel" type="text" placeholder="মডেলের নাম" style="display:none;margin-top:8px">
-      <div class="row">
-        <div>
-          <label for="count">ফ্রেম (২৪–৯০)</label>
-          <input id="count" type="number" min="24" max="90" value="40">
-        </div>
-        <div>
-          <label for="thinking">Thinking</label>
-          <select id="thinking">
-            <option value="">Default</option>
-            <option value="minimal">minimal</option>
-            <option value="low">low</option>
-            <option value="medium">medium</option>
-          </select>
-        </div>
-      </div>
-      <div class="sl">
-        <div>হাসির তীব্রতা <b id="intVal">70%</b><input id="intensity" type="range" min="30" max="100" value="70"></div>
-        <div>গতি (FPS) <b id="fpsVal">16</b><input id="fps" type="range" min="8" max="28" value="16"></div>
-      </div>
-      <label class="check"><input type="checkbox" id="autoBlink"> অলস অবস্থায় স্বয়ংক্রিয় পলক</label>
-      <label class="check"><input type="checkbox" id="mirror"> মিরর ভিউ (সেলফি স্টাইল)</label>
-    </div>
-
-    <div class="card">
-      <h2>ভিডিও আপলোড</h2>
-      <div class="blk">
-        <div class="bt">১. মাথা ঘোরানো <span class="pill">১–৩টি</span></div>
-        <div class="note">সামনে থেকে ধীরে মাথা বাম থেকে ডানে ও আবার ফেরান (১০–১৫ সেকেন্ড)।</div>
-        <div class="drop" id="drop-pose">ভিডিও ছাড়ুন বা ক্লিক করুন</div>
-        <div class="list" id="list-pose"></div>
-      </div>
-      <div class="blk">
-        <div class="bt">২. চোখের পলক <span class="pill">১টি</span></div>
-        <div class="note">সামনে তাকিয়ে ধীরে একবার চোখ বন্ধ করে ১ সেকেন্ড রেখে খুলুন (৬০+ ফ্রেম)।</div>
-        <div class="drop" id="drop-blink">পলকের ভিডিও ছাড়ুন বা ক্লিক করুন</div>
-        <div class="list" id="list-blink"></div>
-      </div>
-      <div class="blk">
-        <div class="bt">৩. হাসি <span class="pill">১টি</span></div>
-        <div class="note">স্বাভাবিক থাকুন, ২ সেকেন্ড হাসুন, তারপর স্বাভাবিক হন।</div>
-        <div class="drop" id="drop-smile">হাসির ভিডিও ছাড়ুন বা ক্লিক করুন</div>
-        <div class="list" id="list-smile"></div>
-      </div>
-      <input id="f-pose" type="file" accept="video/*" multiple hidden>
-      <input id="f-blink" type="file" accept="video/*" hidden>
-      <input id="f-smile" type="file" accept="video/*" hidden>
-      <video id="src" controls playsinline muted></video>
-      <button class="primary" id="go" disabled>প্রথমে ভিডিও যোগ করুন</button>
-      <div class="bar" id="bar"><i id="barFill"></i></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="card">
-      <h2>অ্যাভাটার <span id="activeModelPill" class="pill">READY</span></h2>
-      <div class="stage">
-        <span class="badge" id="badge">—</span>
-        <canvas id="cv" width="512" height="512"></canvas>
-        <div class="meta" id="meta"></div>
-      </div>
-      <div class="slide">
-        <span>বামে</span>
-        <input id="turn" type="range" min="-100" max="100" value="0" step="1" disabled>
-        <span>ডানে</span>
-      </div>
-      <div class="slide-v" id="turnVal">কেন্দ্র</div>
-      <div class="pads">
-        <button id="right" disabled><i>→</i>ডানে</button>
-        <button id="left" disabled><i>←</i>বামে</button>
-        <button id="blink" disabled><i>◎</i>পলক</button>
-        <button id="smile" disabled><i>☺</i>হাসি</button>
-      </div>
-      <div class="acts">
-        <button id="replay" disabled>▶ সব দেখান</button>
-        <button id="neutral" disabled>নিউট্রাল</button>
-        <button id="retryFailed" disabled>↻ ব্যর্থগুলো</button>
-      </div>
-      <div class="msg" id="msg">ভিডিও যোগ করে বিশ্লেষণ শুরু করুন।</div>
-    </div>
-  </section>
-
-  <section class="right">
-    <div class="card">
-      <h2>টেলিমেট্রি</h2>
-      <div class="stat">
-        <div>মোট ফ্রেম<b id="sF">—</b></div>
-        <div>ভিডিও (তৈরি / মোট)<b id="sV">—</b></div>
-        <div>ঘোরার সীমা<b id="sY">—</b></div>
-        <div>সর্বোচ্চ হাসি<b id="sS">—</b></div>
-      </div>
-      <label>সময়রেখা (ড্র্যাগ বা ক্লিক করে স্ক্রাব করুন)</label>
-      <canvas id="tl"></canvas>
-      <div class="strip" id="strip"></div>
-      <div class="note">শর্টকাট: <kbd>A</kbd> বামে <kbd>D</kbd> ডানে <kbd>B</kbd> পলক <kbd>S</kbd> হাসি <kbd>R</kbd> সব দেখান <kbd>N</kbd> নিউট্রাল</div>
-    </div>
-  </section>
+ <section class="col">
+  <div class="panel">
+   <div class="panel-head"><h2>Engine configuration</h2><span class="eyebrow">01 / SETUP</span></div>
+   <div class="field"><label>Gemini API key <span>BYOK · private</span></label><input id="key" type="password" placeholder="Paste your Gemini API key"></div>
+   <label class="toggle"><input id="remember" type="checkbox"> Remember key on this device</label>
+   <div class="field"><label>Model endpoint</label><select id="model"><option value="gemini-2.5-flash">gemini-2.5-flash</option><option value="gemini-2.5-pro">gemini-2.5-pro</option><option value="gemini-2.0-flash">gemini-2.0-flash</option><option value="__custom__">Custom model ID…</option></select></div>
+   <input id="custom" placeholder="Enter exact model ID" style="display:none">
+   <div class="two"><div class="field"><label>Frames / clip</label><input id="count" type="number" min="24" max="90" value="40"></div><div class="field"><label>Thinking level</label><select id="thinking"><option value="">Default</option><option>low</option><option>medium</option><option>high</option></select></div></div>
+   <div class="field"><label>Smile blend <b id="intv">70%</b></label><input id="intensity" type="range" min="30" max="100" value="70"></div>
+   <div class="field"><label>Playback speed <b id="fpsv">16 FPS</b></label><input id="fps" type="range" min="8" max="28" value="16"></div>
+   <label class="toggle"><input id="mirror" type="checkbox"> Mirror / selfie preview</label>
+   <label class="toggle"><input id="autoblink" type="checkbox"> Idle auto-blink preview</label>
+   <p class="hint">API key সরাসরি Google Gemini API-তে পাঠানো হয়। নিরাপত্তার জন্য public hosting-এ key সংরক্ষণ করবেন না; production ব্যবহারে server-side proxy ব্যবহার করুন।</p>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h2>Capture library</h2><span class="eyebrow">02 / INPUT</span></div>
+   <div class="role"><div class="role-title">01 · Head pose <span>UP TO 3 CLIPS</span></div><div class="hint">ক্যামেরার দিকে তাকিয়ে ধীরে বাম-ডানে মাথা ঘোরান।</div><div class="drop" id="drop-pose">＋ Add pose video<small>Click or drop MP4 / WebM / MOV</small></div><div class="filelist" id="list-pose"></div></div>
+   <div class="role"><div class="role-title">02 · Eye blink <span>1 CLIP</span></div><div class="hint">চোখ বন্ধ করে স্বাভাবিকভাবে খুলুন; পর্যাপ্ত আলো রাখুন।</div><div class="drop" id="drop-blink">＋ Add blink video<small>One slow, clear blink works best</small></div><div class="filelist" id="list-blink"></div></div>
+   <div class="role"><div class="role-title">03 · Smile motion <span>1 CLIP</span></div><div class="hint">নিউট্রাল থেকে স্বাভাবিক হাসি, তারপর নিউট্রালে ফিরুন।</div><div class="drop" id="drop-smile">＋ Add smile video<small>Keep face centered in frame</small></div><div class="filelist" id="list-smile"></div></div>
+   <input id="f-pose" type="file" accept="video/*" multiple hidden><input id="f-blink" type="file" accept="video/*" hidden><input id="f-smile" type="file" accept="video/*" hidden>
+   <video id="preview" controls playsinline muted style="display:none;width:100%;max-height:150px;margin-top:12px;border-radius:10px"></video>
+   <button id="run" class="primary" style="width:100%;margin-top:12px" disabled>ADD VIDEO TO BEGIN</button>
+   <div class="meter"><i id="progress"></i></div><div id="msg" class="message">Add one or more clips, then run the face analysis.</div>
+  </div>
+ </section>
+ <section class="col">
+  <div class="panel viewer">
+   <div class="viewer-top"><h2>Live avatar viewport</h2><span class="live" id="modelpill">ENGINE READY</span></div>
+   <div class="stage"><span class="stage-label" id="badge">WAITING FOR SOURCE</span><canvas id="canvas" width="640" height="640"></canvas><div class="stage-bottom"><span id="framecount">FRAME —</span><span id="fpslabel">16 FPS</span></div></div>
+   <div class="metrics" id="metrics"><span class="metric">YAW —</span><span class="metric">PITCH —</span><span class="metric">EYES —</span><span class="metric">SMILE —</span></div>
+   <div class="control-row"><span>LEFT</span><input id="turn" type="range" min="-100" max="100" value="0" disabled><span>RIGHT</span></div>
+   <div class="actions"><button id="left" disabled><b>↶</b>Turn left</button><button id="right" disabled><b>↷</b>Turn right</button><button id="blink" disabled><b>◉</b>Blink</button><button id="smile" disabled><b>☺</b>Smile</button></div>
+   <div class="transport"><button id="replay" disabled>▶ Play sequence</button><button id="neutral" disabled>◎ Neutral pose</button><button id="retry" disabled>↻ Retry failed</button></div>
+   <div class="timeline"><div class="timeline-head"><span>MOTION TIMELINE · YAW / SMILE</span><span id="timecode">00:00</span></div><canvas id="timeline"></canvas><div class="thumbs" id="thumbs"></div></div>
+  </div>
+ </section>
+ <section class="col right">
+  <div class="panel">
+   <div class="panel-head"><h2>Session telemetry</h2><span class="eyebrow">03 / LIVE</span></div>
+   <div class="statgrid"><div class="stat"><small>Analyzed frames</small><strong id="sf">—</strong></div><div class="stat"><small>Clips complete</small><strong id="sv">—</strong></div><div class="stat"><small>Yaw range</small><strong id="sy">—</strong></div><div class="stat"><small>Smile peak</small><strong id="ss">—</strong></div></div>
+   <div class="field"><label>Pipeline completion <b id="pct">0%</b></label><div class="meter"><i id="overall"></i></div></div>
+   <p class="hint">Frame-level estimates are AI predictions, not motion-capture measurements. Accuracy depends on lighting, face visibility, camera angle and clip quality.</p>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h2>Workflow shortcuts</h2><span class="eyebrow">04 / CONTROL</span></div>
+   <div class="hint" style="margin:0 0 10px">Keyboard controls</div>
+   <div class="two"><span><kbd class="keyhint">A</kbd> Turn left</span><span><kbd class="keyhint">D</kbd> Turn right</span><span><kbd class="keyhint">B</kbd> Blink</span><span><kbd class="keyhint">S</kbd> Smile</span><span><kbd class="keyhint">R</kbd> Play all</span><span><kbd class="keyhint">N</kbd> Neutral</span></div>
+   <div class="hint">JSON export-এ analyzed frame data থাকে, original video নয়। PNG export বর্তমান viewport-এর ছবি সংরক্ষণ করে।</div>
+   <button id="record" disabled style="width:100%;margin-top:12px">● Record viewport</button>
+  </div>
+ </section>
 </main>
+<footer class="footer"><span>AVATAR / STUDIO X · EXPERIMENTAL MULTI-ROLE FACE ENGINE</span><span>LOCAL SESSION · NO ACCOUNT REQUIRED</span></footer>
 <script>
-const $ = id => document.getElementById(id);
-const cv = $('cv'), cx = cv.getContext('2d'), tl = $('tl'), tx = tl.getContext('2d');
-const pv = $('src');
-const av = document.createElement('video');
-av.muted = true; av.playsInline = true; av.preload = 'auto';
-av.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
-document.body.appendChild(av);
-
-const ROLES = ['pose', 'blink', 'smile'];
-const ROLE = { pose: { max: 3, name: 'মাথা ঘোরানো' }, blink: { max: 1, name: 'পলক' }, smile: { max: 1, name: 'হাসি' } };
-const PROMPT = [
-  "You are given numbered frames, in time order, from one person's face video.",
-  "For EACH frame return: index (same integer as its label); yaw (head turn in degrees: negative = turned left, positive = turned right, range -45 to 45); pitch (head up or down in degrees, range -30 to 30); eye_open (0 = fully closed, 1 = fully open); smile (0 = neutral mouth, 1 = big smile).",
-  'Return ONLY JSON of this form: {"frames":[{"index":0,"yaw":0,"pitch":0,"eye_open":1,"smile":0}]} with exactly one entry per frame and no other text.'
-].join("\n");
-
-let videos = [], selId = null, F = [], POSE = [], BLK = [], SMI = [], N = null;
-let busy = false, cancelRun = false, curAbort = null, anim = null;
-let fps = 16, intensity = 0.7, cursor = -1, idleId = null, replayTok = null, rec = null, chunks = [], mirror = false;
-
-const uid = () => Math.random().toString(36).slice(2, 9);
-const say = (m, c = '') => { const e = $('msg'); e.textContent = m; e.className = 'msg ' + c; };
-const num = (x, d) => (typeof x === 'number' && isFinite(x)) ? x : d;
-const dist = (a, b) => Math.abs(a.yaw - b.yaw) + Math.abs(a.pitch - b.pitch);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const loadImg = src => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src; });
-const progress = p => { $('bar').classList.add('on'); $('barFill').style.width = Math.min(100, Math.max(0, p)) + '%'; };
-const hideProgress = () => { $('bar').classList.remove('on'); $('barFill').style.width = '0%'; };
-const curModel = () => $('model').value === '__custom__' ? ($('customModel').value.trim() || 'gemini-3.6-flash') : $('model').value;
-const clampN = () => Math.min(90, Math.max(24, parseInt($('count').value, 10) || 40));
-const framesFor = v => v.role === 'blink' ? Math.max(60, clampN()) : clampN();
-const poseSet = () => POSE.length ? POSE : F;
-
-/* Settings */
-const savedKey = localStorage.getItem('as-key');
-if (savedKey) { $('key').value = savedKey; $('remember').checked = true; }
-$('key').addEventListener('input', () => { if ($('remember').checked) localStorage.setItem('as-key', $('key').value.trim()); });
-$('remember').addEventListener('change', () => {
-  if ($('remember').checked) localStorage.setItem('as-key', $('key').value.trim());
-  else localStorage.removeItem('as-key');
-});
-$('model').addEventListener('change', () => {
-  $('customModel').style.display = $('model').value === '__custom__' ? 'block' : 'none';
-  $('activeModelPill').textContent = curModel();
-});
-$('customModel').addEventListener('input', () => { $('activeModelPill').textContent = curModel(); });
-$('intensity').oninput = e => { intensity = e.target.value / 100; $('intVal').textContent = e.target.value + '%'; };
-$('fps').oninput = e => { fps = +e.target.value; $('fpsVal').textContent = fps; };
-$('mirror').onchange = e => { mirror = e.target.checked; if (cursor >= 0 && F[cursor]) draw({ a: F[cursor].img }); };
-$('autoBlink').onchange = () => {
-  clearInterval(idleId);
-  if ($('autoBlink').checked) idleId = setInterval(() => { if (!anim && !busy && F.length) actBlink(); }, 4500);
-};
-$('fetchModels').onclick = async () => {
-  const key = $('key').value.trim();
-  if (!key) return say('আগে API key দিন।', 'err');
-  $('fetchModels').disabled = true;
-  try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
-    const d = await r.json();
-    if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
-    const ids = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
-    if (!ids.length) throw new Error('কোনো মডেল পাওয়া যায়নি');
-    const sel = $('model');
-    sel.innerHTML = '';
-    const grp = document.createElement('optgroup'); grp.label = 'Live API Models';
-    ids.forEach(id => grp.appendChild(new Option(id, id)));
-    sel.appendChild(grp);
-    sel.add(new Option('কাস্টম মডেল…', '__custom__'));
-    sel.value = ids.includes('gemini-3.6-flash') ? 'gemini-3.6-flash' : ids[0];
-    $('activeModelPill').textContent = curModel();
-    say(ids.length + 'টি মডেল পাওয়া গেছে।', 'ok');
-  } catch (e) { say('মডেল তালিকা আনা যায়নি: ' + e.message, 'err'); }
-  finally { $('fetchModels').disabled = false; }
-};
-const setTheme = t => { document.documentElement.dataset.theme = t; localStorage.setItem('as-theme', t); drawTimeline(); };
-setTheme(localStorage.getItem('as-theme') || 'dark');
-$('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
-
-/* Upload */
-ROLES.forEach(role => {
-  const dz = $('drop-' + role), inp = $('f-' + role);
-  dz.onclick = () => inp.click();
-  dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
-  dz.ondragleave = () => dz.classList.remove('over');
-  dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); addFiles(e.dataTransfer.files, role); };
-  inp.onchange = e => addFiles(e.target.files, role);
-});
-function addFiles(list, role) {
-  const ok = [...list].filter(f => f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(f.name));
-  $('f-' + role).value = '';
-  if (!ok.length) return say('ভিডিও ফাইল পাওয়া যায়নি।', 'err');
-  const room = ROLE[role].max - videos.filter(v => v.role === role).length;
-  if (room <= 0) return say(ROLE[role].name + ' ভিডিও সর্বোচ্চ ' + ROLE[role].max + 'টি। আগেরটি সরান।', 'err');
-  ok.slice(0, room).forEach(f => videos.push({ id: uid(), role, name: f.name, url: URL.createObjectURL(f), status: 'pending', prog: 0, frames: [] }));
-  renderAll();
-  if (!selId) preview(videos[videos.length - 1].id);
-  say(ROLE[role].name + ' ভিডিও যোগ হয়েছে।');
-}
-function removeVideo(id) {
-  const v = videos.find(x => x.id === id);
-  if (!v) return;
-  if (v.status === 'busy') return say('এই ভিডিও এখন বিশ্লেষণ হচ্ছে। আগে "থামান" চাপুন।', 'err');
-  if (v.url) URL.revokeObjectURL(v.url);
-  videos = videos.filter(x => x.id !== id);
-  if (selId === id) { selId = null; pv.removeAttribute('src'); pv.style.display = 'none'; }
-  rebuild(); renderAll();
-}
-function renderAll() {
-  const label = { pending: 'বাকি', busy: 'চলছে', done: 'তৈরি', error: 'ব্যর্থ' };
-  ROLES.forEach(role => {
-    const box = $('list-' + role), mine = videos.filter(v => v.role === role);
-    box.innerHTML = '';
-    mine.forEach(v => {
-      const d = document.createElement('div');
-      d.className = 'vc' + (v.id === selId ? ' on' : '');
-      const extra = v.status === 'done' ? ' · ' + v.frames.length + ' ফ্রেম' : v.status === 'busy' ? ' ' + v.prog + '%' : '';
-      d.innerHTML = `<span class="n">${esc(v.name)}</span><span class="s ${v.status}">${label[v.status]}${extra}</span><button class="x" title="সরান">×</button>`;
-      d.onclick = e => { if (e.target.tagName !== 'BUTTON' && v.url) preview(v.id); };
-      d.querySelector('.x').onclick = () => removeVideo(v.id);
-      box.appendChild(d);
-    });
-    $('drop-' + role).style.display = mine.length >= ROLE[role].max ? 'none' : '';
-  });
-  const todo = videos.filter(v => v.status !== 'done').length, go = $('go');
-  if (busy) { go.textContent = 'থামান (বিশ্লেষণ বাতিল)'; go.disabled = false; }
-  else { go.textContent = !videos.length ? 'প্রথমে ভিডিও যোগ করুন' : todo ? `বাকি ${todo}টি ভিডিও বিশ্লেষণ করুন` : 'সব ভিডিও তৈরি ✓'; go.disabled = !todo; }
-  $('retryFailed').disabled = busy || !videos.some(v => v.status === 'error');
-}
-function preview(id) {
-  const v = videos.find(x => x.id === id);
-  if (!v || !v.url) return;
-  selId = id; pv.src = v.url; pv.style.display = 'block'; renderAll();
-}
-
-/* Analysis */
-function seek(el, t, ms) {
-  return new Promise(ok => {
-    if (Math.abs(el.currentTime - t) < 0.02) return ok(true);
-    const done = () => { clearTimeout(timer); el.removeEventListener('seeked', done); ok(true); };
-    const timer = setTimeout(() => { el.removeEventListener('seeked', done); ok(false); }, ms);
-    el.addEventListener('seeked', done); el.currentTime = t;
-  });
-}
-function metaOf(el, name) {
-  return new Promise((ok, bad) => {
-    if (el.readyState >= 1 && el.videoWidth) return ok();
-    const t = setTimeout(() => bad(new Error('ভিডিও লোড হতে বেশি সময় লাগছে: ' + name)), 12000);
-    el.onloadedmetadata = () => { clearTimeout(t); ok(); };
-    el.onerror = () => { clearTimeout(t); bad(new Error('ভিডিও খোলা যায়নি: ' + name)); };
-  });
-}
-async function ask(key, model, list) {
-  const parts = [{ text: PROMPT }];
-  list.forEach(f => {
-    parts.push({ text: 'Frame ' + f.index + ':' });
-    parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } });
-  });
-  const generationConfig = { responseMimeType: 'application/json', temperature: 0.1 };
-  if ($('thinking').value) generationConfig.thinkingConfig = { thinkingLevel: $('thinking').value };
-  curAbort = new AbortController();
-  const timer = setTimeout(() => curAbort.abort(), 180000);
-  let r;
-  try {
-    r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig }),
-      signal: curAbort.signal
-    });
-  } catch (_) { throw new Error(cancelRun ? 'বাতিল' : 'Gemini-তে কল যায়নি বা সময় শেষ হয়েছে'); }
-  finally { clearTimeout(timer); }
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
-  const txt = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-  if (!txt) throw new Error('মডেল কোনো উত্তর দেয়নি');
-  return JSON.parse(txt.replace(/^```(json)?/i, '').replace(/```$/, '').trim());
-}
-async function analyzeOne(v, n, key, model) {
-  const rep = (f, t) => { v.prog = Math.round(f * 100); progress(f * 100); say(t); renderAll(); };
-  av.src = v.url; await metaOf(av, v.name);
-  const dur = av.duration;
-  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি: ' + v.name);
-  const k = Math.min(1, 320 / av.videoWidth), c = document.createElement('canvas');
-  c.width = Math.round(av.videoWidth * k); c.height = Math.round(av.videoHeight * k);
-  const g = c.getContext('2d'), list = [];
-  let slow = 0;
-  for (let i = 0; i < n; i++) {
-    if (cancelRun) throw new Error('বাতিল');
-    rep(0.7 * i / n, `${v.name}: ফ্রেম ${i + 1}/${n}`);
-    if (!(await seek(av, dur * (i + 0.5) / n, 3000))) slow++;
-    if (slow > n * 0.3) throw new Error('ভিডিও সিক করতে সমস্যা হচ্ছে (H.264 MP4 ব্যবহার করুন)');
-    g.drawImage(av, 0, 0, c.width, c.height);
-    list.push({ index: i, dataUrl: c.toDataURL('image/jpeg', 0.62) });
-  }
-  if (cancelRun) throw new Error('বাতিল');
-  rep(0.72, `${v.name}: ${model} বিশ্লেষণ করছে`);
-  const res = await ask(key, model, list);
-  rep(0.92, `${v.name}: ফল প্রস্তুত হচ্ছে`);
-  const arr = Array.isArray(res) ? res : (res.frames || []);
-  const by = new Map(arr.map(r => [Number(r.index), r]));
-  const out = [];
-  for (const f of list) {
-    const p = by.get(f.index) || {};
-    out.push({ src: v.id, img: await loadImg(f.dataUrl), dataUrl: f.dataUrl, yaw: num(p.yaw, 0), pitch: num(p.pitch, 0), eye: num(p.eye_open, 1), smile: num(p.smile, 0) });
-  }
-  rep(1, `${v.name}: সম্পন্ন`);
-  return out;
-}
-async function startRun(onlyFailed = false) {
-  const key = $('key').value.trim();
-  if (!key) return say('আগে API key দিন।', 'err');
-  videos.forEach(v => { if (v.status === 'error' && (!onlyFailed || v.status === 'error')) v.status = 'pending'; });
-  if (!videos.some(v => v.status === 'pending')) return;
-  busy = true; cancelRun = false; cancelReplay(); stopAnim(); setPads(false); renderAll();
-  const model = curModel(), errs = [];
-  let okCount = 0;
-  while (!cancelRun) {
-    const v = videos.find(x => x.status === 'pending');
-    if (!v) break;
-    v.status = 'busy'; v.prog = 0; renderAll();
-    try { v.frames = await analyzeOne(v, framesFor(v), key, model); v.status = 'done'; okCount++; }
-    catch (e) { if (cancelRun) v.status = 'pending'; else { v.status = 'error'; errs.push(v.name + ': ' + e.message); } }
-    rebuild(); renderAll();
-  }
-  busy = false; curAbort = null; hideProgress(); rebuild(); renderAll(); setPads(!!F.length);
-  if (cancelRun) say('বিশ্লেষণ থামানো হয়েছে।', 'err');
-  else if (!errs.length) say('সব ভিডিও তৈরি। মোট ' + F.length + ' ফ্রেম প্রস্তুত।', 'ok');
-  else say(okCount + 'টি সফল। ব্যর্থ: ' + errs.join(' ; '), 'err');
-}
-$('go').onclick = () => { if (busy) { cancelRun = true; curAbort?.abort(); say('থামানো হচ্ছে…', 'err'); } else startRun(false); };
-$('retryFailed').onclick = () => startRun(true);
-
-/* Stage & Telemetry */
-function pickNeutral(list) {
-  return list.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
-    .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0]
-    || list.slice().sort((a, b) => b.eye - a.eye)[0];
-}
-function rebuild() {
-  const doneOf = role => videos.filter(v => v.status === 'done' && v.role === role).flatMap(v => v.frames);
-  F = videos.filter(v => v.status === 'done').flatMap(v => v.frames);
-  POSE = doneOf('pose'); BLK = doneOf('blink'); SMI = doneOf('smile');
-  if (!F.length) { N = null; clearStage(); return; }
-  N = pickNeutral(poseSet());
-  cv.height = Math.round(cv.width * N.img.height / N.img.width);
-  cursor = F.indexOf(N);
-  draw({ a: N.img });
-  $('badge').textContent = 'নিউট্রাল';
-  $('turn').value = 0; $('turnVal').textContent = 'কেন্দ্র';
-  stats(); strip(); drawTimeline(); setPads(true);
-}
-function stats() {
-  $('sF').textContent = F.length;
-  $('sV').textContent = videos.filter(v => v.status === 'done').length + ' / ' + videos.length;
-  const ys = F.map(f => f.yaw);
-  $('sY').textContent = Math.round(Math.min(...ys)) + '° / ' + Math.round(Math.max(...ys)) + '°';
-  $('sS').textContent = Math.max(...F.map(f => f.smile)).toFixed(2);
-}
-function clearStage() {
-  cx.fillStyle = '#03050a'; cx.fillRect(0, 0, cv.width, cv.height);
-  $('badge').textContent = '—'; $('meta').innerHTML = '';
-  ['sF', 'sV', 'sY', 'sS'].forEach(i => $(i).textContent = '—');
-  $('strip').innerHTML = ''; $('turn').value = 0; $('turnVal').textContent = 'কেন্দ্র';
-  cursor = -1; drawTimeline(); setPads(false);
-}
-function setPads(on) {
-  ['left', 'right', 'blink', 'smile', 'replay', 'neutral', 'exPng', 'exJson', 'rec', 'turn'].forEach(id => $(id).disabled = !on || busy);
-}
-function fit(img) {
-  const s = Math.min(cv.width / img.width, cv.height / img.height), w = img.width * s, h = img.height * s;
-  return [(cv.width - w) / 2, (cv.height - h) / 2, w, h];
-}
-function draw(s) {
-  cx.globalAlpha = 1; cx.fillStyle = '#03050a'; cx.fillRect(0, 0, cv.width, cv.height);
-  const drawOne = (img, alpha) => {
-    cx.globalAlpha = alpha;
-    if (mirror) { cx.save(); cx.translate(cv.width, 0); cx.scale(-1, 1); cx.drawImage(img, ...fit(img)); cx.restore(); }
-    else cx.drawImage(img, ...fit(img));
-  };
-  drawOne(s.a, 1);
-  if (s.b) drawOne(s.b, s.t);
-  cx.globalAlpha = 1;
-  const f = F[cursor];
-  if (f) $('meta').innerHTML = `<span class="chip">yaw ${f.yaw.toFixed(1)}°</span><span class="chip">pitch ${f.pitch.toFixed(1)}°</span><span class="chip">eye ${f.eye.toFixed(2)}</span><span class="chip">smile ${f.smile.toFixed(2)}</span>`;
-}
-function drawTimeline() {
-  const dpr = window.devicePixelRatio || 1, w = tl.clientWidth || 300, h = tl.clientHeight || 84;
-  if (tl.width !== Math.round(w * dpr) || tl.height !== Math.round(h * dpr)) { tl.width = Math.round(w * dpr); tl.height = Math.round(h * dpr); }
-  tx.setTransform(dpr, 0, 0, dpr, 0, 0); tx.clearRect(0, 0, w, h);
-  if (!F.length) return;
-  const dn = Math.max(1, F.length - 1), ym = Math.max(25, ...F.map(f => Math.abs(f.yaw)));
-  tx.beginPath();
-  F.forEach((f, i) => { const x = i / dn * w, y = h / 2 - f.yaw / ym * h * 0.4; i ? tx.lineTo(x, y) : tx.moveTo(x, y); });
-  tx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--a').trim() || '#3ee6c8';
-  tx.lineWidth = 2; tx.stroke();
-  tx.beginPath(); tx.moveTo(0, h);
-  F.forEach((f, i) => tx.lineTo(i / dn * w, h - f.smile * h * 0.55));
-  tx.lineTo(w, h); tx.closePath(); tx.fillStyle = 'rgba(255,110,140,0.28)'; tx.fill();
-  tx.fillStyle = 'rgba(148,163,184,0.6)';
-  F.forEach((f, i) => { if (i && f.src !== F[i - 1].src) tx.fillRect(i / dn * w, 0, 2, h); });
-  if (cursor >= 0) {
-    const x = cursor / dn * w;
-    tx.beginPath(); tx.moveTo(x, 0); tx.lineTo(x, h); tx.strokeStyle = '#ff6e8c'; tx.lineWidth = 2; tx.stroke();
-  }
-}
-function strip() {
-  const box = $('strip'); box.innerHTML = '';
-  const step = Math.max(1, Math.ceil(F.length / 18));
-  F.forEach((f, i) => {
-    if (i % step && i !== F.length - 1) return;
-    const im = new Image(); im.src = f.dataUrl; im.title = 'ফ্রেম ' + i;
-    if (f === N) im.className = 'neu';
-    im.onclick = () => { cancelReplay(); stopAnim(); cursor = i; draw({ a: f.img }); drawTimeline(); $('badge').textContent = 'ফ্রেম ' + i; };
-    box.appendChild(im);
-  });
-}
-let scrubbing = false;
-function scrubAt(clientX) {
-  if (!F.length) return;
-  const r = tl.getBoundingClientRect();
-  const i = Math.min(F.length - 1, Math.max(0, Math.round((clientX - r.left) / r.width * (F.length - 1))));
-  cursor = i; draw({ a: F[i].img }); drawTimeline(); $('badge').textContent = 'ফ্রেম ' + i;
-}
-tl.onpointerdown = e => { scrubbing = true; tl.setPointerCapture(e.pointerId); cancelReplay(); stopAnim(); scrubAt(e.clientX); };
-tl.onpointermove = e => { if (scrubbing) scrubAt(e.clientX); };
-tl.onpointerup = tl.onpointercancel = () => { scrubbing = false; };
-
-/* Animation */
-function stopAnim() {
-  if (anim) { clearInterval(anim.id); const d = anim.done; anim = null; d(); }
-  document.querySelectorAll('.pads button').forEach(b => b.classList.remove('on'));
-}
-function play(seq, endImg, label, btn) {
-  stopAnim();
-  return new Promise(done => {
-    if (btn) $(btn).classList.add('on');
-    $('badge').textContent = label;
-    let i = 0;
-    const id = setInterval(() => {
-      if (i < seq.length) { const s = seq[i++]; if (s.idx !== undefined) cursor = s.idx; draw(s); drawTimeline(); return; }
-      clearInterval(id); anim = null; cursor = F.indexOf(N); draw({ a: endImg }); $('badge').textContent = 'নিউট্রাল';
-      document.querySelectorAll('.pads button').forEach(b => b.classList.remove('on')); drawTimeline(); done();
-    }, 1000 / fps);
-    anim = { id, done };
-  });
-}
-function samePref(cands, src) { const same = cands.filter(f => f.src === src); return same.length ? same : cands; }
-function sweep(side) {
-  const v = poseSet().filter(f => f.eye >= 0.55 && f.smile < 0.4), c = N.yaw;
-  const list = (side < 0 ? v.filter(f => f.yaw < c - 2.5).sort((a, b) => b.yaw - a.yaw) : v.filter(f => f.yaw > c + 2.5).sort((a, b) => a.yaw - b.yaw));
-  if (list.length < 2) return null;
-  const step = Math.max(1, Math.ceil(list.length / 14)), out = list.filter((_, i) => i % step === 0);
-  if (out[out.length - 1] !== list[list.length - 1]) out.push(list[list.length - 1]);
-  return out.concat(out.slice(0, -1).reverse()).map(f => ({ a: f.img, idx: F.indexOf(f) }));
-}
-function actSweep(side) { const s = sweep(side); if (!s) { say((side < 0 ? 'বামে' : 'ডানে') + ' ঘোরানোর ফ্রেম যথেষ্ট নেই।', 'err'); return null; } return play(s, N.img, side < 0 ? 'বামে ঘোরা' : 'ডানে ঘোরা', side < 0 ? 'left' : 'right'); }
-function actBlink() {
-  const pool = BLK.length ? BLK : F, c = pool.reduce((m, f) => (f.eye < m.eye ? f : m), pool[0]);
-  if (c.eye > 0.42) { say('পলক শনাক্ত হয়নি।', 'err'); return null; }
-  const o = samePref(pool.filter(f => f.eye >= 0.75), c.src).sort((a, b) => dist(a, c) - dist(b, c))[0];
-  if (!o) { say('খোলা চোখের ফ্রেম কম।', 'err'); return null; }
-  return play([{ a: o.img }, { a: o.img, b: c.img, t: 0.4 }, { a: c.img }, { a: c.img }, { a: c.img }, { a: c.img, b: o.img, t: 0.4 }], o.img, 'পলক', 'blink');
-}
-function actSmile() {
-  const pool = SMI.length ? SMI : F, s = pool.filter(f => f.eye >= 0.55).sort((a, b) => b.smile - a.smile)[0];
-  if (!s || s.smile < 0.3) { say('হাসি শনাক্ত হয়নি।', 'err'); return null; }
-  const n0 = samePref(pool.filter(f => f.eye >= 0.55 && f.smile <= 0.18), s.src).sort((a, b) => dist(a, s) - dist(b, s))[0] || N;
-  const k = intensity, up = [];
-  for (let i = 1; i <= 8; i++) up.push({ a: n0.img, b: s.img, t: k * i / 8 });
-  return play(up.concat(Array.from({ length: 10 }, () => ({ a: n0.img, b: s.img, t: k })), [...up].reverse()), n0.img, 'হাসি', 'smile');
-}
-function turnFrame(val) {
-  if (val === 0) return N;
-  const pool = poseSet(); if (!pool.length || !N) return null;
-  const minY = Math.min(...pool.map(f => f.yaw)), maxY = Math.max(...pool.map(f => f.yaw));
-  const target = val < 0 ? N.yaw + val * (N.yaw - minY) : N.yaw + val * (maxY - N.yaw);
-  const good = pool.filter(f => f.eye >= 0.55 && f.smile < 0.4), use = good.length ? good : pool;
-  return use.reduce((best, f) => (Math.abs(f.yaw - target) < Math.abs(best.yaw - target) ? f : best), use[0]);
-}
-const acts = { left: () => actSweep(-1), right: () => actSweep(1), blink: actBlink, smile: actSmile };
-const cancelReplay = () => { replayTok = null; };
-['left', 'right', 'blink', 'smile'].forEach(k => { $(k).onclick = () => { cancelReplay(); acts[k](); }; });
-$('turn').oninput = e => {
-  cancelReplay(); stopAnim(); const f = turnFrame(e.target.value / 100); if (!f) return;
-  cursor = F.indexOf(f); draw({ a: f.img }); drawTimeline();
-  const d = Math.round(f.yaw - N.yaw);
-  $('turnVal').textContent = d === 0 ? 'কেন্দ্র' : (d < 0 ? 'বামে ' + (-d) + '°' : 'ডানে ' + d + '°');
-  $('badge').textContent = 'স্লাইডার';
-};
-$('replay').onclick = async () => {
-  if (busy || !F.length) return;
-  const tok = replayTok = {};
-  for (const k of ['left', 'right', 'blink', 'smile']) { if (replayTok !== tok) return; await acts[k](); }
-  if (replayTok === tok) replayTok = null;
-};
-$('neutral').onclick = () => {
-  cancelReplay(); stopAnim();
-  if (N) { cursor = F.indexOf(N); draw({ a: N.img }); drawTimeline(); $('badge').textContent = 'নিউট্রাল'; }
-  $('turn').value = 0; $('turnVal').textContent = 'কেন্দ্র';
-};
-
-/* Export, import, record, reset */
-$('exPng').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `avatar-${Date.now()}.png`; a.click(); };
-$('exJson').onclick = () => {
-  const data = { model: curModel(), videos: videos.filter(v => v.status === 'done').map(v => ({ name: v.name, role: v.role, frames: v.frames.map(f => ({ dataUrl: f.dataUrl, yaw: f.yaw, pitch: f.pitch, eye: f.eye, smile: f.smile })) })) };
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = `avatar-session-${Date.now()}.json`; a.click();
-};
-$('imJson').onclick = () => { if (busy) say('আগে বিশ্লেষণ থামান।', 'err'); else $('jsonFile').click(); };
-$('jsonFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f || busy) return;
-  try {
-    const d = JSON.parse(await f.text()), loaded = [], cnt = {};
-    for (const entry of (d.videos || [])) {
-      const role = ROLES.includes(entry.role) ? entry.role : 'pose';
-      if ((cnt[role] || 0) >= ROLE[role].max) continue;
-      const id = uid(), frames = [];
-      for (const r of entry.frames || []) {
-        if (typeof r.dataUrl !== 'string' || !r.dataUrl.startsWith('data:image/')) continue;
-        frames.push({ src: id, img: await loadImg(r.dataUrl), dataUrl: r.dataUrl, yaw: num(r.yaw, 0), pitch: num(r.pitch, 0), eye: num(r.eye, 1), smile: num(r.smile, 0) });
-      }
-      if (!frames.length) continue;
-      cnt[role] = (cnt[role] || 0) + 1;
-      loaded.push({ id, role, name: String(entry.name || 'JSON').slice(0, 60), url: '', status: 'done', prog: 100, frames });
-    }
-    if (!loaded.length) throw new Error('বৈধ কোনো ফ্রেম নেই');
-    videos.forEach(v => { if (v.url) URL.revokeObjectURL(v.url); });
-    videos = loaded; selId = null; pv.removeAttribute('src'); pv.style.display = 'none';
-    rebuild(); renderAll(); say('JSON থেকে ' + loaded.length + 'টি ভিডিওর ফ্রেম লোড হয়েছে।', 'ok');
-  } catch (err) { say('JSON লোড ব্যর্থ: ' + err.message, 'err'); }
-};
-$('rec').onclick = () => {
-  if (rec && rec.state === 'recording') { rec.stop(); return; }
-  if (!cv.captureStream || typeof MediaRecorder === 'undefined') return say('এই ব্রাউজারে রেকর্ড সাপোর্ট নেই।', 'err');
-  chunks = [];
-  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-  rec = new MediaRecorder(cv.captureStream(fps), { mimeType: mime });
-  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-  rec.onstop = () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: mime })); a.download = `avatar-${Date.now()}.webm`; a.click();
-    $('rec').textContent = '● Rec'; $('rec').style.color = ''; say('WebM ডাউনলোড হয়েছে।', 'ok');
-  };
-  rec.start(); $('rec').textContent = '■ Stop'; $('rec').style.color = 'var(--warn)'; $('replay').click();
-};
-$('clearAll').onclick = () => {
-  if (busy) return say('আগে বিশ্লেষণ থামান।', 'err');
-  cancelReplay(); stopAnim();
-  videos.forEach(v => { if (v.url) URL.revokeObjectURL(v.url); });
-  videos = []; selId = null; pv.removeAttribute('src'); pv.style.display = 'none';
-  rebuild(); renderAll(); say('সব রিসেট করা হয়েছে।');
-};
-
-addEventListener('keydown', e => {
-  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey) return;
-  const id = { a: 'left', d: 'right', b: 'blink', s: 'smile', r: 'replay', n: 'neutral' }[e.key.toLowerCase()];
-  if (id) $(id).click();
-});
-addEventListener('resize', drawTimeline);
-
-$('activeModelPill').textContent = curModel();
-renderAll();
-clearStage();
-</script>
-</body>
-</html>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d'),timeline=$('timeline'),tctx=timeline.getContext('2d'),preview=$('preview');
+const ROLES=['pose','blink','smile'],LIMIT={pose:3,blink:1,smile:1},LABEL={pose:'Head pose',blink:'Eye blink',smile:'Smile'};
+let clips=[],frames=[],pose=[],blinks=[],smiles=[],neutral=null,cursor=-1,busy=false,cancel=false,aborter=null,animation=null,replayToken=null,recorder=null,chunks=[],fps=16,intensity=.7,mirror=false,idleTimer=null;
+const uid=()=>Math.random().toString(36).slice(2,10),num=(v,d)=>Number.isFinite(+v)?+v:d,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const say=(s,c='')=>{$('msg').textContent=s;$('msg').className='message '+c};
+const model=()=>$('model').value==='__custom__'?($('custom').value.trim()||'gemini-2.5-flash'):$('model').value;
+const count=()=>clamp(parseInt($('count').value,10)||40,24,90);
+const prompt=['You are analyzing numbered frames from one person face video. For every frame return its exact index, yaw in degrees (-45 left to +45 right), pitch in degrees (-30 down to +30 up), eye_open from 0 fully closed to 1 fully open, and smile from 0 neutral to 1 broad smile.','Return valid JSON only: {"frames":[{"index":0,"yaw":0,"pitch":0,"eye_open":1,"smile":0}]}'];
+function loadImage(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+function draw(img){ctx.fillStyle='#030812';ctx.fillRect(0,0,canvas.width,canvas.height);if(!img)return;const s=Math.min(canvas.width/img.width,canvas.height/img.height),w=img.width*s,h=img.height*s,x=(canvas.width-w)/2,y=(canvas.height-h)/2;ctx.save();if(mirror){ctx.translate(canvas.width,0);ctx.scale(-1,1)}ctx.drawImage(img,x,y,w,h);ctx.restore();const f=frames[cursor];if(f){$('metrics').innerHTML=`<span class="metric">YAW ${f.yaw.toFixed(1)}°</span><span class="metric">PITCH ${f.pitch.toFixed(1)}°</span><span class="metric">EYES ${f.eye.toFixed(2)}</span><span class="metric">SMILE ${f.smile.toFixed(2)}</span>`;$('framecount').textContent=`FRAME ${cursor+1} / ${frames.length}`;$('timecode').textContent='00:'+String(Math.round(cursor/Math.max(1,fps))).padStart(2,'0')}else{$('metrics').innerHTML='';$('framecount').textContent='FRAME —'}}
+function drawTimeline(){const dpr=devicePixelRatio||1,w=timeline.clientWidth||500,h=88;timeline.width=w*dpr;timeline.height=h*dpr;tctx.setTransform(dpr,0,0,dpr,0,0);tctx.clearRect(0,0,w,h);if(!frames.length)return;const max=Math.max(25,...frames.map(f=>Math.abs(f.yaw)));tctx.beginPath();frames.forEach((f,i)=>{const x=i/(frames.length-1||1)*w,y=h/2-f.yaw/max*h*.4;i?tctx.lineTo(x,y):tctx.moveTo(x,y)});tctx.strokeStyle='#55f0cf';tctx.lineWidth=2;tctx.stroke();tctx.beginPath();tctx.moveTo(0,h);frames.forEach((f,i)=>tctx.lineTo(i/(frames.length-1||1)*w,h-f.smile*h*.55));tctx.lineTo(w,h);tctx.closePath();tctx.fillStyle='#ff789b44';tctx.fill();if(cursor>=0){const x=cursor/(frames.length-1||1)*w;tctx.beginPath();tctx.moveTo(x,0);tctx.lineTo(x,h);tctx.strokeStyle='#ff789b';tctx.stroke()}}
+function stop(){if(animation){clearInterval(animation.id);const done=animation.done;animation=null;done()}document.querySelectorAll('.actions button').forEach(b=>b.classList.remove('active'))}
+function play(seq,label,btn){stop();return new Promise(done=>{if(btn)$(btn).style.borderColor='var(--mint)';$('badge').textContent=label;let i=0;const id=setInterval(()=>{if(i<seq.length){const f=seq[i++];cursor=frames.indexOf(f);draw(f.img);drawTimeline();return}clearInterval(id);animation=null;cursor=frames.indexOf(neutral);draw(neutral?.img);$('badge').textContent='NEUTRAL';if(btn)$(btn).style.borderColor='';drawTimeline();done()},1000/fps);animation={id,done}})}
+function pickNeutral(list){return list.filter(f=>f.eye>.7&&f.smile<.25).sort((a,b)=>Math.abs(a.yaw)+Math.abs(a.pitch)-Math.abs(b.yaw)-Math.abs(b.pitch))[0]||list[0]}
+function refresh(){ROLES.forEach(role=>{const box=$('list-'+role);box.innerHTML='';const mine=clips.filter(c=>c.role===role);mine.forEach(c=>{const row=document.createElement('div');row.className='file';const name=document.createElement('span');name.className='fname';name.textContent=c.name;const status=document.createElement('span');status.className='status '+c.status;status.textContent=c.status==='done'?'DONE':c.status==='error'?'ERROR':c.status==='busy'?'RUNNING':'QUEUED';const rm=document.createElement('button');rm.className='remove';rm.textContent='×';rm.onclick=()=>removeClip(c.id);row.append(name,status,rm);box.append(row)});$('drop-'+role).style.display=mine.length>=LIMIT[role]?'none':''});const todo=clips.some(c=>c.status==='pending'||c.status==='error');$('run').disabled=busy||!todo;$('run').textContent=busy?'STOP ANALYSIS':todo?'ANALYZE CLIPS':'ANALYSIS COMPLETE';$('retry').disabled=busy||!clips.some(c=>c.status==='error');$('overall').style.width=(clips.length?clips.filter(c=>c.status==='done').length/clips.length*100:0)+'%';$('pct').textContent=(clips.length?Math.round(clips.filter(c=>c.status==='done').length/clips.length*100):0)+'%'}
+function rebuild(){frames=clips.filter(c=>c.status==='done').flatMap(c=>c.frames||[]);pose=clips.filter(c=>c.status==='done'&&c.role==='pose').flatMap(c=>c.frames);blinks=clips.filter(c=>c.status==='done'&&c.role==='blink').flatMap(c=>c.frames);smiles=clips.filter(c=>c.status==='done'&&c.role==='smile').flatMap(c=>c.frames);if(!frames.length){neutral=null;cursor=-1;draw(null);drawTimeline();stats();return}neutral=pickNeutral(pose.length?pose:frames);cursor=frames.indexOf(neutral);draw(neutral.img);$('badge').textContent='NEUTRAL';stats();thumbs();drawTimeline();['png','record','left','right','blink','smile','replay','neutral','turn'].forEach(id=>$(id).disabled=false)}
+function stats(){ $('sf').textContent=frames.length||'—';$('sv').textContent=clips.filter(c=>c.status==='done').length+' / '+clips.length;$('sy').textContent=frames.length?Math.min(...frames.map(f=>f.yaw)).toFixed(0)+'° / '+Math.max(...frames.map(f=>f.yaw)).toFixed(0)+'°':'—';$('ss').textContent=frames.length?Math.max(...frames.map(f=>f.smile)).toFixed(2):'—'}
+function thumbs(){const box=$('thumbs');box.innerHTML='';const step=Math.max(1,Math.ceil(frames.length/22));frames.forEach((f,i)=>{if(i%step&&i!==frames.length-1)return;const im=new Image();im.src=f.dataUrl;im.title='Frame '+(i+1);im.onclick=()=>{stop();cursor=i;draw(f.img);drawTimeline();$('badge').textContent='FRAME '+(i+1)};box.append(im)})}
+function addFiles(files,role){const allowed=[...files].filter(f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|mkv)$/i.test(f.name));if(!allowed.length)return say('No supported video file found.','err');const room=LIMIT[role]-clips.filter(c=>c.role===role).length;if(room<=0)return say('This role already has its maximum number of clips.','err');allowed.slice(0,room).forEach(f=>clips.push({id:uid(),role,name:f.name,url:URL.createObjectURL(f),status:'pending',frames:[]}));refresh();say(LABEL[role]+' clip added.');if(!preview.src)showPreview(clips.at(-1).id)}
+function showPreview(id){const c=clips.find(x=>x.id===id);if(!c)return;preview.src=c.url;preview.style.display='block'}
+function removeClip(id){if(busy)return say('Stop analysis before removing a clip.','err');const c=clips.find(x=>x.id===id);if(c?.url)URL.revokeObjectURL(c.url);clips=clips.filter(x=>x.id!==id);rebuild();refresh()}
+ROLES.forEach(role=>{const dz=$('drop-'+role),inp=$('f-'+role);dz.onclick=()=>inp.click();dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files,role)};inp.onchange=e=>{addFiles(e.target.files,role);inp.value=''}});
+async function seek(video,t){if(Math.abs(video.currentTime-t)<.02)return true;return new Promise(ok=>{const timer=setTimeout(()=>{video.removeEventListener('seeked',done);ok(false)},3500),done=()=>{clearTimeout(timer);ok(true)};video.addEventListener('seeked',done,{once:true});video.currentTime=t})}
+async function analyze(c,key,modelId){const video=document.createElement('video');video.muted=true;video.preload='auto';video.src=c.url;await new Promise((ok,no)=>{video.onloadedmetadata=ok;video.onerror=()=>no(Error('Could not read video metadata'))});if(!isFinite(video.duration)||!video.videoWidth)throw Error('Invalid video duration or dimensions');const n=c.role==='blink'?Math.max(60,count()):count(),scale=Math.min(1,320/video.videoWidth),cv=document.createElement('canvas');cv.width=Math.round(video.videoWidth*scale);cv.height=Math.round(video.videoHeight*scale);const g=cv.getContext('2d'),samples=[];let failures=0;for(let i=0;i<n;i++){if(cancel)throw Error('Cancelled');$('progress').style.width=(i/n*70)+'%';if(!(await seek(video,video.duration*(i+.5)/n)))failures++;if(failures>n*.3)throw Error('Video seeking failed; try H.264 MP4');g.drawImage(video,0,0,cv.width,cv.height);samples.push({index:i,dataUrl:cv.toDataURL('image/jpeg',.65)})}const parts=[{text:prompt.join('\n')}];samples.forEach(f=>{parts.push({text:'Frame '+f.index});parts.push({inline_data:{mime_type:'image/jpeg',data:f.dataUrl.split(',')[1]}})});aborter=new AbortController();const cfg={responseMimeType:'application/json',temperature:.1};if($('thinking').value)cfg.thinkingConfig={thinkingLevel:$('thinking').value};let response;try{response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(modelId)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:cfg}),signal:aborter.signal})}catch(e){throw Error(cancel?'Cancelled':'Gemini request failed or timed out')}const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error?.message||'API HTTP '+response.status);const raw=(data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();if(!raw)throw Error('Empty model response');const parsed=JSON.parse(raw.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim()),map=new Map((Array.isArray(parsed)?parsed:parsed.frames||[]).map(x=>[+x.index,x]));const result=[];for(const sample of samples){const p=map.get(sample.index)||{};result.push({src:c.id,dataUrl:sample.dataUrl,img:await loadImage(sample.dataUrl),yaw:clamp(num(p.yaw,0),-45,45),pitch:clamp(num(p.pitch,0),-30,30),eye:clamp(num(p.eye_open,1),0,1),smile:clamp(num(p.smile,0),0,1)})}return result}
+async function run(retry=false){if(busy){cancel=true;aborter?.abort();say('Stopping analysis…','err');return}const key=$('key').value.trim();if(!key)return say('Enter your Gemini API key first.','err');if(retry)clips.filter(c=>c.status==='error').forEach(c=>c.status='pending');if(!clips.some(c=>c.status==='pending'))return;busy=true;cancel=false;stop();refresh();const id=model();let success=0,errors=[];for(const c of clips){if(cancel)break;if(c.status!=='pending')continue;c.status='busy';refresh();try{c.frames=await analyze(c,key,id);c.status='done';success++}catch(e){c.status=cancel?'pending':'error';if(!cancel)errors.push(c.name+': '+e.message)}rebuild();refresh()}busy=false;aborter=null;$('progress').style.width='0%';rebuild();refresh();say(cancel?'Analysis stopped.':errors.length?success+' clip(s) completed. '+errors.join(' · '):'Analysis complete — '+frames.length+' frames ready.',errors.length||cancel?'err':'ok')}
+$('run').onclick=()=>run(false);$('retry').onclick=()=>run(true);
+function sweep(side){const pool=(pose.length?pose:frames).filter(f=>f.eye>.55&&f.smile<.4),c=neutral.yaw,list=side<0?pool.filter(f=>f.yaw<c-2).sort((a,b)=>b.yaw-a.yaw):pool.filter(f=>f.yaw>c+2).sort((a,b)=>a.yaw-b.yaw);if(list.length<2)return say('Not enough head-turn frames found.','err');const step=Math.max(1,Math.ceil(list.length/14)),a=list.filter((_,i)=>i%step===0);if(a.at(-1)!==list.at(-1))a.push(list.at(-1));return play(a.concat(a.slice(0,-1).reverse()),side<0?'TURN LEFT':'TURN RIGHT',side<0?'left':'right')}
+function blink(){const pool=blinks.length?blinks:frames,closed=pool.reduce((a,b)=>b.eye<a.eye?b:a,pool[0]);if(!closed||closed.eye>.42)return say('No clear blink frame detected.','err');const open=pool.filter(f=>f.eye>.75).sort((a,b)=>Math.abs(a.yaw-closed.yaw)-Math.abs(b.yaw-closed.yaw))[0];if(!open)return say('No open-eye reference frame.','err');return play([open,open,closed,closed,closed,closed,open], 'EYE BLINK','blink')}
+function smile(){const pool=smiles.length?smiles:frames,peak=pool.filter(f=>f.eye>.5).sort((a,b)=>b.smile-a.smile)[0];if(!peak||peak.smile<.3)return say('No smile detected.','err');const base=pool.filter(f=>f.eye>.5&&f.smile<.2).sort((a,b)=>Math.abs(a.yaw-peak.yaw)-Math.abs(b.yaw-peak.yaw))[0]||neutral;const seq=[];for(let i=1;i<=8;i++)seq.push({img:base.img},{img:peak.img});return play(seq.concat(Array(8).fill({img:peak.img}),seq.slice().reverse()),'SMILE BLEND','smile')}
+$('left').onclick=()=>sweep(-1);$('right').onclick=()=>sweep(1);$('blink').onclick=blink;$('smile').onclick=smile;$('neutral').onclick=()=>{stop();cursor=frames.indexOf(neutral);draw(neutral?.img);$('badge').textContent='NEUTRAL';drawTimeline();$('turn').value=0};
+$('turn').oninput=e=>{if(!neutral)return;stop();const pool=pose.length?pose:frames,lo=Math.min(...pool.map(f=>f.yaw)),hi=Math.max(...pool.map(f=>f.yaw)),v=+e.target.value/100,target=v<0?neutral.yaw+v*(neutral.yaw-lo):neutral.yaw+v*(hi-neutral.yaw),f=pool.reduce((a,b)=>Math.abs(b.yaw-target)<Math.abs(a.yaw-target)?b:a,pool[0]);cursor=frames.indexOf(f);draw(f.img);drawTimeline();$('badge').textContent='POSE SCRUB'};
+$('replay').onclick=async()=>{if(!frames.length||busy)return;const token=replayToken={};for(const fn of [()=>sweep(-1),()=>sweep(1),blink,smile]){if(replayToken!==token)return;await fn()}replayToken=null};
+let dragging=false;function scrub(x){if(!frames.length)return;const r=timeline.getBoundingClientRect();cursor=clamp(Math.round((x-r.left)/r.width*(frames.length-1)),0,frames.length-1);draw(frames[cursor].img);drawTimeline();$('badge').textContent='FRAME '+(cursor+1)}timeline.onpointerdown=e=>{dragging=true;timeline.setPointerCapture(e.pointerId);stop();scrub(e.clientX)};timeline.onpointermove=e=>{if(dragging)scrub(e.clientX)};timeline.onpointerup=timeline.onpointercancel=()=>dragging=false;
+$('intensity').oninput=e=>{intensity=+e.target.value/100;$('intv').textContent=e.target.value+'%'};$('fps').oninput=e=>{fps=+e.target.value;$('fpsv').textContent=fps+' FPS';$('fpslabel').textContent=fps+' FPS'};$('mirror').onchange=e=>{mirror=e.target.checked;draw(frames[cursor]?.img)};$('model').onchange=()=>{$('custom').style.display=$('model').value==='__custom__'?'block':'none';$('modelpill').textContent=model()};$('custom').oninput=()=>$('modelpill').textContent=model();
+$('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('avx-theme',document.documentElement.dataset.theme);drawTimeline()};document.documentElement.dataset.theme=localStorage.getItem('avx-theme')||'dark';
+$('remember').onchange=()=>{if($('remember').checked)localStorage.setItem('avx-key',$('key').value.trim());else localStorage.removeItem('avx-key')};$('key').oninput=()=>{if($('remember').checked)localStorage.setItem('avx-key',$('key').value.trim())};if(localStorage.getItem('avx-key')){$('key').value=localStorage.getItem('avx-key');$('remember').checked=true}
+$('png').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='avatar-studio-x.png';a.click()};
+$('export').onclick=()=>{if(!clips.some(c=>c.status==='done'))return say('No analyzed session to export.','err');const data={format:'avatar-studio-x',version:2,model:model(),clips:clips.filter(c=>c.status==='done').map(c=>({name:c.name,role:c.role,frames:c.frames.map(({dataUrl,yaw,pitch,eye,smile})=>({dataUrl,yaw,pitch,eye,smile}))}))};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='avatar-studio-session.json';a.click()};
+$('import').onclick=()=>{if(busy)return say('Stop analysis before importing.','err');$('jsonfile').click()};$('jsonfile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const data=JSON.parse(await file.text()),loaded=[];const counts={pose:0,blink:0,smile:0};for(const item of data.clips||data.videos||[]){const role=ROLES.includes(item.role)?item.role:'pose';if(counts[role]>=LIMIT[role])continue;const id=uid(),arr=[];for(const f of item.frames||[]){if(!f.dataUrl?.startsWith('data:image/'))continue;arr.push({src:id,dataUrl:f.dataUrl,img:await loadImage(f.dataUrl),yaw:num(f.yaw,0),pitch:num(f.pitch,0),eye:num(f.eye,1),smile:num(f.smile,0)})}if(arr.length){counts[role]++;loaded.push({id,role,name:String(item.name||'Imported session'),url:'',status:'done',frames:arr})}}if(!loaded.length)throw Error('No valid frame data found');clips.forEach(c=>c.url&&URL.revokeObjectURL(c.url));clips=loaded;preview.removeAttribute('src');preview.style.display='none';rebuild();refresh();say('Imported '+loaded.length+' analyzed clip(s).','ok')}catch(err){say('Import failed: '+err.message,'err')}};
+$('record').onclick=()=>{if(recorder?.state==='recording'){recorder.stop();return}if(!canvas.captureStream||!window.MediaRecorder)return say('Recording is not supported in this browser.','err');chunks=[];const stream=canvas.captureStream(fps);recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='avatar-studio-preview.webm';a.click();$('record').textContent='● Record viewport'};recorder.start();$('record').textContent='■ Stop recording'};
+$('reset').onclick=()=>{if(busy)return say('Stop analysis before reset.','err');stop();clips.forEach(c=>c.url&&URL.revokeObjectURL(c.url));clips=[];preview.removeAttribute('src');preview.style.display='none';rebuild();refresh();say('Workspace reset.')};
+$('autoblink').onchange=e=>{clearInterval(idleTimer);if(e.target.checked)idleTimer=setInterval(()=>{if(!busy&&!animation&&frames.length)blink()},5000)};
+window.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;const map={a:'left',d:'right',b:'blink',s:'smile',r:'replay',n:'neutral'};if(map[e.key.toLowerCase()])$(map[e.key.toLowerCase()]).click()});window.addEventListener('resize',drawTimeline);
+$('modelpill').textContent=model();refresh();rebuild();draw(null);
+})();
+</script></body></html>

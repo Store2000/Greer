@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Avatar Studio · Ultra</title>
+<title>Avatar Studio · Ultra Multi</title>
 <style>
 :root {
   --bg: #070b10;
@@ -64,7 +64,6 @@ body::before {
 }
 .shell { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
 
-/* Header */
 header {
   display: flex; align-items: center; justify-content: space-between;
   gap: 14px; flex-wrap: wrap; margin-bottom: 22px;
@@ -88,10 +87,9 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 .icon-btn:disabled { opacity: 0.35; cursor: default; }
 
-/* Layout */
 .layout {
   display: grid;
-  grid-template-columns: 340px 1fr 300px;
+  grid-template-columns: 360px 1fr 300px;
   gap: 16px;
   align-items: start;
 }
@@ -103,7 +101,6 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
   .layout { grid-template-columns: 1fr; }
 }
 
-/* Cards */
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -117,7 +114,6 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
   margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
 }
 
-/* Form */
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
 .field input, .field select {
@@ -132,23 +128,60 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
-/* Drop & Video */
 .drop {
   border: 1.5px dashed var(--border2); border-radius: 14px;
-  padding: 22px 14px; text-align: center; color: var(--muted);
+  padding: 18px 14px; text-align: center; color: var(--muted);
   cursor: pointer; transition: 0.25s; margin-bottom: 12px;
 }
 .drop:hover, .drop.over {
   border-color: var(--cyan); background: rgba(46,230,214,0.05); color: var(--ink);
 }
-.drop .big { font-size: 1.6rem; margin-bottom: 6px; }
+.drop .big { font-size: 1.5rem; margin-bottom: 4px; }
+
+/* Video list */
+.video-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.vcard {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--panel2);
+  cursor: pointer; transition: 0.2s;
+}
+.vcard:hover { border-color: var(--cyan); }
+.vcard.active {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(46,230,214,0.18);
+  background: rgba(46,230,214,0.06);
+}
+.vcard video {
+  width: 72px; height: 48px; object-fit: cover;
+  border-radius: 8px; background: #000; flex-shrink: 0;
+}
+.vcard .meta { flex: 1; min-width: 0; }
+.vcard .name {
+  font-size: 0.82rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vcard .info { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.vcard .tag {
+  font-size: 0.68rem; padding: 2px 7px; border-radius: 6px;
+  background: rgba(46,230,214,0.12); color: var(--cyan);
+}
+.vcard .tag.wait { background: rgba(255,255,255,0.06); color: var(--muted); }
+.vcard .tag.done { background: rgba(74,222,128,0.12); color: var(--ok); }
+.vcard .del {
+  width: 28px; height: 28px; border-radius: 8px;
+  border: none; background: transparent; color: var(--muted);
+  cursor: pointer; font-size: 1rem; flex-shrink: 0;
+}
+.vcard .del:hover { color: var(--danger); background: rgba(248,113,113,0.1); }
+
 .video-box {
   display: none; border-radius: 12px; overflow: hidden;
-  background: #000; margin-bottom: 12px; max-height: 200px;
+  background: #000; margin-bottom: 12px; max-height: 180px;
 }
-video { width: 100%; display: block; max-height: 200px; object-fit: contain; }
+.video-box.show { display: block; }
+.video-box video { width: 100%; display: block; max-height: 180px; object-fit: contain; }
 
-/* Buttons */
 .btn {
   font: inherit; font-weight: 650; padding: 11px 16px;
   border-radius: 12px; border: none; cursor: pointer;
@@ -169,7 +202,6 @@ video { width: 100%; display: block; max-height: 200px; object-fit: contain; }
 .btn-row { display: flex; gap: 8px; margin-bottom: 12px; }
 .btn-row .btn { flex: 1; }
 
-/* Progress */
 .prog { display: none; margin-top: 12px; }
 .prog.show { display: block; }
 .bar { height: 5px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
@@ -183,7 +215,6 @@ video { width: 100%; display: block; max-height: 200px; object-fit: contain; }
 @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 .prog-txt { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
 
-/* Avatar */
 .avatar-card { position: sticky; top: 16px; }
 .canvas-shell {
   position: relative; border-radius: 16px; overflow: hidden;
@@ -202,11 +233,9 @@ canvas { display: block; width: 100%; background: #05080d; }
 }
 .chip {
   background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
-  color: #c8d8e8; font-size: 0.68rem; padding: 3px 8px;
-  border-radius: 6px;
+  color: #c8d8e8; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px;
 }
 
-/* Expression pad */
 .expr-pad {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
 }
@@ -234,7 +263,6 @@ canvas { display: block; width: 100%; background: #05080d; }
 .mini-btns { display: flex; gap: 6px; margin-top: 10px; }
 .mini-btns .btn { padding: 8px 10px; font-size: 0.8rem; }
 
-/* Status */
 .status {
   margin-top: 12px; padding: 10px 12px; border-radius: 11px;
   font-size: 0.84rem; background: var(--panel2); border: 1px solid transparent;
@@ -243,7 +271,6 @@ canvas { display: block; width: 100%; background: #05080d; }
 .status.err { color: var(--danger); border-color: rgba(248,113,113,0.25); background: rgba(248,113,113,0.07); }
 .status.info { color: var(--muted); }
 
-/* Stats */
 .stat-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
 }
@@ -293,7 +320,7 @@ canvas { display: block; width: 100%; background: #05080d; }
       <div class="logo">◈</div>
       <div>
         <h1>Avatar Studio</h1>
-        <div class="sub">Ultra · Gemini Face Engine</div>
+        <div class="sub">Ultra Multi · Gemini Face Engine</div>
       </div>
     </div>
     <div class="header-actions">
@@ -316,6 +343,8 @@ canvas { display: block; width: 100%; background: #05080d; }
           <div class="field">
             <label>মডেল</label>
             <select id="model">
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
               <option value="gemini-2.0-flash">gemini-2.0-flash</option>
               <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
               <option value="gemini-1.5-flash">gemini-1.5-flash</option>
@@ -327,30 +356,31 @@ canvas { display: block; width: 100%; background: #05080d; }
             <input id="count" type="number" min="24" max="120" value="72">
           </div>
         </div>
-        <p class="note">Key শুধু এই সেশনে থাকে। কোথাও সেভ হয় না।</p>
+        <p class="note">Key শুধু এই সেশনে থাকে। সর্বোচ্চ ৩টি ভিডিও একসাথে রাখা যায়।</p>
       </section>
 
       <section class="card" style="margin-top:14px">
-        <h2>🎬 ভিডিও</h2>
+        <h2>🎬 ভিডিও (সর্বোচ্চ ৩টি)</h2>
 
         <div class="btn-row">
-          <button class="btn btn-ghost" id="btnChoose">📁 ফাইল বাছুন</button>
-          <button class="btn btn-ghost hidden" id="btnChange">🔄 ভিডিও বদলান</button>
+          <button class="btn btn-ghost" id="btnChoose">📁 ফাইল যোগ করুন</button>
         </div>
 
         <div class="drop" id="drop">
           <div class="big">📁</div>
-          <div><strong style="color:var(--cyan)">এখানে টেনে আনুন</strong></div>
-          <div style="font-size:0.75rem;margin-top:5px">অথবা উপরের বাটনে ক্লিক করুন</div>
+          <div><strong style="color:var(--cyan)">২–৩টা ভিডিও টেনে আনুন</strong></div>
+          <div style="font-size:0.75rem;margin-top:4px">অথবা বাটনে ক্লিক করুন</div>
         </div>
 
-        <input id="file" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" hidden>
+        <input id="file" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" multiple hidden>
+
+        <div class="video-list" id="videoList"></div>
 
         <div class="video-box" id="vwrap">
           <video id="src" controls playsinline muted></video>
         </div>
 
-        <button class="btn btn-main" id="go" disabled>✦ বিশ্লেষণ শুরু করুন</button>
+        <button class="btn btn-main" id="go" disabled>✦ নির্বাচিত ভিডিও বিশ্লেষণ</button>
 
         <div class="prog" id="prog">
           <div class="bar"><div class="fill" id="pfill"></div></div>
@@ -359,7 +389,7 @@ canvas { display: block; width: 100%; background: #05080d; }
       </section>
 
       <div class="tips">
-        <strong>কীবোর্ড শর্টকাট</strong><br>
+        <strong>কীবোর্ড</strong><br>
         <span class="kbd">A</span> বামে ·
         <span class="kbd">D</span> ডানে ·
         <span class="kbd">S</span> হাসি ·
@@ -402,7 +432,7 @@ canvas { display: block; width: 100%; background: #05080d; }
           <button class="btn btn-ghost" id="btnNeutral" disabled>নিউট্রাল</button>
         </div>
 
-        <div id="status" class="status info">ভিডিও আপলোড করে বিশ্লেষণ শুরু করুন</div>
+        <div id="status" class="status info">২–৩টা ভিডিও যোগ করে একটি সিলেক্ট করুন</div>
       </section>
     </div>
 
@@ -428,12 +458,11 @@ canvas { display: block; width: 100%; background: #05080d; }
         <h2>✦ গাইড</h2>
         <div style="font-size:0.8rem;color:var(--muted);line-height:1.55">
           <ol style="margin-left:16px">
-            <li>সামনে তাকিয়ে সোজা বসুন</li>
-            <li>ধীরে বামে → ডানে মাথা ঘোরান</li>
-            <li>একবার চোখ বন্ধ করে ≈১ সেকেন্ড</li>
-            <li>শেষে ২ সেকেন্ড পরিষ্কার হাসি</li>
+            <li>২–৩টা ভিডিও যোগ করুন</li>
+            <li>একটি কার্ডে ক্লিক করে সিলেক্ট করুন</li>
+            <li>বিশ্লেষণ চাপুন</li>
+            <li>অন্য ভিডিওতে সুইচ করে আবার বিশ্লেষণ করতে পারবেন</li>
           </ol>
-          <p style="margin-top:10px">বিশ্লেষণ শেষে ফ্রেম স্ট্রিপে ক্লিক করে যেকোনো ফ্রেম দেখতে পারবেন।</p>
         </div>
       </section>
     </div>
@@ -446,7 +475,11 @@ const $ = id => document.getElementById(id);
 const cv = $('cv'), cx = cv.getContext('2d');
 const tl = $('tl'), tx = tl.getContext('2d');
 const vid = $('src');
-let F = [], N = null, anim = null, fps = 16, smileThreshold = 0.7;
+
+const MAX_VIDEOS = 3;
+let videos = [];       // { id, file, url, name, duration, F, N, analyzed }
+let activeId = null;
+let anim = null, fps = 16, smileThreshold = 0.7;
 
 const PROMPT = [
   "You are given numbered frames, in time order, from one person's face video.",
@@ -479,7 +512,11 @@ const loadImg = src => new Promise((ok, bad) => {
   im.src = src;
 });
 
-/* ===== Theme ===== */
+function getActive() {
+  return videos.find(v => v.id === activeId) || null;
+}
+
+/* Theme */
 const themeBtn = $('btnTheme');
 const savedTheme = localStorage.getItem('as-ultra-theme');
 if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -489,10 +526,10 @@ themeBtn.onclick = () => {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('as-ultra-theme', next);
   themeBtn.textContent = next === 'light' ? '☀' : '☾';
-  if (F.length) drawTimeline();
+  if (getActive()?.F?.length) drawTimeline();
 };
 
-/* ===== Speed & Intensity ===== */
+/* Speed & Intensity */
 $('speed').oninput = e => {
   fps = +e.target.value;
   $('speedVal').textContent = fps + ' fps';
@@ -502,19 +539,16 @@ $('smileInt').oninput = e => {
   $('smileVal').textContent = e.target.value + '%';
 };
 
-/* ===== File Upload (Robust) ===== */
+/* ===== Multi File Upload ===== */
 const drop = $('drop');
 const fileInput = $('file');
 const btnChoose = $('btnChoose');
-const btnChange = $('btnChange');
 
 function openFilePicker() {
   fileInput.value = '';
   fileInput.click();
 }
-
 btnChoose.onclick = openFilePicker;
-btnChange.onclick = openFilePicker;
 drop.onclick = openFilePicker;
 
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
@@ -522,51 +556,141 @@ drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = e => {
   e.preventDefault();
   drop.classList.remove('over');
-  const f = e.dataTransfer.files[0];
-  if (f) handleFile(f);
+  addFiles([...e.dataTransfer.files]);
 };
+fileInput.onchange = e => addFiles([...e.target.files]);
 
-fileInput.onchange = e => {
-  const f = e.target.files[0];
-  if (f) handleFile(f);
-};
-
-function handleFile(f) {
-  if (!f.type.startsWith('video/') && !/\.(mp4|webm|mov|mkv)$/i.test(f.name)) {
-    say('এই ফাইলটি ভিডিও নয়। MP4 বা WebM দিন।', 'err');
+function addFiles(fileList) {
+  const vids = fileList.filter(f => f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(f.name));
+  if (!vids.length) {
+    say('কোনো ভিডিও ফাইল পাওয়া যায়নি।', 'err');
     return;
   }
-
-  if (vid.src && vid.src.startsWith('blob:')) {
-    URL.revokeObjectURL(vid.src);
+  const remaining = MAX_VIDEOS - videos.length;
+  if (remaining <= 0) {
+    say('সর্বোচ্চ ৩টি ভিডিও রাখা যায়। আগে একটি ডিলিট করুন।', 'err');
+    return;
   }
-
-  try {
+  const toAdd = vids.slice(0, remaining);
+  toAdd.forEach(f => {
+    const id = 'v' + Date.now() + Math.random().toString(36).slice(2, 6);
     const url = URL.createObjectURL(f);
-    vid.src = url;
+    videos.push({
+      id, file: f, url, name: f.name,
+      duration: 0, F: null, N: null, analyzed: false
+    });
+  });
+  if (toAdd.length < vids.length) {
+    say(`শুধু ${toAdd.length}টি যোগ করা হয়েছে (ম্যাক্স ${MAX_VIDEOS})।`, 'info');
+  }
+  renderVideoList();
+  if (!activeId && videos.length) selectVideo(videos[videos.length - 1].id);
+}
 
-    $('vwrap').style.display = 'block';
-    drop.classList.add('hidden');
-    btnChoose.classList.add('hidden');
-    btnChange.classList.remove('hidden');
-
-    $('go').disabled = true;
-    say('ভিডিও লোড হচ্ছে…');
-
-    vid.onloadedmetadata = () => {
-      $('go').disabled = false;
-      say(`ভিডিও প্রস্তুত (${vid.duration.toFixed(1)} সেকেন্ড)। এবার বিশ্লেষণ করুন।`, 'ok');
-    };
-    vid.onerror = () => {
-      say('ভিডিও লোড করা যায়নি। অন্য ফরম্যাট (MP4) চেষ্টা করুন।', 'err');
+function removeVideo(id) {
+  const idx = videos.findIndex(v => v.id === id);
+  if (idx < 0) return;
+  const v = videos[idx];
+  URL.revokeObjectURL(v.url);
+  videos.splice(idx, 1);
+  if (activeId === id) {
+    activeId = videos.length ? videos[0].id : null;
+    if (activeId) selectVideo(activeId);
+    else {
+      $('vwrap').classList.remove('show');
+      vid.removeAttribute('src');
+      clearAvatar();
       $('go').disabled = true;
+      say('ভিডিও যোগ করুন।', 'info');
+    }
+  }
+  renderVideoList();
+}
+
+function renderVideoList() {
+  const list = $('videoList');
+  list.innerHTML = '';
+  videos.forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'vcard' + (v.id === activeId ? ' active' : '');
+    card.innerHTML = `
+      <video src="${v.url}" muted playsinline></video>
+      <div class="meta">
+        <div class="name">${v.name}</div>
+        <div class="info">${v.duration ? v.duration.toFixed(1) + 's' : 'লোড হচ্ছে…'}
+          <span class="tag \( {v.analyzed ? 'done' : 'wait'}"> \){v.analyzed ? 'বিশ্লেষিত' : 'অপেক্ষমাণ'}</span>
+        </div>
+      </div>
+      <button class="del" title="মুছুন">×</button>
+    `;
+    card.querySelector('video').addEventListener('loadedmetadata', function() {
+      v.duration = this.duration;
+      renderVideoList();
+    }, { once: true });
+    card.onclick = e => {
+      if (e.target.classList.contains('del')) return;
+      selectVideo(v.id);
     };
-  } catch (err) {
-    say('ফাইল ওপেন করা যায়নি: ' + err.message, 'err');
+    card.querySelector('.del').onclick = e => {
+      e.stopPropagation();
+      removeVideo(v.id);
+    };
+    list.appendChild(card);
+  });
+  drop.style.display = videos.length >= MAX_VIDEOS ? 'none' : 'block';
+  btnChoose.style.display = videos.length >= MAX_VIDEOS ? 'none' : 'inline-flex';
+}
+
+function selectVideo(id) {
+  activeId = id;
+  const v = getActive();
+  if (!v) return;
+  vid.src = v.url;
+  $('vwrap').classList.add('show');
+  $('go').disabled = false;
+  renderVideoList();
+  stopAnim();
+
+  if (v.analyzed && v.F && v.N) {
+    F = v.F;
+    N = v.N;
+    cv.width = 512;
+    cv.height = Math.round(512 * N.img.height / N.img.width);
+    draw({ a: N.img });
+    updateStats();
+    drawTimeline();
+    showStrip();
+    enableExpr(true);
+    say('এই ভিডিও ইতিমধ্যে বিশ্লেষিত। এক্সপ্রেশন ব্যবহার করুন।', 'ok');
+    $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
+  } else {
+    clearAvatar();
+    enableExpr(false);
+    say('এই ভিডিও সিলেক্ট করা হয়েছে। বিশ্লেষণ চাপুন।', 'info');
   }
 }
 
-/* ===== Helpers ===== */
+function clearAvatar() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  $('badge').textContent = '—';
+  $('liveMeta').innerHTML = '';
+  $('strip').innerHTML = '';
+  $('sFrames').textContent = '—';
+  $('sYaw').textContent = '—';
+  $('sSmile').textContent = '—';
+  $('sEye').textContent = '—';
+  tx && tx.clearRect(0, 0, tl.width, tl.height);
+}
+
+function enableExpr(on) {
+  ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => {
+    $(id).disabled = !on;
+  });
+}
+
+/* ===== Analysis helpers ===== */
+let F = [], N = null;
+
 function metaReady() {
   return new Promise((ok, bad) => {
     if (vid.readyState >= 1 && vid.videoWidth) return ok();
@@ -645,17 +769,15 @@ function draw(s) {
     cx.globalAlpha = 1;
   }
 }
-
 function stopAnim() {
   if (anim) clearInterval(anim);
   anim = null;
   document.querySelectorAll('.expr').forEach(b => b.classList.remove('active'));
 }
-
 function run(seq, endImg = N && N.img, label = 'নিউট্রাল', btnId = null) {
   stopAnim();
   $('badge').textContent = label;
-  if (btnId) $(btnId) && $(btnId).classList.add('active');
+  if (btnId) $(btnId)?.classList.add('active');
   let i = 0;
   anim = setInterval(() => {
     if (i < seq.length) return draw(seq[i++]);
@@ -694,9 +816,7 @@ function drawTimeline() {
 
   tx.strokeStyle = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
   tx.beginPath();
-  tx.moveTo(0, h / 2);
-  tx.lineTo(w, h / 2);
-  tx.stroke();
+  tx.moveTo(0, h / 2); tx.lineTo(w, h / 2); tx.stroke();
 
   const yawMax = Math.max(25, ...F.map(f => Math.abs(f.yaw)));
   tx.beginPath();
@@ -748,21 +868,24 @@ function showStrip() {
   });
 }
 
-/* ===== Analyze ===== */
+/* ===== Analyze active video ===== */
 $('go').onclick = async () => {
   const key = $('key').value.trim();
   if (!key) return say('API key বসান।', 'err');
-  if (!vid.src) return say('ভিডিও বাছুন।', 'err');
+  const v = getActive();
+  if (!v) return say('আগে একটি ভিডিও সিলেক্ট করুন।', 'err');
 
   const n = Math.min(120, Math.max(24, parseInt($('count').value, 10) || 72));
   const model = $('model').value;
 
   $('go').disabled = true;
-  ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => $(id).disabled = true);
+  enableExpr(false);
   stopAnim();
   $('strip').innerHTML = '';
 
   try {
+    vid.src = v.url;
+    await metaReady();
     const list = await sampleFrames(n);
     setProg(48, 'Gemini বিশ্লেষণ…');
     const res = await askGemini(key, model, list);
@@ -770,10 +893,10 @@ $('go').onclick = async () => {
 
     const arr = Array.isArray(res) ? res : (res.frames || []);
     const by = new Map(arr.map(r => [Number(r.index), r]));
-    F = [];
+    const frames = [];
     for (const f of list) {
       const p = by.get(f.index) || {};
-      F.push({
+      frames.push({
         img: await loadImg(f.dataUrl),
         yaw: num(p.yaw, 0),
         pitch: num(p.pitch, 0),
@@ -782,21 +905,28 @@ $('go').onclick = async () => {
       });
     }
 
+    const neutral = frames.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
+      .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0] || frames[0];
+
+    v.F = frames;
+    v.N = neutral;
+    v.analyzed = true;
+
+    F = frames;
+    N = neutral;
+
     cv.width = 512;
-    cv.height = Math.round(512 * F[0].img.height / F[0].img.width);
-
-    N = F.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
-         .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0] || F[0];
-
+    cv.height = Math.round(512 * N.img.height / N.img.width);
     draw({ a: N.img });
     updateStats();
     drawTimeline();
     showStrip();
+    enableExpr(true);
+    renderVideoList();
 
-    ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => $(id).disabled = false);
     setProg(100, 'সম্পন্ন');
     setTimeout(hideProg, 800);
-    say('প্রস্তুত! এক্সপ্রেশন বাটন বা কীবোর্ড ব্যবহার করুন।', 'ok');
+    say('বিশ্লেষণ সম্পন্ন! এক্সপ্রেশন ব্যবহার করুন।', 'ok');
     $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
   } catch (err) {
     hideProg();
@@ -808,6 +938,7 @@ $('go').onclick = async () => {
 
 /* ===== Expressions ===== */
 function sweep(side) {
+  if (!F.length || !N) return null;
   const v = F.filter(f => f.eye >= 0.55 && f.smile < 0.4);
   const c = N.yaw;
   const list = side < 0 ? v.filter(f => f.yaw < c - 2.5) : v.filter(f => f.yaw > c + 2.5);
@@ -830,6 +961,7 @@ $('right').onclick = () => {
   run(seq, N.img, 'ডানে ঘোরা', 'right');
 };
 $('blink').onclick = () => {
+  if (!F.length) return;
   const c = F.reduce((m, f) => f.eye < m.eye ? f : m, F[0]);
   if (c.eye > 0.42) return say('পলক শনাক্ত হয়নি।', 'err');
   const o = F.filter(f => f.eye >= 0.75).sort((a, b) => dist(a, c) - dist(b, c))[0];
@@ -841,6 +973,7 @@ $('blink').onclick = () => {
   ], o.img, 'পলক', 'blink');
 };
 $('smile').onclick = () => {
+  if (!F.length) return;
   const s = F.filter(f => f.eye >= 0.55).sort((a, b) => b.smile - a.smile)[0];
   if (!s || s.smile < smileThreshold * 0.5) return say('হাসি শনাক্ত হয়নি বা ইনটেনসিটি কম।', 'err');
   const n0 = F.filter(f => f.eye >= 0.55 && f.smile <= 0.18).sort((a, b) => dist(a, s) - dist(b, s))[0] || N;
@@ -857,21 +990,15 @@ $('btnNeutral').onclick = () => {
   if (N) draw({ a: N.img });
   $('badge').textContent = 'নিউট্রাল';
 };
-
 $('btnReplay').onclick = async () => {
   if (!F.length) return;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  const play = (fn) => new Promise(r => {
-    fn();
-    setTimeout(r, 1600);
-  });
-  await play(() => $('left').click());
-  await play(() => $('right').click());
-  await play(() => $('blink').click());
-  await play(() => $('smile').click());
+  const play = () => new Promise(r => setTimeout(r, 1500));
+  $('left').click(); await play();
+  $('right').click(); await play();
+  $('blink').click(); await play();
+  $('smile').click(); await play();
   say('সব এক্সপ্রেশন রিপ্লে শেষ।', 'ok');
 };
-
 $('btnExport').onclick = () => {
   if (!cv.width) return;
   const a = document.createElement('a');
@@ -881,7 +1008,6 @@ $('btnExport').onclick = () => {
   say('PNG ডাউনলোড হয়েছে।', 'ok');
 };
 
-/* Keyboard */
 window.addEventListener('keydown', e => {
   if (e.target.matches('input, select, textarea')) return;
   const k = e.key.toLowerCase();
@@ -892,7 +1018,6 @@ window.addEventListener('keydown', e => {
   if (k === 'r') $('btnReplay').click();
   if (k === 'n') $('btnNeutral').click();
 });
-
 window.addEventListener('resize', () => { if (F.length) drawTimeline(); });
 </script>
 </body>

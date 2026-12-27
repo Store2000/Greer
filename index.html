@@ -2,78 +2,343 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0c12">
-<title>AVATAR / STUDIO ULTIMATE</title>
+<title>AVATAR / STUDIO ULTIMATE · FIXED</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
-:root{--bg:#090b11;--panel:#111520;--panel2:#161c29;--line:#252d3d;--muted:#8791a6;--text:#f2f5fb;--cyan:#6ee7f2;--violet:#a78bfa;--pink:#fb82bd;--green:#76e0ad;--amber:#f6c978;--shadow:0 20px 60px #0007}*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 70% -10%,#20284b66,transparent 65%),var(--bg);color:var(--text);font-family:Manrope,'Noto Sans Bengali',sans-serif;font-size:13px}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;max-width:1800px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet) 60%,var(--pink));display:grid;place-items:center;color:#0b0d14;font-size:22px;font-weight:900;box-shadow:0 0 35px #8b8cf655}.brand h1{font-size:17px;letter-spacing:.14em;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:.12em;margin-top:3px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#151b27;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700;transition:.2s}.btn:hover{border-color:#65718a;transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#5dd8e9,#9b8bf5);border:0;color:#091018}.btn.ghost{background:transparent}.btn.danger{color:#ff9da8}.layout{display:grid;grid-template-columns:290px minmax(400px,1fr) 310px;gap:14px;align-items:start}.panel{background:linear-gradient(160deg,#141a27f2,#101520f5);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{margin:0;font-size:11px;letter-spacing:.12em}.eyebrow{font:9px 'DM Mono';color:var(--muted);letter-spacing:.13em}.panel-body{padding:15px}.field{margin-bottom:13px}.field label{display:flex;justify-content:space-between;color:#c4ccda;font-size:11px;font-weight:700;margin-bottom:7px}.field input:not([type=checkbox]):not([type=range]),.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#0b1019;color:var(--text);padding:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}.field input[type=range]{width:100%;accent-color:var(--cyan)}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0;flex:1}.hint{color:var(--muted);font-size:10px;line-height:1.55}.mono{font-family:'DM Mono',monospace}.pill{border:1px solid var(--line);padding:4px 7px;border-radius:99px;color:var(--muted);font:9px 'DM Mono'}.status{display:inline-flex;align-items:center;gap:6px;color:var(--green);font:9px 'DM Mono'}.dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.model-select{display:flex;gap:7px}.model-select select{flex:1;min-width:0}.model-list{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:8px}.model-item{padding:7px 9px;border-bottom:1px solid #252d3d88;display:flex;justify-content:space-between;gap:6px;font:9px 'DM Mono';color:#bac4d5}.model-item:last-child{border:0}.model-item button{border:0;background:none;color:var(--cyan);font-size:10px}.workspace{display:flex;flex-direction:column;gap:14px}.stage{position:relative;min-height:500px;background:radial-gradient(ellipse at 50% 42%,#303957 0,#171d2d 36%,#0d121d 75%);border:1px solid #303a50;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}.stage-top{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}.stage-top .tag{background:#0b111dcc;border:1px solid #ffffff20;border-radius:8px;padding:7px 9px;font:9px 'DM Mono';letter-spacing:.08em}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage-bottom{position:absolute;z-index:2;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px}.metrics{display:flex;gap:7px;flex-wrap:wrap}.metric{background:#0a101bd9;border:1px solid #ffffff1b;border-radius:9px;padding:7px 10px;min-width:65px}.metric b{display:block;font:12px 'DM Mono';color:var(--cyan)}.metric small{font:8px 'DM Mono';color:var(--muted)}.transport{display:flex;gap:6px}.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid #ffffff24;background:#101827e8;font-size:14px}.iconbtn.active{background:#5dd8e9;color:#081018}.stage-controls{display:flex;gap:7px;flex-wrap:wrap}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#101520;color:var(--muted);font-size:10px;font-weight:700}.tab.active{color:var(--cyan);border-color:#4aaab7;background:#14212b}.dropzone{border:1px dashed #46536b;background:#0c121d;border-radius:12px;padding:15px;text-align:center;transition:.2s}.dropzone.drag{border-color:var(--cyan);background:#15232c}.dropzone input{display:none}.dropzone strong{display:block;margin:6px 0;font-size:11px}.clip-list{display:grid;gap:6px;margin-top:9px}.clip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#0d131e}.clip span{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clip small{color:var(--muted);font:9px 'DM Mono'}.timeline{height:110px;background:#0b1019;border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}.timeline canvas{width:100%;height:65px;display:block}.sliderline{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.sliderline span{font:9px 'DM Mono';color:var(--muted)}.keyframe{display:flex;gap:6px;flex-wrap:wrap}.keyframe button{padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#101725;font:9px 'DM Mono'}.expression-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.expression-grid button{padding:9px 4px;border:1px solid var(--line);border-radius:9px;background:#0e1520;font-size:10px}.expression-grid button:hover{border-color:var(--violet)}.slider-wrap{margin:11px 0}.slider-wrap label{display:flex;justify-content:space-between;font-size:10px;color:#cbd4e4;margin-bottom:5px}.slider-wrap output{font:10px 'DM Mono';color:var(--cyan)}.check{display:flex;align-items:center;gap:7px;color:#b9c3d4;font-size:10px;margin:9px 0}.check input{accent-color:var(--cyan)}.divider{height:1px;background:var(--line);margin:14px 0}.log{height:100px;overflow:auto;background:#090e16;border:1px solid var(--line);border-radius:9px;padding:8px;font:9px/1.6 'DM Mono';color:#9ba9bd}.log div{border-bottom:1px solid #ffffff0a;padding:2px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d8f8fb;color:#071116;border-radius:10px;padding:10px 15px;font-size:11px;font-weight:800;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.progress{height:4px;border-radius:8px;background:#252e3d;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .2s}.rightstack{display:flex;flex-direction:column;gap:14px}.foot{color:#68748a;text-align:center;font:9px 'DM Mono';padding:14px}.modal{position:fixed;inset:0;background:#03060bcc;display:grid;place-items:center;z-index:10;padding:18px}.modal-card{max-width:500px;width:100%;background:#141b28;border:1px solid var(--line);border-radius:16px;padding:20px}.modal-card h3{margin:0 0 8px}.light{--bg:#e9edf5;--panel:#fff;--panel2:#f4f6fb;--line:#d6dce7;--text:#1b2433;--muted:#657086;background:#e9edf5;color:#1b2433}.light .panel{background:#fff}.light .field input:not([type=checkbox]):not([type=range]),.light .field select,.light .field textarea,.light .dropzone,.light .timeline,.light .log{background:#f5f7fb;color:#1b2433}.light .btn,.light .tab,.light .expression-grid button,.light .keyframe button{background:#f5f7fb;color:#263247}.light .stage{background:radial-gradient(ellipse at 50% 42%,#526080,#20283b 75%)}
-@media(max-width:1180px){.layout{grid-template-columns:270px 1fr}.rightstack{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.rightstack .panel:last-child{grid-column:1/-1}}@media(max-width:760px){.app{padding:12px}.top{align-items:flex-start}.brand h1{font-size:13px}.layout{grid-template-columns:1fr}.workspace{order:0}.layout>aside{order:1}.rightstack{order:2;display:flex}.stage{min-height:420px}.top-actions .btn{padding:8px}.stage-bottom{align-items:start;flex-direction:column}.metrics{gap:4px}.metric{min-width:56px;padding:5px 7px}}
-</style></head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="logo">A</div><div><h1>AVATAR / STUDIO <span style="color:var(--cyan)">ULTIMATE</span></h1><small>HYBRID FACE ENGINE · 2D / 3D / LIVE AI</small></div></div><div class="top-actions"><button class="btn ghost" id="themeBtn">◐ Theme</button><button class="btn" id="importBtn">⇧ Import</button><button class="btn" id="exportBtn">⇩ Export JSON</button><button class="btn primary" id="pngBtn">◉ Snapshot</button></div></header>
-<div class="layout">
-<aside class="panel"><div class="panel-head"><h2>01 / AI CONFIGURATION</h2><span class="pill">BYOK</span></div><div class="panel-body">
-<div class="field"><label>Gemini API key <span class="eyebrow">PRIVATE · LOCAL</span></label><input id="apiKey" type="password" placeholder="Paste your Google AI Studio key"><div class="row" style="margin-top:7px"><label class="check" style="margin:0"><input type="checkbox" id="rememberKey"> এই ডিভাইসে মনে রাখুন</label><button class="btn" id="showKey" style="padding:5px 8px">Show</button></div></div>
-<div class="field"><label>Gemini model <span class="eyebrow" id="modelCount">AUTO DISCOVERY</span></label><div class="model-select"><select id="modelSelect"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select><button class="btn" id="refreshModels">↻</button></div><div class="hint" style="margin-top:6px">API key দিলে আপনার account-এ যেসব model-এর <span class="mono">generateContent</span> চালু আছে, সবগুলো তালিকায় আসবে।</div><div class="model-list" id="modelList"><div class="model-item">Model list এখনো sync হয়নি</div></div></div>
-<div class="row"><div class="field"><label>Frame sampling</label><select id="sampleCount"><option>8</option><option selected>16</option><option>24</option><option>32</option></select></div><div class="field"><label>Analysis detail</label><select id="detail"><option value="balanced">Balanced</option><option value="high">High</option><option value="fast">Fast</option></select></div></div>
-<div class="field"><label>AI creativity <output id="tempOut">0.2</output></label><input type="range" id="temperature" min="0" max="1" step="0.1" value="0.2"></div><button class="btn primary" id="analyzeBtn" style="width:100%">✦ Analyze selected clips</button><div class="progress" style="margin-top:10px"><i id="progressBar"></i></div><div class="hint" id="analysisStatus" style="margin-top:7px">Ready · No analysis running</div>
-<div class="divider"></div><div class="eyebrow" style="margin-bottom:9px">ENGINE OPTIONS</div><label class="check"><input type="checkbox" id="autoBlink" checked> Idle auto-blink</label><label class="check"><input type="checkbox" id="smooth" checked> Motion smoothing</label><label class="check"><input type="checkbox" id="mirror" checked> Mirror preview</label><label class="check"><input type="checkbox" id="showLandmarks"> Show face landmarks</label><div class="field" style="margin-top:12px"><label>Playback speed <output id="fpsOut">24 FPS</output></label><input type="range" id="fps" min="8" max="60" value="24"></div>
-<div class="hint">API key browser থেকে সরাসরি Google-এ যায়। Public website-এ deploy করলে server-side proxy ব্যবহার করুন। Key save করা ঐচ্ছিক।</div>
-</div></aside>
-<main class="workspace">
-<section class="stage" id="stage"><div class="stage-top"><span class="tag" id="engineState">● ENGINE READY</span><span class="tag" id="modeTag">HYBRID / 3D VIEW</span></div><canvas id="avatarCanvas"></canvas><div class="stage-bottom"><div class="metrics"><div class="metric"><b id="yawVal">0°</b><small>YAW</small></div><div class="metric"><b id="pitchVal">0°</b><small>PITCH</small></div><div class="metric"><b id="eyeVal">1.00</b><small>EYES</small></div><div class="metric"><b id="smileVal">0.00</b><small>SMILE</small></div></div><div class="transport"><button class="iconbtn" id="neutralBtn" title="Neutral">◉</button><button class="iconbtn" id="playBtn" title="Play">▶</button><button class="iconbtn" id="recordBtn" title="Record">●</button></div></div></section>
-<div class="stage-controls"><div class="tabs"><button class="tab active" data-mode="hybrid">◈ Hybrid</button><button class="tab" data-mode="3d">◇ 3D Avatar</button><button class="tab" data-mode="2d">▧ 2D Frames</button><button class="tab" data-mode="live">◎ Live Tracking</button></div><div style="flex:1"></div><button class="btn" id="webcamBtn">◎ Start webcam</button></div>
-<section class="panel"><div class="panel-head"><h2>02 / MOTION CAPTURE LIBRARY</h2><span class="eyebrow">VIDEO INPUT · MP4 / WEBM / MOV</span></div><div class="panel-body"><div class="row"><div class="dropzone" style="flex:1" data-kind="pose"><div style="font-size:20px">↔</div><strong>Head pose clip</strong><span class="hint">Yaw / pitch / head turn</span><input type="file" accept="video/*" multiple></div><div class="dropzone" style="flex:1" data-kind="blink"><div style="font-size:20px">◉</div><strong>Eye / blink clip</strong><span class="hint">Blink / gaze / eyelids</span><input type="file" accept="video/*" multiple></div><div class="dropzone" style="flex:1" data-kind="smile"><div style="font-size:20px">☺</div><strong>Expression clip</strong><span class="hint">Smile / mouth / emotion</span><input type="file" accept="video/*" multiple></div></div><div id="clipList" class="clip-list"><div class="hint" style="text-align:center;padding:8px">কোনো ভিডিও যোগ করা হয়নি — উপরের যেকোনো বক্সে click বা drag করুন।</div></div></div></section>
-<section class="panel"><div class="panel-head"><h2>03 / MOTION TIMELINE</h2><div class="row" style="flex:0;gap:5px"><button class="btn" id="addKey">＋ Keyframe</button><button class="btn" id="clearKeys">Clear</button></div></div><div class="panel-body"><div class="sliderline"><span id="timeLabel">00:00.00</span><span id="frameLabel">FRAME 000 / 000</span><span class="eyebrow">YAW · PITCH · BLINK · SMILE</span></div><div class="timeline"><canvas id="timelineCanvas"></canvas></div><input id="scrubber" type="range" min="0" max="100" value="0" style="width:100%;accent-color:var(--cyan);margin-top:8px"><div class="keyframe" id="keyframeList" style="margin-top:9px"><span class="hint">No keyframes yet</span></div></div></section>
-</main>
-<aside class="rightstack">
-<section class="panel"><div class="panel-head"><h2>04 / LIVE BLENDSHAPES</h2><span class="pill">FACIAL CONTROL RIG</span></div><div class="panel-body"><div class="expression-grid"><button data-expr="neutral">◉ Neutral</button><button data-expr="happy">☺ Happy</button><button data-expr="surprise">⊙ Surprise</button><button data-expr="sad">☹ Sad</button><button data-expr="angry">⌁ Angry</button><button data-expr="wink">◔ Wink</button></div><div class="divider"></div><div id="sliders"></div><div class="row"><button class="btn" id="randomExpr">✧ Random</button><button class="btn" id="resetRig">Reset rig</button></div></div></section>
-<section class="panel"><div class="panel-head"><h2>05 / LIVE CAMERA</h2><span class="status" id="camStatus"><i class="dot"></i> OFFLINE</span></div><div class="panel-body"><video id="webcam" autoplay playsinline muted style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#080d15;border-radius:9px;display:none"></video><div id="camPlaceholder" class="dropzone"><div style="font-size:24px">◎</div><strong>Face tracking ready</strong><span class="hint">Camera permission দিলে real-time face landmarks ও expression tracking চালু হবে।</span></div><div class="hint" style="margin-top:8px">Camera processing এই browser-এ হয়। Video upload বা server-এ পাঠানো হয় না।</div></div></section>
-<section class="panel"><div class="panel-head"><h2>06 / SESSION TELEMETRY</h2><span class="eyebrow">LOCAL</span></div><div class="panel-body"><div class="row"><div class="metric" style="flex:1"><b id="frameCount">0</b><small>FRAMES</small></div><div class="metric" style="flex:1"><b id="clipCount">0</b><small>CLIPS</small></div><div class="metric" style="flex:1"><b id="keyCount">0</b><small>KEYS</small></div></div><div class="divider"></div><div class="eyebrow" style="margin-bottom:7px">EVENT LOG</div><div class="log" id="log"><div>19:00:00 · Studio initialized</div></div><div class="row" style="margin-top:9px"><button class="btn" id="exportPng">Export PNG</button><button class="btn" id="exportWebm">Record WebM</button></div></div></section>
-</aside></div><div class="foot">AVATAR / STUDIO ULTIMATE · EXPERIMENTAL HYBRID FACE ENGINE · LOCAL SESSION</div></div><div class="toast" id="toast"></div>
-<input id="jsonFile" type="file" accept="application/json" class="hidden">
+:root{--bg:#090b11;--panel:#111520;--line:#252d3d;--muted:#8791a6;--text:#f2f5fb;--cyan:#6ee7f2;--violet:#a78bfa;--pink:#fb82bd;--green:#76e0ad;--shadow:0 20px 60px #0007}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 70% -10%,#20284b66,transparent 65%),var(--bg);color:var(--text);font-family:Manrope,'Noto Sans Bengali',sans-serif;font-size:13px}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{min-height:100vh;max-width:1800px;margin:auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet) 60%,var(--pink));display:grid;place-items:center;color:#0b0d14;font-size:20px;font-weight:900}
+.brand h1{font-size:16px;letter-spacing:.12em;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:.1em;margin-top:2px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#151b27;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:700}.btn:hover:not(:disabled){border-color:var(--cyan)}.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:linear-gradient(110deg,#5dd8e9,#9b8bf5);border:0;color:#091018}.btn.danger{color:#ff9da8}
+.layout{display:grid;grid-template-columns:290px minmax(380px,1fr) 310px;gap:14px;align-items:start}
+@media(max-width:1180px){.layout{grid-template-columns:1fr}}
+.panel{background:linear-gradient(160deg,#141a27f2,#101520f5);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panel-head h2{margin:0;font-size:11px;letter-spacing:.11em}.panel-body{padding:14px}
+.field{margin-bottom:12px}.field label{display:flex;justify-content:space-between;color:#c4ccda;font-size:11px;font-weight:700;margin-bottom:6px}
+.field input:not([type=checkbox]):not([type=range]),.field select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0b1019;color:var(--text);padding:9px;outline:none}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.hint{color:var(--muted);font-size:10px;line-height:1.5}.mono{font-family:'DM Mono',monospace}
+.progress{height:4px;border-radius:8px;background:#252e3d;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .2s}
+.stage{position:relative;min-height:480px;background:#0b1019;border:1px solid #303a50;border-radius:18px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:480px}
+.stage-top,.stage-bottom{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.stage-top{top:12px}.stage-bottom{bottom:12px;flex-wrap:wrap}
+.tag,.metric{background:#0a101bd9;border:1px solid #ffffff1b;border-radius:9px;padding:6px 10px;font:10px 'DM Mono'}.metric b{display:block;font-size:12px;color:var(--cyan)}
+.transport{display:flex;gap:6px;pointer-events:auto}.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid #ffffff24;background:#101827e8;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tab{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#101520;color:var(--muted);font-size:10px;font-weight:700}.tab.active{color:var(--cyan);border-color:var(--cyan)}
+.dropzone{border:1px dashed #46536b;background:#0c121d;border-radius:12px;padding:12px;text-align:center;cursor:pointer}.dropzone input{display:none}
+.clip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#0d131e;margin-top:6px;font-size:10px}
+.slider-wrap{margin-bottom:9px}.slider-wrap label{display:flex;justify-content:space-between;font-size:10px;color:#cbd4e4;margin-bottom:3px}.slider-wrap input{width:100%;accent-color:var(--cyan)}
+.expression-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.expression-grid button{padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:#0e1520;font-size:10px}
+.check{display:flex;align-items:center;gap:7px;color:#b9c3d4;font-size:10px;margin:7px 0;cursor:pointer}
+.log{height:90px;overflow:auto;background:#090e16;border:1px solid var(--line);border-radius:9px;padding:8px;font:9px/1.5 'DM Mono';color:#9ba9bd}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d8f8fb;color:#071116;border-radius:10px;padding:9px 14px;font-size:11px;font-weight:800;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.light{--bg:#e9edf5;--panel:#fff;--line:#d6dce7;--text:#1b2433;--muted:#657086;background:#e9edf5;color:#1b2433}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">A</div><div><h1>AVATAR / STUDIO <span style="color:var(--cyan)">FIXED</span></h1><small>REAL VIDEO FRAMES · LIVE AI · BLENDSHAPES</small></div></div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn">◐ Theme</button>
+      <button class="btn" id="importBtn">⇧ Import</button>
+      <button class="btn" id="exportBtn">⇩ Export JSON</button>
+      <button class="btn primary" id="pngBtn">◉ Snapshot</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel">
+      <div class="panel-head"><h2>01 / AI CONFIG</h2><span class="mono" id="modelPill">gemini-2.5-flash</span></div>
+      <div class="panel-body">
+        <div class="field"><label>Gemini API key</label><input id="apiKey" type="password" placeholder="AIza…"></div>
+        <label class="check"><input type="checkbox" id="rememberKey"> এই ডিভাইসে মনে রাখুন</label>
+        <div class="field"><label>Model</label>
+          <div class="row">
+            <select id="modelSelect">
+              <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+            </select>
+            <button class="btn" id="refreshModels">↻</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Frames/clip</label><select id="sampleCount"><option>8</option><option selected>16</option><option>24</option></select></div>
+          <div class="field"><label>FPS</label><input id="fps" type="number" min="8" max="30" value="18"></div>
+        </div>
+        <button class="btn primary" id="analyzeBtn" style="width:100%">✦ Analyze clips</button>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="hint" id="analysisStatus" style="margin-top:6px">Ready</div>
+        <label class="check"><input type="checkbox" id="smooth" checked> Motion smoothing</label>
+        <label class="check"><input type="checkbox" id="mirror" checked> Mirror preview</label>
+      </div>
+    </aside>
+
+    <main>
+      <section class="stage">
+        <div class="stage-top"><span class="tag" id="modeTag">HYBRID VIEW</span><span class="tag" id="frameTag">0 / 0</span></div>
+        <canvas id="avatarCanvas" width="900" height="480"></canvas>
+        <div class="stage-bottom">
+          <div class="row" style="gap:6px">
+            <div class="metric"><b id="yawVal">0°</b><small>YAW</small></div>
+            <div class="metric"><b id="pitchVal">0°</b><small>PITCH</small></div>
+            <div class="metric"><b id="eyeVal">1.00</b><small>EYES</small></div>
+            <div class="metric"><b id="smileVal">0.00</b><small>SMILE</small></div>
+          </div>
+          <div class="transport">
+            <button class="iconbtn" id="neutralBtn" title="Neutral">◉</button>
+            <button class="iconbtn" id="playBtn" title="Play/Pause">▶</button>
+            <button class="iconbtn" id="recordBtn" title="Record">●</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button class="tab active" data-mode="hybrid">◈ Hybrid (Video + Rig)</button>
+        <button class="tab" data-mode="2d">▧ 2D Frames</button>
+        <button class="tab" data-mode="live">◎ Live Webcam</button>
+        <button class="btn" id="webcamBtn" style="margin-left:auto">◎ Toggle Webcam</button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head"><h2>02 / VIDEO CLIPS</h2><span class="mono" id="clipCount">0</span></div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="dropzone" data-kind="pose"><strong>Head pose</strong><input type="file" accept="video/*" multiple></div>
+            <div class="dropzone" data-kind="blink"><strong>Blink</strong><input type="file" accept="video/*" multiple></div>
+            <div class="dropzone" data-kind="smile"><strong>Smile</strong><input type="file" accept="video/*" multiple></div>
+          </div>
+          <div id="clipList"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="panel">
+      <div class="panel-head"><h2>03 / RIG & LOG</h2><span class="mono" id="frameCount">0F</span></div>
+      <div class="panel-body">
+        <div class="expression-grid">
+          <button data-expr="neutral">Neutral</button>
+          <button data-expr="happy">Happy</button>
+          <button data-expr="surprise">Surprise</button>
+          <button data-expr="sad">Sad</button>
+          <button data-expr="angry">Angry</button>
+          <button data-expr="wink">Wink</button>
+        </div>
+        <div id="sliders"></div>
+        <video id="webcam" autoplay playsinline muted style="width:100%;border-radius:9px;display:none;margin-bottom:8px"></video>
+        <div class="log" id="log"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<input id="jsonFile" type="file" accept="application/json" style="display:none">
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), state={mode:'hybrid',clips:[],frames:[],keys:[],playing:false,recording:false,stream:null,landmarker:null,raf:0,time:0,apiModels:[],current:0,expr:{yaw:0,pitch:0,eyeOpen:1,smile:0,brow:0,mouthOpen:0,cheek:0,blink:0},videoUrl:null};
-const sliders=[['yaw','Head yaw',-45,45,0],['pitch','Head pitch',-30,30,0],['eyeOpen','Eye openness',0,1,1],['smile','Smile',0,1,0],['brow','Brow raise',0,1,0],['mouthOpen','Mouth open',0,1,0],['cheek','Cheek raise',0,1,0],['blink','Blink',0,1,0]];
-function log(s){let d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' · '+s;$('log').prepend(d)}function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function setStatus(s){$('analysisStatus').textContent=s}function setProgress(n){$('progressBar').style.width=n+'%'}
-function renderSliders(){ $('sliders').innerHTML=sliders.map(([k,n,min,max,v])=>`<div class="slider-wrap"><label>${n}<output id="out_${k}">${v}</output></label><input type="range" data-rig="${k}" min="${min}" max="${max}" step="${k==='yaw'||k==='pitch'?1:.01}" value="${state.expr[k]??v}"></div>`).join('');document.querySelectorAll('[data-rig]').forEach(el=>el.addEventListener('input',()=>{let k=el.dataset.rig;state.expr[k]=+el.value;$('out_'+k).textContent=el.value;updateMetrics();draw()})) }
-function setExpr(name){let p={neutral:{yaw:0,pitch:0,eyeOpen:1,smile:0,brow:0,mouthOpen:0,cheek:0,blink:0},happy:{yaw:0,pitch:-2,eyeOpen:.82,smile:.95,brow:.25,mouthOpen:.16,cheek:.8,blink:0},surprise:{yaw:0,pitch:1,eyeOpen:1,brow:.95,mouthOpen:.9,smile:0,cheek:0,blink:0},sad:{yaw:0,pitch:8,eyeOpen:.68,brow:.55,mouthOpen:.05,smile:0,cheek:0,blink:0},angry:{yaw:0,pitch:3,eyeOpen:.55,brow:.9,mouthOpen:.08,smile:0,cheek:0,blink:0},wink:{yaw:0,pitch:0,eyeOpen:.7,brow:.2,mouthOpen:0,smile:.45,cheek:.3,blink:.4}};Object.assign(state.expr,p[name]||p.neutral);renderSliders();updateMetrics();draw();log('Expression preset: '+name)}
-function updateMetrics(){let e=state.expr;$('yawVal').textContent=Math.round(e.yaw)+'°';$('pitchVal').textContent=Math.round(e.pitch)+'°';$('eyeVal').textContent=(e.eyeOpen*(1-e.blink)).toFixed(2);$('smileVal').textContent=e.smile.toFixed(2)}
-function resizeCanvas(){let c=$('avatarCanvas'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);draw();drawTimeline()}
-function draw(){let c=$('avatarCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);let d=window.devicePixelRatio||1;ctx.save();ctx.scale(d,d);w/=d;h/=d;let e=state.expr,cx=w/2,cy=h*.49,scale=Math.min(w*.31,h*.40);ctx.save();ctx.translate(cx,cy);if($('mirror').checked)ctx.scale(-1,1);let yaw=e.yaw*Math.PI/180,pitch=e.pitch*Math.PI/180;ctx.rotate(yaw*.11);let faceW=scale*(1-Math.abs(e.yaw)/300),faceH=scale*1.22;
-// halo and neck
-let halo=ctx.createRadialGradient(0,0,scale*.2,0,0,scale*1.8);halo.addColorStop(0,'#83e9f522');halo.addColorStop(1,'#a78bfa00');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,scale*1.8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#bd8d79';ctx.beginPath();ctx.roundRect(-scale*.23,faceH*.72,scale*.46,scale*.75,scale*.16);ctx.fill();
-let skin=ctx.createLinearGradient(-faceW,-faceH,faceW,faceH);skin.addColorStop(0,'#f3c6a9');skin.addColorStop(.48,'#dca58d');skin.addColorStop(1,'#a96e69');ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(0,0,faceW,faceH,0,0,Math.PI*2);ctx.fill();
-// ears
-ctx.fillStyle='#c98f7c';for(let s of [-1,1]){ctx.beginPath();ctx.ellipse(s*faceW*.98,0,scale*.13,scale*.22,0,0,Math.PI*2);ctx.fill()}
-// hair cap
-ctx.fillStyle='#252337';ctx.beginPath();ctx.moveTo(-faceW*.99,-faceH*.28);ctx.bezierCurveTo(-faceW*1.05,-faceH*1.25,faceW*.82,-faceH*1.25,faceW*.98,-faceH*.23);ctx.quadraticCurveTo(faceW*.5,-faceH*.6,0,-faceH*.45);ctx.quadraticCurveTo(-faceW*.5,-faceH*.25,-faceW*.99,-faceH*.28);ctx.fill();
-// eyes
-let eyeY=-faceH*.13+pitch*scale*.008,eyeGap=faceW*.43,eyeW=scale*.24,eyeH=scale*.115*e.eyeOpen*(1-e.blink);for(let s of [-1,1]){ctx.fillStyle='#fff0e8';ctx.beginPath();ctx.ellipse(s*eyeGap,eyeY,eyeW,Math.max(1,eyeH),0,0,Math.PI*2);ctx.fill();if(eyeH>2){let px=s*eyeGap+Math.sin(yaw)*scale*.04;ctx.fillStyle='#45312e';ctx.beginPath();ctx.ellipse(px,eyeY,scale*.065,scale*.078,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px-scale*.02,eyeY-scale*.025,scale*.018,0,Math.PI*2);ctx.fill()}ctx.strokeStyle='#583b38';ctx.lineWidth=scale*.022;ctx.beginPath();ctx.moveTo(s*eyeGap-eyeW,eyeY-scale*.02-e.brow*scale*.05);ctx.quadraticCurveTo(s*eyeGap,eyeY-scale*.11-e.brow*scale*.1,s*eyeGap+eyeW,eyeY-scale*.02-e.brow*scale*.05);ctx.stroke()}
-// nose
-ctx.strokeStyle='#a76f68';ctx.lineWidth=scale*.025;ctx.beginPath();ctx.moveTo(0,-faceH*.02);ctx.quadraticCurveTo(-scale*.06,faceH*.19,0,faceH*.2);ctx.stroke();
-// mouth
-let mw=scale*(.19+e.smile*.13),my=faceH*.43,open=scale*(.012+e.mouthOpen*.14);ctx.fillStyle='#783d4a';ctx.beginPath();ctx.moveTo(-mw,my);ctx.quadraticCurveTo(0,my+scale*(.1+e.smile*.07),mw,my);ctx.quadraticCurveTo(0,my+open*2,-mw,my);ctx.fill();ctx.strokeStyle='#f2b1a3';ctx.lineWidth=scale*.025;ctx.beginPath();ctx.moveTo(-mw,my);ctx.quadraticCurveTo(0,my+scale*(.1+e.smile*.07),mw,my);ctx.stroke();
-// cheek tint
-ctx.fillStyle=`rgba(235,112,124,${.08+e.cheek*.2})`;for(let s of [-1,1]){ctx.beginPath();ctx.ellipse(s*faceW*.62,faceH*.27,scale*.12,scale*.06,0,0,Math.PI*2);ctx.fill()}
-ctx.restore();
-// mode caption
-ctx.fillStyle='#b9c6dc';ctx.font='10px DM Mono';ctx.textAlign='center';ctx.fillText(state.mode==='live'?'LIVE FACIAL TRACKING':state.mode==='2d'?'2D FRAME INTERPOLATION':'PROCEDURAL 3D-STYLE AVATAR',w/2,h-75);ctx.restore();}
-function drawTimeline(){let c=$('timelineCanvas'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;let w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#344055';ctx.lineWidth=1*d;for(let i=0;i<5;i++){let y=i*h/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}let frames=state.frames;if(frames.length){let vals=frames.map(f=>f.smile||0);ctx.strokeStyle='#6ee7f2';ctx.lineWidth=2*d;ctx.beginPath();vals.forEach((v,i)=>{let x=i/(vals.length-1||1)*w,y=h-(v*h*.8)-h*.1;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}state.keys.forEach(k=>{ctx.fillStyle='#fb82bd';ctx.beginPath();ctx.arc(k.t*Math.max(1,w),h*.5,3*d,0,Math.PI*2);ctx.fill()})}
-function updateClipList(){let root=$('clipList');root.innerHTML='';if(!state.clips.length){root.innerHTML='<div class="hint" style="text-align:center;padding:8px">কোনো ভিডিও যোগ করা হয়নি — উপরের যেকোনো বক্সে click বা drag করুন।</div>';return}state.clips.forEach((c,i)=>{let d=document.createElement('div');d.className='clip';d.innerHTML=`<span>${c.kind.toUpperCase()} · ${c.file.name}</span><small>${(c.file.size/1048576).toFixed(1)} MB</small><button class="btn danger" data-remove="${i}" style="padding:4px 7px">×</button>`;root.append(d)});root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{let i=+b.dataset.remove;URL.revokeObjectURL(state.clips[i].url);state.clips.splice(i,1);updateClipList();$('clipCount').textContent=state.clips.length})}
-document.querySelectorAll('.dropzone[data-kind]').forEach(z=>{let input=z.querySelector('input');z.onclick=()=>input.click();input.onchange=()=>addFiles(input.files,z.dataset.kind);z.ondragover=e=>{e.preventDefault();z.classList.add('drag')};z.ondragleave=()=>z.classList.remove('drag');z.ondrop=e=>{e.preventDefault();z.classList.remove('drag');addFiles(e.dataTransfer.files,z.dataset.kind)}});function addFiles(files,kind){[...files].filter(f=>f.type.startsWith('video/')).forEach(file=>state.clips.push({file,kind,url:URL.createObjectURL(file)}));updateClipList();$('clipCount').textContent=state.clips.length;log('Added '+files.length+' '+kind+' clip(s)')}
-async function discoverModels(){let key=$('apiKey').value.trim();if(!key){toast('আগে Gemini API key দিন');return}let btn=$('refreshModels');btn.textContent='…';try{let all=[],token='';do{let u='https://generativelanguage.googleapis.com/v1beta/models'+(token?'?pageToken='+encodeURIComponent(token):'');let r=await fetch(u,{headers:{'x-goog-api-key':key}});let j=await r.json();if(!r.ok)throw Error(j.error?.message||'Model list request failed');all.push(...(j.models||[]));token=j.nextPageToken||''}while(token&&all.length<1000);let usable=all.filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).sort((a,b)=>a.name.localeCompare(b.name));state.apiModels=usable;let sel=$('modelSelect'),old=sel.value;sel.innerHTML='';usable.forEach(m=>{let id=m.name.replace(/^models\//,'');let o=new Option(id,id);o.title=m.displayName||id;sel.add(o)});if([...sel.options].some(o=>o.value===old))sel.value=old;else if([...sel.options].some(o=>o.value==='gemini-2.5-flash'))sel.value='gemini-2.5-flash';$('modelCount').textContent=usable.length+' AVAILABLE';$('modelList').innerHTML=usable.map(m=>`<div class="model-item"><span>${m.name.replace('models/','')}</span><button data-pick="${m.name.replace('models/','')}">USE</button></div>`).join('')||'<div class="model-item">No generateContent models found</div>'; $('modelList').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{$('modelSelect').value=b.dataset.pick;toast('Model selected: '+b.dataset.pick)});log('Discovered '+usable.length+' Gemini models');toast(usable.length+'টি Gemini model পাওয়া গেছে')}catch(e){toast(e.message);log('Model discovery error: '+e.message)}finally{btn.textContent='↻'}}
-async function analyze(){let key=$('apiKey').value.trim();if(!key){toast('Gemini API key প্রয়োজন');return}if(!state.clips.length){toast('আগে ভিডিও clip যোগ করুন');return}let frames=[],total=state.clips.reduce((a,c)=>a+ +$('sampleCount').value,0),done=0;setStatus('Extracting video frames…');setProgress(0);$('analyzeBtn').disabled=true;try{for(let clip of state.clips){let v=document.createElement('video');v.src=clip.url;v.muted=true;v.playsInline=true;await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=rej});let n=+$('sampleCount').value;for(let i=0;i<n;i++){v.currentTime=(v.duration||1)*(n===1?0:i/(n-1));await new Promise(res=>v.onseeked=res);let c=document.createElement('canvas');c.width=480;c.height=Math.round(480*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.72).split(',')[1];frames.push({kind:clip.kind,t:i/(n-1||1),data,mime:'image/jpeg'});done++;setProgress(Math.round(done/total*25))}}let model=$('modelSelect').value;let parsed=[];for(let i=0;i<frames.length;i+=4){let batch=frames.slice(i,i+4);let parts=[{text:`You are a precise facial motion capture estimator. For each supplied image, return ONLY valid JSON array in image order. Each object fields: yaw (degrees -45..45), pitch (degrees -30..30), eyeOpen (0..1), smile (0..1), brow (0..1), mouthOpen (0..1), cheek (0..1), blink (0..1). If face is not visible, estimate neutral and set confidence low. No markdown.`}];batch.forEach((f,j)=>{parts.push({text:`Frame ${i+j}, source=${f.kind}, normalizedTime=${f.t.toFixed(3)}`},{inlineData:{mimeType:f.mime,data:f.data}})});setStatus(`Gemini analyzing frames ${i+1}–${Math.min(i+4,frames.length)} / ${frames.length} · ${model}`);let url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:+$('temperature').value,responseMimeType:'application/json'}})});let j=await r.json();if(!r.ok)throw Error(j.error?.message||'Gemini request failed');let txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');let arr=JSON.parse(txt.replace(/^```(?:json)?|```$/gm,'').trim());parsed.push(...arr);setProgress(25+Math.round((i+batch.length)/frames.length*75))}state.frames=parsed.map((f,i)=>({...f,t:i/(parsed.length-1||1)}));state.current=0;if(state.frames.length)applyFrame(0);$('frameCount').textContent=state.frames.length;setStatus(`Complete · ${state.frames.length} frames analyzed by ${model}`);log('Gemini analysis complete · '+state.frames.length+' frames');drawTimeline();toast('AI motion analysis complete')}catch(e){setStatus('Error · '+e.message);toast(e.message);log('Analysis error: '+e.message)}finally{$('analyzeBtn').disabled=false}}
-function applyFrame(i){if(!state.frames.length)return;state.current=Math.max(0,Math.min(state.frames.length-1,i));let f=state.frames[state.current];Object.keys(state.expr).forEach(k=>{if(typeof f[k]==='number')state.expr[k]=f[k]});renderSliders();updateMetrics();draw();$('scrubber').value=state.current/Math.max(1,state.frames.length-1)*100;$('frameLabel').textContent=`FRAME ${String(state.current+1).padStart(3,'0')} / ${String(state.frames.length).padStart(3,'0')}`;$('timeLabel').textContent=(state.current/+$('fps').value).toFixed(2)+'s'}
-function addKey(){state.keys.push({t:state.frames.length?state.current/Math.max(1,state.frames.length-1):state.keys.length/10,expr:{...state.expr}});state.keys.sort((a,b)=>a.t-b.t);renderKeys();drawTimeline();log('Keyframe added')};function renderKeys(){$('keyCount').textContent=state.keys.length;$('keyframeList').innerHTML=state.keys.length?state.keys.map((k,i)=>`<button data-key="${i}">◆ ${(k.t*100).toFixed(0)}%</button>`).join(''):'<span class="hint">No keyframes yet</span>';$('keyframeList').querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{state.expr={...state.keys[+b.dataset.key].expr};renderSliders();updateMetrics();draw()})}
-function setMode(m){state.mode=m;$('modeTag').textContent=m.toUpperCase()+' / VIEW';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));draw();log('Viewport mode: '+m)}
-async function startCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera API unavailable. Use localhost or HTTPS.');state.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});$('webcam').srcObject=state.stream;$('webcam').style.display='block';$('camPlaceholder').classList.add('hidden');$('camStatus').innerHTML='<i class="dot"></i> CAMERA ON';$('engineState').textContent='● LIVE CAMERA';setMode('live');try{let vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm');let fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm');state.landmarker=await vision.FaceLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});trackLoop();log('MediaPipe face landmarker ready')}catch(e){toast('Camera on; face model load failed: '+e.message);log('Landmarker load failed: '+e.message)}}catch(e){toast(e.message);log('Camera error: '+e.message)}}
-function trackLoop(){if(!state.stream||!state.landmarker)return;let v=$('webcam');if(v.readyState>=2){let res=state.landmarker.detectForVideo(v,performance.now());if(res.faceLandmarks?.length){let lm=res.faceLandmarks[0],left=lm[33],right=lm[263],nose=lm[1],top=lm[10],bottom=lm[152];state.expr.yaw=(nose.x-(left.x+right.x)/2)*210;state.expr.pitch=(nose.y-(top.y+bottom.y)/2)*180;let cats=res.faceBlendshapes?.[0]?.categories||[];let val=n=>cats.find(x=>x.categoryName===n)?.score||0;state.expr.smile=Math.max(val('mouthSmileLeft'),val('mouthSmileRight'));state.expr.blink=Math.max(val('eyeBlinkLeft'),val('eyeBlinkRight'));state.expr.eyeOpen=1-state.expr.blink;state.expr.brow=Math.max(val('browInnerUp'),val('browOuterUpLeft'));state.expr.mouthOpen=val('jawOpen');state.expr.cheek=Math.max(val('cheekSquintLeft'),val('cheekSquintRight'));updateMetrics();draw()}}state.raf=requestAnimationFrame(trackLoop)}
-function stopCamera(){if(state.raf)cancelAnimationFrame(state.raf);state.stream?.getTracks().forEach(t=>t.stop());state.stream=null;state.landmarker=null;$('webcam').style.display='none';$('camPlaceholder').classList.remove('hidden');$('camStatus').innerHTML='<i class="dot"></i> OFFLINE';$('engineState').textContent='● ENGINE READY';log('Camera stopped')}
-function exportJSON(){let data={app:'Avatar Studio Ultimate',version:'1.0',createdAt:new Date().toISOString(),mode:state.mode,model:$('modelSelect').value,frames:state.frames, keyframes:state.keys, expression:state.expr};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'avatar-studio-session.json')};function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function exportPNG(){draw();let c=$('avatarCanvas');let a=document.createElement('a');a.download='avatar-studio-preview.png';a.href=c.toDataURL('image/png');a.click()}
-let recorder=null,recordChunks=[];function record(){let c=$('avatarCanvas');if(!c.captureStream){toast('Canvas recording unsupported');return}if(!state.recording){let stream=c.captureStream(30);recorder=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});recordChunks=[];recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>download(new Blob(recordChunks,{type:'video/webm'}),'avatar-studio-recording.webm');recorder.start();state.recording=true;$('recordBtn').classList.add('active');$('recordBtn').textContent='■';toast('Recording started')}else{recorder.stop();state.recording=false;$('recordBtn').classList.remove('active');$('recordBtn').textContent='●';toast('Recording saved')}}
-$('refreshModels').onclick=discoverModels;$('analyzeBtn').onclick=analyze;$('temperature').oninput=e=>$('tempOut').textContent=e.target.value;$('fps').oninput=e=>$('fpsOut').textContent=e.target.value+' FPS';$('showKey').onclick=()=>{$('apiKey').type=$('apiKey').type==='password'?'text':'password'};$('rememberKey').onchange=e=>{if(e.target.checked&&$('apiKey').value)localStorage.setItem('avatarStudioGeminiKey',$('apiKey').value);else localStorage.removeItem('avatarStudioGeminiKey')};$('apiKey').onchange=()=>{if($('rememberKey').checked)localStorage.setItem('avatarStudioGeminiKey',$('apiKey').value)};let saved=localStorage.getItem('avatarStudioGeminiKey');if(saved){$('apiKey').value=saved;$('rememberKey').checked=true}
-$('themeBtn').onclick=()=>document.body.classList.toggle('light');$('exportBtn').onclick=exportJSON;$('importBtn').onclick=()=>$('jsonFile').click();$('jsonFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());state.frames=d.frames||[];state.keys=d.keyframes||[];state.expr=d.expression||state.expr;renderKeys();renderSliders();updateMetrics();drawTimeline();if(state.frames.length)applyFrame(0);$('frameCount').textContent=state.frames.length;toast('Session imported')}catch(err){toast('Invalid session JSON')}};$('pngBtn').onclick=exportPNG;$('exportPng').onclick=exportPNG;$('exportWebm').onclick=record;$('recordBtn').onclick=record;$('neutralBtn').onclick=()=>setExpr('neutral');$('playBtn').onclick=()=>{if(!state.frames.length){toast('আগে ভিডিও analyze করুন');return}state.playing=!state.playing;$('playBtn').textContent=state.playing?'Ⅱ':'▶';if(state.playing)playLoop()};function playLoop(){if(!state.playing)return;applyFrame((state.current+1)%state.frames.length);setTimeout(()=>requestAnimationFrame(playLoop),1000/+$('fps').value)}$('scrubber').oninput=e=>applyFrame(Math.round(+e.target.value/100*Math.max(0,state.frames.length-1)));$('addKey').onclick=addKey;$('clearKeys').onclick=()=>{state.keys=[];renderKeys();drawTimeline()};$('webcamBtn').onclick=()=>state.stream?stopCamera():startCamera();$('resetRig').onclick=()=>setExpr('neutral');$('randomExpr').onclick=()=>{sliders.forEach(([k,n,min,max])=>state.expr[k]=min+Math.random()*(max-min));renderSliders();updateMetrics();draw()};document.querySelectorAll('[data-expr]').forEach(b=>b.onclick=()=>setExpr(b.dataset.expr));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('fpsOut').textContent='24 FPS';renderSliders();renderKeys();updateMetrics();resizeCanvas();window.addEventListener('resize',resizeCanvas);window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key.toLowerCase()==='n')setExpr('neutral');if(e.key.toLowerCase()==='b'){state.expr.blink=1;draw();setTimeout(()=>{state.expr.blink=0;draw()},180)}if(e.key.toLowerCase()==='s')setExpr('happy');if(e.key===' ')$('playBtn').click()});log('Hybrid engine initialized');
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const cv = $('avatarCanvas'), ctx = cv.getContext('2d');
+  const state = {
+    mode: 'hybrid', clips: [], frames: [], cur: 0, playing: false, playTimer: null,
+    stream: null, landmarker: null, raf: 0, recording: false, recorder: null, chunks: [],
+    expr: { yaw: 0, pitch: 0, eyeOpen: 1, smile: 0, brow: 0, mouthOpen: 0, blink: 0 },
+    shown: { yaw: 0, pitch: 0, eyeOpen: 1, smile: 0, brow: 0, mouthOpen: 0, blink: 0 }
+  };
+  const RIG = [['yaw','Yaw',-45,45,1],['pitch','Pitch',-30,30,1],['eyeOpen','Eyes',0,1,0.01],['smile','Smile',0,1,0.01],['brow','Brow',0,1,0.01],['mouthOpen','Mouth',0,1,0.01],['blink','Blink',0,1,0.01]];
+  const log = m => { const d = document.createElement('div'); d.textContent = new Date().toLocaleTimeString() + ' · ' + m; $('log').prepend(d); };
+  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
+  const loadImg = src => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src; });
+
+  function buildSliders() {
+    $('sliders').innerHTML = RIG.map(([k,l,min,max,st]) => `<div class="slider-wrap"><label><span>${l}</span><output id="o_${k}">${state.expr[k]}</output></label><input type="range" data-k="${k}" min="${min}" max="${max}" step="${st}" value="${state.expr[k]}"></div>`).join('');
+    document.querySelectorAll('[data-k]').forEach(inp => inp.oninput = () => {
+      const k = inp.dataset.k; state.expr[k] = +inp.value; $('o_' + k).textContent = inp.value; render();
+    });
+  }
+  function syncSliders() {
+    RIG.forEach(([k]) => { const inp = document.querySelector(`[data-k="${k}"]`); if (inp) inp.value = state.expr[k]; if ($('o_' + k)) $('o_' + k).textContent = Number(state.expr[k]).toFixed(k === 'yaw' || k === 'pitch' ? 0 : 2); });
+  }
+  function setExpr(n) {
+    const p = { neutral:{yaw:0,pitch:0,eyeOpen:1,smile:0,brow:0,mouthOpen:0,blink:0}, happy:{yaw:0,pitch:-2,eyeOpen:.85,smile:.9,brow:.2,mouthOpen:.15,blink:0}, surprise:{yaw:0,pitch:2,eyeOpen:1,brow:.95,mouthOpen:.8,blink:0}, sad:{yaw:0,pitch:7,eyeOpen:.7,smile:0,brow:.5,mouthOpen:.05,blink:0}, angry:{yaw:0,pitch:3,eyeOpen:.6,smile:0,brow:.9,mouthOpen:.1,blink:0}, wink:{yaw:0,pitch:0,eyeOpen:.8,smile:.4,brow:.2,mouthOpen:0,blink:.5} };
+    Object.assign(state.expr, p[n] || p.neutral); syncSliders(); render();
+  }
+  function stepSmooth() {
+    const alpha = $('smooth').checked ? 0.28 : 1;
+    Object.keys(state.expr).forEach(k => { state.shown[k] += (state.expr[k] - state.shown[k]) * alpha; });
+  }
+  function render() {
+    stepSmooth();
+    const w = cv.width, h = cv.height, s = state.shown;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0b1019'; ctx.fillRect(0, 0, w, h);
+    const frame = state.frames[state.cur];
+    if (state.mode === 'live' && state.stream && $('webcam').readyState >= 2) {
+      const v = $('webcam');
+      ctx.save(); if ($('mirror').checked) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(v, 0, 0, w, h); ctx.restore();
+    } else if (frame?.img) {
+      const im = frame.img, sc = Math.min(w / im.width, h / im.height), dw = im.width * sc, dh = im.height * sc;
+      ctx.save(); if ($('mirror').checked) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); ctx.restore();
+    }
+    if (state.mode === 'hybrid' || !frame?.img) {
+      const cx = frame?.img ? w * 0.82 : w * 0.5, cy = frame?.img ? h * 0.78 : h * 0.5, r = frame?.img ? 56 : 110;
+      ctx.save(); ctx.translate(cx, cy); if ($('mirror').checked) ctx.scale(-1, 1);
+      ctx.fillStyle = '#0f172a99'; ctx.beginPath(); ctx.arc(0, 0, r * 1.15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e7b69d'; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.72, r * 0.9, s.yaw * 0.004, 0, Math.PI * 2); ctx.fill();
+      const eh = Math.max(2, r * 0.14 * s.eyeOpen * (1 - s.blink));
+      ctx.fillStyle = '#111827'; [-1, 1].forEach(x => { ctx.beginPath(); ctx.ellipse(x * r * 0.3, -r * 0.12, r * 0.14, eh, 0, 0, Math.PI * 2); ctx.fill(); });
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, r * 0.24, r * (0.22 + s.smile * 0.2), 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.restore();
+    }
+    $('yawVal').textContent = Math.round(s.yaw) + '°';
+    $('pitchVal').textContent = Math.round(s.pitch) + '°';
+    $('eyeVal').textContent = (s.eyeOpen * (1 - s.blink)).toFixed(2);
+    $('smileVal').textContent = s.smile.toFixed(2);
+    $('frameTag').textContent = `${state.frames.length ? state.cur + 1 : 0} / ${state.frames.length}`;
+  }
+
+  document.querySelectorAll('.dropzone[data-kind]').forEach(z => {
+    const inp = z.querySelector('input');
+    z.onclick = () => inp.click();
+    inp.onchange = () => {
+      [...inp.files].filter(f => f.type.startsWith('video/')).forEach(file => state.clips.push({ file, kind: z.dataset.kind, url: URL.createObjectURL(file) }));
+      inp.value = ''; renderClips();
+    };
+  });
+  function renderClips() {
+    $('clipCount').textContent = state.clips.length;
+    $('clipList').innerHTML = state.clips.map((c, i) => `<div class="clip"><span>${c.kind.toUpperCase()} · ${c.file.name}</span><button class="btn danger" data-del="${i}" style="padding:3px 7px">×</button></div>`).join('');
+    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { URL.revokeObjectURL(state.clips[+b.dataset.del].url); state.clips.splice(+b.dataset.del, 1); renderClips(); });
+  }
+
+  async function analyze() {
+    const key = $('apiKey').value.trim();
+    if (!key) return toast('API key দিন');
+    if (!state.clips.length) return toast('ভিডিও যোগ করুন');
+    $('analyzeBtn').disabled = true;
+    try {
+      const n = +$('sampleCount').value, model = $('modelSelect').value, extracted = [];
+      for (const clip of state.clips) {
+        const v = document.createElement('video'); v.src = clip.url; v.muted = true; v.playsInline = true;
+        await new Promise((ok, bad) => { v.onloadedmetadata = ok; v.onerror = bad; });
+        const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 * v.videoHeight / v.videoWidth);
+        const g = c.getContext('2d');
+        for (let i = 0; i < n; i++) {
+          v.currentTime = (v.duration || 1) * (i + 0.5) / n;
+          await new Promise(ok => v.onseeked = ok);
+          g.drawImage(v, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/jpeg', 0.65);
+          extracted.push({ kind: clip.kind, dataUrl, img: await loadImg(dataUrl), yaw: 0, pitch: 0, eyeOpen: 1, smile: 0, brow: 0, mouthOpen: 0, blink: 0 });
+          $('progressBar').style.width = Math.round(extracted.length / (state.clips.length * n) * 50) + '%';
+        }
+      }
+      for (let i = 0; i < extracted.length; i += 4) {
+        const batch = extracted.slice(i, i + 4);
+        const parts = [{ text: 'Return ONLY JSON array of objects with yaw, pitch, eyeOpen, smile, brow, mouthOpen, blink for each image.' }];
+        batch.forEach((f, j) => { parts.push({ text: 'Frame ' + (i + j) }); parts.push({ inline_data: { mime_type: 'image/jpeg', data: f.dataUrl.split(',')[1] } }); });
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } })
+        });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || 'API Error');
+        const txt = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+        const raw = JSON.parse(txt.replace(/^```(?:json)?|```$/gm, '').trim());
+        const arr = Array.isArray(raw) ? raw : (raw.frames || []);
+        arr.forEach((p, k) => { if (batch[k]) Object.assign(batch[k], { yaw:+p.yaw||0, pitch:+p.pitch||0, eyeOpen:p.eyeOpen??1, smile:+p.smile||0, brow:+p.brow||0, mouthOpen:+p.mouthOpen||0, blink:+p.blink||0 }); });
+        $('progressBar').style.width = (50 + Math.round((i + batch.length) / extracted.length * 50)) + '%';
+      }
+      state.frames = extracted; state.cur = 0; $('frameCount').textContent = state.frames.length + 'F';
+      $('analysisStatus').textContent = 'Done · ' + state.frames.length + ' frames';
+      Object.assign(state.expr, state.frames[0]); syncSliders(); render(); toast('Analysis complete');
+    } catch (e) { $('analysisStatus').textContent = 'Error · ' + e.message; log(e.message); toast(e.message); }
+    finally { $('analyzeBtn').disabled = false; }
+  }
+
+  function togglePlay() {
+    if (!state.frames.length) return toast('আগে ভিডিও analyze করুন');
+    state.playing = !state.playing; $('playBtn').textContent = state.playing ? 'Ⅱ' : '▶';
+    clearInterval(state.playTimer);
+    if (state.playing) {
+      const fps = Math.max(8, Math.min(30, +$('fps').value || 18));
+      state.playTimer = setInterval(() => { state.cur = (state.cur + 1) % state.frames.length; Object.assign(state.expr, state.frames[state.cur]); syncSliders(); render(); }, 1000 / fps);
+    }
+  }
+
+  async function toggleWebcam() {
+    if (state.stream) {
+      cancelAnimationFrame(state.raf); state.stream.getTracks().forEach(t => t.stop()); state.stream = null; $('webcam').style.display = 'none'; return;
+    }
+    state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    $('webcam').srcObject = state.stream; $('webcam').style.display = 'block'; state.mode = 'live'; $('modeTag').textContent = 'LIVE VIEW';
+    try {
+      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm');
+      const fs = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm');
+      state.landmarker = await vision.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
+      const loop = () => {
+        if (!state.stream) return;
+        const v = $('webcam');
+        if (v.readyState >= 2 && state.landmarker) {
+          const res = state.landmarker.detectForVideo(v, performance.now());
+          if (res.faceLandmarks?.[0]) {
+            const lm = res.faceLandmarks[0], cats = res.faceBlendshapes?.[0]?.categories || [];
+            const val = n => cats.find(x => x.categoryName === n)?.score || 0;
+            state.expr.yaw = (lm[1].x - (lm[33].x + lm[263].x) / 2) * 210;
+            state.expr.pitch = (lm[1].y - (lm[10].y + lm[152].y) / 2) * 180;
+            state.expr.blink = Math.max(val('eyeBlinkLeft'), val('eyeBlinkRight'));
+            state.expr.eyeOpen = 1 - state.expr.blink;
+            state.expr.smile = Math.max(val('mouthSmileLeft'), val('mouthSmileRight'));
+            state.expr.mouthOpen = val('jawOpen');
+          }
+        }
+        render(); state.raf = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch (e) { log('MediaPipe fallback: ' + e.message); }
+  }
+
+  $('analyzeBtn').onclick = analyze; $('playBtn').onclick = togglePlay; $('neutralBtn').onclick = () => setExpr('neutral'); $('webcamBtn').onclick = toggleWebcam;
+  $('themeBtn').onclick = () => document.body.classList.toggle('light');
+  $('modelSelect').onchange = () => $('modelPill').textContent = $('modelSelect').value;
+  $('refreshModels').onclick = async () => {
+    const key = $('apiKey').value.trim(); if (!key) return toast('API key দিন');
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
+    const d = await r.json(); if (!r.ok) return toast(d.error?.message || 'Error');
+    const ids = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+    $('modelSelect').innerHTML = ids.map(id => `<option value="${id}">${id}</option>`).join(''); $('modelPill').textContent = $('modelSelect').value; toast(ids.length + ' models');
+  };
+  $('pngBtn').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'avatar.png'; a.click(); };
+  $('exportBtn').onclick = () => {
+    const data = { model: $('modelSelect').value, expr: state.expr, frames: state.frames.map(f => ({ kind: f.kind, dataUrl: f.dataUrl, yaw: f.yaw, pitch: f.pitch, eyeOpen: f.eyeOpen, smile: f.smile, brow: f.brow, mouthOpen: f.mouthOpen, blink: f.blink })) };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = 'avatar-session.json'; a.click();
+  };
+  $('importBtn').onclick = () => $('jsonFile').click();
+  $('jsonFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const d = JSON.parse(await f.text()); state.frames = [];
+    for (const r of (d.frames || [])) state.frames.push({ ...r, img: r.dataUrl ? await loadImg(r.dataUrl) : null });
+    Object.assign(state.expr, d.expr || {}); syncSliders(); $('frameCount').textContent = state.frames.length + 'F'; render(); toast('Imported');
+  };
+  $('recordBtn').onclick = () => {
+    if (state.recording) { state.recorder.stop(); state.recording = false; $('recordBtn').textContent = '●'; return; }
+    const stream = cv.captureStream(24); state.recorder = new MediaRecorder(stream); state.chunks = [];
+    state.recorder.ondataavailable = e => { if (e.data.size) state.chunks.push(e.data); };
+    state.recorder.onstop = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(state.chunks, { type: 'video/webm' })); a.download = 'avatar.webm'; a.click(); };
+    state.recorder.start(); state.recording = true; $('recordBtn').textContent = '■';
+  };
+  document.querySelectorAll('[data-expr]').forEach(b => b.onclick = () => setExpr(b.dataset.expr));
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { state.mode = b.dataset.mode; $('modeTag').textContent = state.mode.toUpperCase() + ' VIEW'; render(); });
+  const savedKey = localStorage.getItem('as-key'); if (savedKey) { $('apiKey').value = savedKey; $('rememberKey').checked = true; }
+  $('rememberKey').onchange = () => localStorage.setItem('as-key', $('rememberKey').checked ? $('apiKey').value.trim() : '');
+  buildSliders(); render(); log('Ready');
 })();
-</script></body></html>
+</script>
+</body>
+</html>

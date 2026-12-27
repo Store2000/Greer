@@ -8,8 +8,8 @@
 <style>
 :root {
   --bg: #070b10;
-  --panel: rgba(12,18,28,0.72);
-  --panel2: rgba(18,26,40,0.85);
+  --panel: rgba(12,18,28,0.75);
+  --panel2: rgba(18,26,40,0.88);
   --border: rgba(100,220,255,0.12);
   --border2: rgba(100,220,255,0.22);
   --ink: #eaf2ff;
@@ -18,7 +18,6 @@
   --violet: #a78bfa;
   --pink: #f472b6;
   --ok: #4ade80;
-  --warn: #fbbf24;
   --danger: #f87171;
   --glow: 0 0 60px rgba(46,230,214,0.12);
   --radius: 18px;
@@ -26,8 +25,8 @@
 }
 [data-theme="light"] {
   --bg: #eef3f9;
-  --panel: rgba(255,255,255,0.78);
-  --panel2: rgba(255,255,255,0.92);
+  --panel: rgba(255,255,255,0.82);
+  --panel2: rgba(255,255,255,0.94);
   --border: rgba(15,80,100,0.12);
   --border2: rgba(15,80,100,0.2);
   --ink: #0f1c2e;
@@ -51,8 +50,7 @@ body::before {
   background:
     radial-gradient(ellipse 90% 60% at 10% -20%, rgba(46,230,214,0.14), transparent 55%),
     radial-gradient(ellipse 70% 50% at 95% 5%, rgba(167,139,250,0.12), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(244,114,182,0.06), transparent 60%),
-    linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.15));
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(244,114,182,0.06), transparent 60%);
   pointer-events: none;
 }
 .grid-bg {
@@ -64,10 +62,9 @@ body::before {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent);
   pointer-events: none;
 }
-
 .shell { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
 
-/* ===== Header ===== */
+/* Header */
 header {
   display: flex; align-items: center; justify-content: space-between;
   gap: 14px; flex-wrap: wrap; margin-bottom: 22px;
@@ -77,26 +74,21 @@ header {
   width: 46px; height: 46px; border-radius: 14px;
   background: linear-gradient(135deg, var(--cyan), var(--violet));
   display: grid; place-items: center; font-size: 1.35rem;
-  box-shadow: var(--glow), 0 0 0 1px rgba(255,255,255,0.08);
-  position: relative;
-}
-.logo::after {
-  content: ""; position: absolute; inset: -3px; border-radius: 16px;
-  border: 1px solid rgba(46,230,214,0.25); pointer-events: none;
+  box-shadow: var(--glow);
 }
 h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
-.header-actions { display: flex; gap: 8px; align-items: center; }
+.header-actions { display: flex; gap: 8px; }
 .icon-btn {
   width: 38px; height: 38px; border-radius: 11px;
   border: 1px solid var(--border); background: var(--panel);
   color: var(--ink); cursor: pointer; font-size: 1.05rem;
   display: grid; place-items: center; transition: 0.2s;
-  backdrop-filter: blur(10px);
 }
-.icon-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+.icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
 
-/* ===== Layout ===== */
+/* Layout */
 .layout {
   display: grid;
   grid-template-columns: 340px 1fr 300px;
@@ -111,29 +103,27 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
   .layout { grid-template-columns: 1fr; }
 }
 
-/* ===== Cards ===== */
+/* Cards */
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
   backdrop-filter: blur(16px);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
 }
 .card h2 {
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--muted);
   margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
 }
-.card h2 i { font-style: normal; opacity: 0.9; }
 
-/* ===== Form ===== */
+/* Form */
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
 .field input, .field select {
   width: 100%; padding: 10px 12px; border-radius: 11px;
   border: 1px solid var(--border); background: var(--panel2);
-  color: var(--ink); font: inherit; transition: 0.2s;
+  color: var(--ink); font: inherit;
 }
 .field input:focus, .field select:focus {
   outline: none; border-color: var(--cyan);
@@ -142,23 +132,23 @@ h1 { font-size: 1.4rem; font-weight: 750; letter-spacing: -0.03em; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
-/* ===== Drop / Video ===== */
+/* Drop & Video */
 .drop {
   border: 1.5px dashed var(--border2); border-radius: 14px;
-  padding: 26px 14px; text-align: center; color: var(--muted);
+  padding: 22px 14px; text-align: center; color: var(--muted);
   cursor: pointer; transition: 0.25s; margin-bottom: 12px;
 }
 .drop:hover, .drop.over {
   border-color: var(--cyan); background: rgba(46,230,214,0.05); color: var(--ink);
 }
-.drop .big { font-size: 1.7rem; margin-bottom: 6px; }
+.drop .big { font-size: 1.6rem; margin-bottom: 6px; }
 .video-box {
   display: none; border-radius: 12px; overflow: hidden;
   background: #000; margin-bottom: 12px; max-height: 200px;
 }
 video { width: 100%; display: block; max-height: 200px; object-fit: contain; }
 
-/* ===== Buttons ===== */
+/* Buttons */
 .btn {
   font: inherit; font-weight: 650; padding: 11px 16px;
   border-radius: 12px; border: none; cursor: pointer;
@@ -176,42 +166,35 @@ video { width: 100%; display: block; max-height: 200px; object-fit: contain; }
 }
 .btn-ghost:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
 .btn-ghost:disabled { opacity: 0.35; cursor: default; }
-.btn-row { display: flex; gap: 8px; margin-top: 10px; }
+.btn-row { display: flex; gap: 8px; margin-bottom: 12px; }
 .btn-row .btn { flex: 1; }
 
-/* ===== Progress ===== */
+/* Progress */
 .prog { display: none; margin-top: 12px; }
 .prog.show { display: block; }
 .bar { height: 5px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
 .fill {
   height: 100%; width: 0%;
   background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
-  background-size: 200% 100%;
-  border-radius: 99px; transition: width 0.35s ease;
+  background-size: 200% 100%; border-radius: 99px;
+  transition: width 0.35s ease;
   animation: shimmer 2s linear infinite;
 }
 @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 .prog-txt { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
 
-/* ===== Canvas / Avatar ===== */
+/* Avatar */
 .avatar-card { position: sticky; top: 16px; }
 .canvas-shell {
   position: relative; border-radius: 16px; overflow: hidden;
-  background: #05080d; border: 1px solid var(--border);
-  box-shadow: var(--glow);
-}
-.canvas-shell::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: linear-gradient(180deg, rgba(46,230,214,0.06), transparent 30%, transparent 70%, rgba(167,139,250,0.05));
-  border-radius: 16px;
+  background: #05080d; border: 1px solid var(--border); box-shadow: var(--glow);
 }
 canvas { display: block; width: 100%; background: #05080d; }
 .badge {
   position: absolute; top: 10px; left: 10px; z-index: 3;
   background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
   color: #fff; font-size: 0.7rem; font-weight: 600;
-  padding: 4px 10px; border-radius: 7px; letter-spacing: 0.04em;
-  border: 1px solid rgba(255,255,255,0.1);
+  padding: 4px 10px; border-radius: 7px;
 }
 .live-meta {
   position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 3;
@@ -220,7 +203,7 @@ canvas { display: block; width: 100%; background: #05080d; }
 .chip {
   background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
   color: #c8d8e8; font-size: 0.68rem; padding: 3px 8px;
-  border-radius: 6px; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
 }
 
 /* Expression pad */
@@ -236,35 +219,31 @@ canvas { display: block; width: 100%; background: #05080d; }
 }
 .expr:hover:not(:disabled) {
   border-color: var(--cyan); background: rgba(46,230,214,0.08);
-  transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
 }
 .expr:disabled { opacity: 0.3; cursor: default; transform: none; }
-.expr .ico { font-size: 1.35rem; line-height: 1; }
+.expr .ico { font-size: 1.35rem; }
 .expr .lbl { font-size: 0.8rem; }
 .expr.active { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(46,230,214,0.2); }
 
-/* Controls under avatar */
 .ctrl-row {
   display: flex; gap: 8px; margin-top: 12px; align-items: center;
 }
 .ctrl-row label { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
-.ctrl-row input[type="range"] {
-  flex: 1; accent-color: var(--cyan); height: 4px;
-}
+.ctrl-row input[type="range"] { flex: 1; accent-color: var(--cyan); }
 .mini-btns { display: flex; gap: 6px; margin-top: 10px; }
 .mini-btns .btn { padding: 8px 10px; font-size: 0.8rem; }
 
 /* Status */
 .status {
   margin-top: 12px; padding: 10px 12px; border-radius: 11px;
-  font-size: 0.84rem; background: var(--panel2);
-  border: 1px solid transparent; min-height: 1.3em;
+  font-size: 0.84rem; background: var(--panel2); border: 1px solid transparent;
 }
 .status.ok { color: var(--ok); border-color: rgba(74,222,128,0.25); background: rgba(74,222,128,0.07); }
 .status.err { color: var(--danger); border-color: rgba(248,113,113,0.25); background: rgba(248,113,113,0.07); }
 .status.info { color: var(--muted); }
 
-/* ===== Stats column ===== */
+/* Stats */
 .stat-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
 }
@@ -272,31 +251,25 @@ canvas { display: block; width: 100%; background: #05080d; }
   background: var(--panel2); border: 1px solid var(--border);
   border-radius: 12px; padding: 12px 10px; text-align: center;
 }
-.stat .v { font-size: 1.25rem; font-weight: 750; color: var(--cyan); letter-spacing: -0.02em; }
-.stat .k { font-size: 0.7rem; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat .v { font-size: 1.25rem; font-weight: 750; color: var(--cyan); }
+.stat .k { font-size: 0.7rem; color: var(--muted); margin-top: 2px; text-transform: uppercase; }
 
-/* Timeline */
-.timeline-wrap { margin-top: 6px; }
 .tl-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; }
 .tl-track {
   height: 64px; border-radius: 10px; background: var(--panel2);
-  border: 1px solid var(--border); position: relative; overflow: hidden;
+  border: 1px solid var(--border); overflow: hidden;
 }
-.tl-canvas { width: 100%; height: 100%; display: block; }
 .frame-strip {
   display: flex; gap: 5px; overflow-x: auto; padding: 8px 0 4px;
-  scrollbar-width: thin;
 }
 .frame-strip img {
   width: 42px; height: 42px; border-radius: 8px; object-fit: cover;
   border: 2px solid transparent; flex-shrink: 0; opacity: 0.65; cursor: pointer;
-  transition: 0.15s;
 }
 .frame-strip img:hover { opacity: 1; transform: scale(1.06); }
 .frame-strip img.neu { border-color: var(--cyan); opacity: 1; }
-.frame-strip img.sel { border-color: var(--violet); opacity: 1; box-shadow: 0 0 0 2px rgba(167,139,250,0.3); }
+.frame-strip img.sel { border-color: var(--violet); opacity: 1; }
 
-/* Tips / shortcuts */
 .tips {
   margin-top: 14px; padding: 12px; border-radius: 12px;
   background: var(--panel2); border: 1px solid var(--border);
@@ -306,16 +279,15 @@ canvas { display: block; width: 100%; background: #05080d; }
 .kbd {
   display: inline-block; padding: 1px 6px; border-radius: 5px;
   background: rgba(255,255,255,0.08); border: 1px solid var(--border);
-  font-size: 0.72rem; font-family: ui-monospace, monospace; color: var(--ink);
+  font-size: 0.72rem; font-family: ui-monospace, monospace;
 }
-[data-theme="light"] .kbd { background: rgba(0,0,0,0.05); }
-
 .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div class="grid-bg"></div>
 <div class="shell">
+
   <header>
     <div class="brand">
       <div class="logo">◈</div>
@@ -331,10 +303,11 @@ canvas { display: block; width: 100%; background: #05080d; }
   </header>
 
   <div class="layout">
-    <!-- LEFT: Settings + Video -->
+
+    <!-- LEFT -->
     <div class="col-left">
       <section class="card">
-        <h2><i>⚙</i> সেটিংস</h2>
+        <h2>⚙ সেটিংস</h2>
         <div class="field">
           <label>Gemini API Key</label>
           <input id="key" type="password" autocomplete="off" placeholder="AIza…">
@@ -358,17 +331,27 @@ canvas { display: block; width: 100%; background: #05080d; }
       </section>
 
       <section class="card" style="margin-top:14px">
-        <h2><i>🎬</i> ভিডিও</h2>
+        <h2>🎬 ভিডিও</h2>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnChoose">📁 ফাইল বাছুন</button>
+          <button class="btn btn-ghost hidden" id="btnChange">🔄 ভিডিও বদলান</button>
+        </div>
+
         <div class="drop" id="drop">
           <div class="big">📁</div>
-          <div><strong style="color:var(--cyan)">ফাইল বাছুন</strong> বা টেনে আনুন</div>
-          <div style="font-size:0.75rem;margin-top:5px">১০–১৫ সেকেন্ড · সামনে তাকিয়ে</div>
+          <div><strong style="color:var(--cyan)">এখানে টেনে আনুন</strong></div>
+          <div style="font-size:0.75rem;margin-top:5px">অথবা উপরের বাটনে ক্লিক করুন</div>
         </div>
-        <input id="file" type="file" accept="video/*" hidden>
+
+        <input id="file" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" hidden>
+
         <div class="video-box" id="vwrap">
           <video id="src" controls playsinline muted></video>
         </div>
+
         <button class="btn btn-main" id="go" disabled>✦ বিশ্লেষণ শুরু করুন</button>
+
         <div class="prog" id="prog">
           <div class="bar"><div class="fill" id="pfill"></div></div>
           <div class="prog-txt" id="ptext">প্রস্তুত…</div>
@@ -377,16 +360,19 @@ canvas { display: block; width: 100%; background: #05080d; }
 
       <div class="tips">
         <strong>কীবোর্ড শর্টকাট</strong><br>
-        <span class="kbd">A</span> বামে · <span class="kbd">D</span> ডানে ·
-        <span class="kbd">S</span> হাসি · <span class="kbd">B</span> পলক ·
-        <span class="kbd">R</span> রিপ্লে অল
+        <span class="kbd">A</span> বামে ·
+        <span class="kbd">D</span> ডানে ·
+        <span class="kbd">S</span> হাসি ·
+        <span class="kbd">B</span> পলক ·
+        <span class="kbd">R</span> রিপ্লে ·
+        <span class="kbd">N</span> নিউট্রাল
       </div>
     </div>
 
-    <!-- CENTER: Avatar -->
+    <!-- CENTER -->
     <div class="col-avatar">
       <section class="card avatar-card">
-        <h2><i>👤</i> লাইভ অ্যাভাটার</h2>
+        <h2>👤 লাইভ অ্যাভাটার</h2>
         <div class="canvas-shell">
           <canvas id="cv" width="512" height="512"></canvas>
           <div class="badge" id="badge">নিউট্রাল</div>
@@ -416,44 +402,42 @@ canvas { display: block; width: 100%; background: #05080d; }
           <button class="btn btn-ghost" id="btnNeutral" disabled>নিউট্রাল</button>
         </div>
 
-        <div id="status" class="status info" role="status">ভিডিও আপলোড করে বিশ্লেষণ শুরু করুন</div>
+        <div id="status" class="status info">ভিডিও আপলোড করে বিশ্লেষণ শুরু করুন</div>
       </section>
     </div>
 
-    <!-- RIGHT: Stats + Timeline -->
+    <!-- RIGHT -->
     <div class="col-stats">
       <section class="card">
-        <h2><i>📊</i> অ্যানালাইসিস</h2>
-        <div class="stat-grid" id="stats">
+        <h2>📊 অ্যানালাইসিস</h2>
+        <div class="stat-grid">
           <div class="stat"><div class="v" id="sFrames">—</div><div class="k">ফ্রেম</div></div>
           <div class="stat"><div class="v" id="sYaw">—</div><div class="k">Yaw রেঞ্জ</div></div>
           <div class="stat"><div class="v" id="sSmile">—</div><div class="k">ম্যাক্স হাসি</div></div>
           <div class="stat"><div class="v" id="sEye">—</div><div class="k">মিন আই</div></div>
         </div>
 
-        <div class="timeline-wrap">
-          <div class="tl-label">Yaw · Smile টাইমলাইন</div>
-          <div class="tl-track">
-            <canvas id="tl" width="600" height="128"></canvas>
-          </div>
+        <div class="tl-label">Yaw · Smile টাইমলাইন</div>
+        <div class="tl-track">
+          <canvas id="tl" width="600" height="128"></canvas>
         </div>
-
         <div class="frame-strip" id="strip"></div>
       </section>
 
       <section class="card" style="margin-top:14px">
-        <h2><i>✦</i> গাইড</h2>
+        <h2>✦ গাইড</h2>
         <div style="font-size:0.8rem;color:var(--muted);line-height:1.55">
           <ol style="margin-left:16px">
             <li>সামনে তাকিয়ে সোজা বসুন</li>
             <li>ধীরে বামে → ডানে মাথা ঘোরান</li>
-            <li>একবার চোখ বন্ধ করে ≈১সেকেন্ড</li>
-            <li>শেষে ২সেকেন্ড পরিষ্কার হাসি</li>
+            <li>একবার চোখ বন্ধ করে ≈১ সেকেন্ড</li>
+            <li>শেষে ২ সেকেন্ড পরিষ্কার হাসি</li>
           </ol>
           <p style="margin-top:10px">বিশ্লেষণ শেষে ফ্রেম স্ট্রিপে ক্লিক করে যেকোনো ফ্রেম দেখতে পারবেন।</p>
         </div>
       </section>
     </div>
+
   </div>
 </div>
 
@@ -480,16 +464,22 @@ const setProg = (pct, text) => {
   $('pfill').style.width = Math.min(100, pct) + '%';
   if (text) $('ptext').textContent = text;
 };
-const hideProg = () => { $('prog').classList.remove('show'); $('pfill').style.width = '0%'; };
+const hideProg = () => {
+  $('prog').classList.remove('show');
+  $('pfill').style.width = '0%';
+};
 const num = (x, d) => (typeof x === 'number' && isFinite(x)) ? x : d;
 const dist = (a, b) => Math.abs(a.yaw - b.yaw) + Math.abs(a.pitch - b.pitch);
 const hint = e => /Failed to fetch|NetworkError|Load failed/i.test(e.message)
-  ? ' — নেটওয়ার্ক/Key চেক করুন।' : '';
+  ? ' — নেটওয়ার্ক বা API Key চেক করুন।' : '';
 const loadImg = src => new Promise((ok, bad) => {
-  const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src;
+  const im = new Image();
+  im.onload = () => ok(im);
+  im.onerror = bad;
+  im.src = src;
 });
 
-/* Theme */
+/* ===== Theme ===== */
 const themeBtn = $('btnTheme');
 const savedTheme = localStorage.getItem('as-ultra-theme');
 if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -502,7 +492,7 @@ themeBtn.onclick = () => {
   if (F.length) drawTimeline();
 };
 
-/* Speed & Intensity */
+/* ===== Speed & Intensity ===== */
 $('speed').oninput = e => {
   fps = +e.target.value;
   $('speedVal').textContent = fps + ' fps';
@@ -512,26 +502,71 @@ $('smileInt').oninput = e => {
   $('smileVal').textContent = e.target.value + '%';
 };
 
-/* File */
-const drop = $('drop'), fileInput = $('file');
-drop.onclick = () => fileInput.click();
+/* ===== File Upload (Robust) ===== */
+const drop = $('drop');
+const fileInput = $('file');
+const btnChoose = $('btnChoose');
+const btnChange = $('btnChange');
+
+function openFilePicker() {
+  fileInput.value = '';
+  fileInput.click();
+}
+
+btnChoose.onclick = openFilePicker;
+btnChange.onclick = openFilePicker;
+drop.onclick = openFilePicker;
+
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = e => {
-  e.preventDefault(); drop.classList.remove('over');
-  if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  e.preventDefault();
+  drop.classList.remove('over');
+  const f = e.dataTransfer.files[0];
+  if (f) handleFile(f);
 };
-fileInput.onchange = e => { if (e.target.files[0]) handleFile(e.target.files[0]); };
+
+fileInput.onchange = e => {
+  const f = e.target.files[0];
+  if (f) handleFile(f);
+};
 
 function handleFile(f) {
-  vid.src = URL.createObjectURL(f);
-  $('vwrap').style.display = 'block';
-  drop.classList.add('hidden');
-  $('go').disabled = false;
-  say('ভিডিও লোড হচ্ছে…');
-  vid.onloadedmetadata = () => say('ভিডিও প্রস্তুত। বিশ্লেষণ শুরু করুন।', 'ok');
+  if (!f.type.startsWith('video/') && !/\.(mp4|webm|mov|mkv)$/i.test(f.name)) {
+    say('এই ফাইলটি ভিডিও নয়। MP4 বা WebM দিন।', 'err');
+    return;
+  }
+
+  if (vid.src && vid.src.startsWith('blob:')) {
+    URL.revokeObjectURL(vid.src);
+  }
+
+  try {
+    const url = URL.createObjectURL(f);
+    vid.src = url;
+
+    $('vwrap').style.display = 'block';
+    drop.classList.add('hidden');
+    btnChoose.classList.add('hidden');
+    btnChange.classList.remove('hidden');
+
+    $('go').disabled = true;
+    say('ভিডিও লোড হচ্ছে…');
+
+    vid.onloadedmetadata = () => {
+      $('go').disabled = false;
+      say(`ভিডিও প্রস্তুত (${vid.duration.toFixed(1)} সেকেন্ড)। এবার বিশ্লেষণ করুন।`, 'ok');
+    };
+    vid.onerror = () => {
+      say('ভিডিও লোড করা যায়নি। অন্য ফরম্যাট (MP4) চেষ্টা করুন।', 'err');
+      $('go').disabled = true;
+    };
+  } catch (err) {
+    say('ফাইল ওপেন করা যায়নি: ' + err.message, 'err');
+  }
 }
 
+/* ===== Helpers ===== */
 function metaReady() {
   return new Promise((ok, bad) => {
     if (vid.readyState >= 1 && vid.videoWidth) return ok();
@@ -590,8 +625,8 @@ async function askGemini(key, model, list) {
   );
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + r.status));
-  const cand = data.candidates?.[0];
-  const text = (cand?.content?.parts || []).map(p => p.text || '').join('').trim();
+  const cand = data.candidates && data.candidates[0];
+  const text = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('').trim();
   if (!text) throw new Error('মডেল কোনো উত্তর দেয়নি');
   try {
     return JSON.parse(text.replace(/^```(json)?/i, '').replace(/```$/, '').trim());
@@ -617,10 +652,10 @@ function stopAnim() {
   document.querySelectorAll('.expr').forEach(b => b.classList.remove('active'));
 }
 
-function run(seq, endImg = N?.img, label = 'নিউট্রাল', btnId = null) {
+function run(seq, endImg = N && N.img, label = 'নিউট্রাল', btnId = null) {
   stopAnim();
   $('badge').textContent = label;
-  if (btnId) $(btnId)?.classList.add('active');
+  if (btnId) $(btnId) && $(btnId).classList.add('active');
   let i = 0;
   anim = setInterval(() => {
     if (i < seq.length) return draw(seq[i++]);
@@ -636,7 +671,7 @@ function updateStats() {
   const smiles = F.map(f => f.smile);
   const eyes = F.map(f => f.eye);
   $('sFrames').textContent = F.length;
-  \( ('sYaw').textContent = ` \){Math.min(...yaws).toFixed(0)}°…${Math.max(...yaws).toFixed(0)}°`;
+  $('sYaw').textContent = Math.min(...yaws).toFixed(0) + '°…' + Math.max(...yaws).toFixed(0) + '°';
   $('sSmile').textContent = Math.max(...smiles).toFixed(2);
   $('sEye').textContent = Math.min(...eyes).toFixed(2);
 }
@@ -657,13 +692,13 @@ function drawTimeline() {
   const yawColor = isLight ? '#0d9488' : '#2ee6d6';
   const smileColor = isLight ? '#db2777' : '#f472b6';
 
-  // grid
   tx.strokeStyle = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
   tx.beginPath();
-  tx.moveTo(0, h / 2); tx.lineTo(w, h / 2); tx.stroke();
+  tx.moveTo(0, h / 2);
+  tx.lineTo(w, h / 2);
+  tx.stroke();
 
   const yawMax = Math.max(25, ...F.map(f => Math.abs(f.yaw)));
-  // yaw line
   tx.beginPath();
   tx.strokeStyle = yawColor;
   tx.lineWidth = 1.8;
@@ -674,7 +709,6 @@ function drawTimeline() {
   });
   tx.stroke();
 
-  // smile area
   tx.beginPath();
   tx.fillStyle = smileColor + '33';
   tx.moveTo(0, h);
@@ -696,39 +730,44 @@ function showStrip() {
     if (i % step && i !== F.length - 1) return;
     const img = document.createElement('img');
     img.src = f.img.src;
-    img.className = 'frame-thumb' + (f === N ? ' neu' : '');
-    img.title = `#${i}  yaw ${f.yaw.toFixed(0)}°  smile ${f.smile.toFixed(2)}  eye ${f.eye.toFixed(2)}`;
+    img.className = (f === N ? 'neu' : '');
+    img.title = '#' + i + '  yaw ' + f.yaw.toFixed(0) + '°  smile ' + f.smile.toFixed(2);
     img.onclick = () => {
       stopAnim();
       draw({ a: f.img });
-      $('badge').textContent = `ফ্রেম ${i}`;
+      $('badge').textContent = 'ফ্রেম ' + i;
       strip.querySelectorAll('img').forEach(x => x.classList.remove('sel'));
       img.classList.add('sel');
-      $('liveMeta').innerHTML = `
-        <span class="chip">yaw ${f.yaw.toFixed(1)}°</span>
-        <span class="chip">pitch ${f.pitch.toFixed(1)}°</span>
-        <span class="chip">eye ${f.eye.toFixed(2)}</span>
-        <span class="chip">smile ${f.smile.toFixed(2)}</span>`;
+      $('liveMeta').innerHTML =
+        '<span class="chip">yaw ' + f.yaw.toFixed(1) + '°</span>' +
+        '<span class="chip">pitch ' + f.pitch.toFixed(1) + '°</span>' +
+        '<span class="chip">eye ' + f.eye.toFixed(2) + '</span>' +
+        '<span class="chip">smile ' + f.smile.toFixed(2) + '</span>';
     };
     strip.appendChild(img);
   });
 }
 
+/* ===== Analyze ===== */
 $('go').onclick = async () => {
   const key = $('key').value.trim();
   if (!key) return say('API key বসান।', 'err');
   if (!vid.src) return say('ভিডিও বাছুন।', 'err');
+
   const n = Math.min(120, Math.max(24, parseInt($('count').value, 10) || 72));
   const model = $('model').value;
+
   $('go').disabled = true;
   ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => $(id).disabled = true);
   stopAnim();
   $('strip').innerHTML = '';
+
   try {
     const list = await sampleFrames(n);
     setProg(48, 'Gemini বিশ্লেষণ…');
     const res = await askGemini(key, model, list);
     setProg(78, 'ফ্রেম প্রসেসিং…');
+
     const arr = Array.isArray(res) ? res : (res.frames || []);
     const by = new Map(arr.map(r => [Number(r.index), r]));
     F = [];
@@ -742,19 +781,23 @@ $('go').onclick = async () => {
         smile: num(p.smile, 0)
       });
     }
+
     cv.width = 512;
     cv.height = Math.round(512 * F[0].img.height / F[0].img.width);
+
     N = F.filter(f => f.eye >= 0.7 && f.smile <= 0.22)
          .sort((a, b) => (Math.abs(a.yaw) + Math.abs(a.pitch)) - (Math.abs(b.yaw) + Math.abs(b.pitch)))[0] || F[0];
+
     draw({ a: N.img });
     updateStats();
     drawTimeline();
     showStrip();
+
     ['left','right','blink','smile','btnReplay','btnNeutral','btnExport'].forEach(id => $(id).disabled = false);
     setProg(100, 'সম্পন্ন');
     setTimeout(hideProg, 800);
     say('প্রস্তুত! এক্সপ্রেশন বাটন বা কীবোর্ড ব্যবহার করুন।', 'ok');
-    $('liveMeta').innerHTML = `<span class="chip">নিউট্রাল লকড</span>`;
+    $('liveMeta').innerHTML = '<span class="chip">নিউট্রাল লকড</span>';
   } catch (err) {
     hideProg();
     say('ত্রুটি: ' + err.message + hint(err), 'err');
@@ -763,6 +806,7 @@ $('go').onclick = async () => {
   }
 };
 
+/* ===== Expressions ===== */
 function sweep(side) {
   const v = F.filter(f => f.eye >= 0.55 && f.smile < 0.4);
   const c = N.yaw;
@@ -771,7 +815,7 @@ function sweep(side) {
   list.sort((a, b) => (side < 0 ? b.yaw - a.yaw : a.yaw - b.yaw));
   const step = Math.max(1, Math.ceil(list.length / 14));
   const out = list.filter((_, i) => i % step === 0);
-  if (out.at(-1) !== list.at(-1)) out.push(list.at(-1));
+  if (out[out.length - 1] !== list[list.length - 1]) out.push(list[list.length - 1]);
   return out.concat(out.slice(0, -1).reverse()).map(f => ({ a: f.img }));
 }
 
@@ -813,15 +857,18 @@ $('btnNeutral').onclick = () => {
   if (N) draw({ a: N.img });
   $('badge').textContent = 'নিউট্রাল';
 };
+
 $('btnReplay').onclick = async () => {
   if (!F.length) return;
-  const acts = [
-    () => new Promise(r => { const s = sweep(-1); if (s) { run(s, N.img, 'বামে'); setTimeout(r, s.length * (1000/fps) + 200); } else r(); }),
-    () => new Promise(r => { const s = sweep(1); if (s) { run(s, N.img, 'ডানে'); setTimeout(r, s.length * (1000/fps) + 200); } else r(); }),
-    () => new Promise(r => { $('blink').click(); setTimeout(r, 900); }),
-    () => new Promise(r => { $('smile').click(); setTimeout(r, 1800); })
-  ];
-  for (const a of acts) await a();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const play = (fn) => new Promise(r => {
+    fn();
+    setTimeout(r, 1600);
+  });
+  await play(() => $('left').click());
+  await play(() => $('right').click());
+  await play(() => $('blink').click());
+  await play(() => $('smile').click());
   say('সব এক্সপ্রেশন রিপ্লে শেষ।', 'ok');
 };
 
@@ -836,7 +883,7 @@ $('btnExport').onclick = () => {
 
 /* Keyboard */
 window.addEventListener('keydown', e => {
-  if (e.target.matches('input,select,textarea')) return;
+  if (e.target.matches('input, select, textarea')) return;
   const k = e.key.toLowerCase();
   if (k === 'a') $('left').click();
   if (k === 'd') $('right').click();

@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn" data-theme="dark">
 <head>
@@ -111,6 +112,7 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
       <label for="cnt">প্রতি ক্লিপে ফ্রেম</label>
       <select id="cnt"><option>24</option><option selected>40</option><option>60</option></select>
       <button class="pri" id="anaBtn" style="width:100%;margin-top:10px">✦ বিশ্লেষণ শুরু করুন</button>
+      <button id="testBtn" style="width:100%;margin-top:8px">⚡ সংযোগ পরীক্ষা</button>
       <div class="bar"><i id="barFill"></i></div>
       <div class="note" id="info">ক্লিপ: 0/0 · ফ্রেম: 0</div>
     </div>
@@ -119,6 +121,7 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
       <div class="blk"><div class="bt">মাথা ঘোরানো (১–৩টি)</div><div class="drop" data-role="pose">ভিডিও যোগ করুন</div><div id="l-pose"></div></div>
       <div class="blk"><div class="bt">পলক (১টি)</div><div class="drop" data-role="blink">পলকের ক্লিপ যোগ করুন</div><div id="l-blink"></div></div>
       <div class="blk"><div class="bt">হাসি (১টি)</div><div class="drop" data-role="smile">হাসির ক্লিপ যোগ করুন</div><div id="l-smile"></div></div>
+      <video id="scan" playsinline muted style="display:none;width:100%;max-height:180px;border-radius:12px;background:#000;margin-top:8px"></video>
       <input type="file" id="fi" accept="video/*" multiple hidden>
     </div>
     <div class="card">
@@ -137,10 +140,8 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
 'use strict';
 const $ = id => document.getElementById(id);
 const cv = $('cv'), cx = cv.getContext('2d'), tl = $('tl'), tx = tl.getContext('2d'), wc = $('wc');
-const av = document.createElement('video');
+const av = $('scan');
 av.muted = true; av.playsInline = true; av.preload = 'auto';
-av.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
-document.body.appendChild(av);
 const ROLE = { pose: { max: 3, name: 'মাথা ঘোরানো' }, blink: { max: 1, name: 'পলক' }, smile: { max: 1, name: 'হাসি' } };
 const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22';
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
@@ -258,29 +259,35 @@ function loadMeta(el) {
     if (el.readyState >= 1 && el.videoWidth) return ok();
     const tm = setTimeout(() => bad(new Error('ভিডিও লোড হতে বেশি সময় লাগছে')), 12000);
     el.onloadedmetadata = () => { clearTimeout(tm); ok(); };
-    el.onerror = () => { clearTimeout(tm); bad(new Error('ভিডিও ডিকোড করা যায়নি (ফরম্যাট/কোডেক)')); };
+    el.onerror = () => { clearTimeout(tm); const code = el.error ? el.error.code : 0, why = ({ 2: 'নেটওয়ার্ক সমস্যা', 3: 'ডিকোড করা যায়নি', 4: 'এই ফরম্যাট চলে না' })[code] || 'অজানা কারণ'; bad(new Error('ভিডিও চলছে না (' + why + ', কোড ' + code + ')। ফোনের ক্যামেরায় H.264 (Most compatible) ফরম্যাটে আবার তুলুন')); };
   });
 }
-async function askGemini(key, model, shots) {
+async function askGemini(key, model, shots, label) {
   const parts = [{ text: PROMPT }];
   shots.forEach(s => { parts.push({ text: 'Frame ' + s.i + ':' }); parts.push({ inline_data: { mime_type: 'image/jpeg', data: s.dataUrl.split(',')[1] } }); });
   const body = JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } });
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  const waits = [4000, 10000, 20000];
   for (let a = 0; a < 4; a++) {
     if (run.cancel) throw new Error('বাতিল');
-    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 150000);
+    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 60000), t0 = Date.now();
     run.ctrl = ctrl;
+    const tick = setInterval(() => say(label + ' · উত্তরের অপেক্ষা: ' + Math.round((Date.now() - t0) / 1000) + ' সেকেন্ড' + (a ? ' (পুনঃচেষ্টা ' + a + '/3)' : '')), 1000);
     let r;
     try {
       r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body, signal: ctrl.signal });
     } catch (e) {
-      clearTimeout(tm);
+      clearTimeout(tm); clearInterval(tick);
       if (run.cancel) throw new Error('বাতিল');
-      if (a < 3) { await sleep(3000 * (a + 1)); continue; }
-      throw new Error('Gemini-তে কল যায়নি বা সময় শেষ (ইন্টারনেট বা key দেখুন)');
+      if (a < 3) { say(label + ' · উত্তর আসেনি, আবার চেষ্টা হচ্ছে…', 'err'); await sleep(waits[a]); continue; }
+      throw new Error('Gemini-র উত্তর আসেনি (সংযোগ বা সময় শেষ)');
     }
-    clearTimeout(tm);
-    if ([429, 500, 502, 503, 504].includes(r.status) && a < 3) { await sleep(4000 * (a + 1)); continue; }
+    clearTimeout(tm); clearInterval(tick);
+    if ([429, 500, 502, 503, 504].includes(r.status)) {
+      if (a < 3) { say(label + ' · সার্ভার ব্যস্ত (' + r.status + '), ' + waits[a] / 1000 + ' সেকেন্ড পরে আবার…', 'err'); await sleep(waits[a]); continue; }
+      if (model !== 'gemini-2.5-flash') { log('↪ ' + label + ': ' + model + ' ব্যস্ত, gemini-2.5-flash দিয়ে চেষ্টা'); return askGemini(key, 'gemini-2.5-flash', shots, label + ' (বিকল্প মডেল)'); }
+      const bz = new Error('সার্ভার এখন ব্যস্ত (' + r.status + '), কিছুক্ষণ পরে আবার চেষ্টা করুন'); bz.busy = true; throw bz;
+    }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
     const cand = d.candidates && d.candidates[0];
@@ -293,6 +300,7 @@ async function askGemini(key, model, shots) {
 }
 async function analyzeClip(c, key, model, n) {
   const prog = p => { c.pct = Math.round(p); progressAll(); renderClips(); };
+  av.style.display = 'block';
   av.src = c.url;
   await loadMeta(av);
   const dur = av.duration;
@@ -303,17 +311,26 @@ async function analyzeClip(c, key, model, n) {
   let miss = 0;
   for (let i = 0; i < n; i++) {
     if (run.cancel) throw new Error('বাতিল');
-    prog(60 * i / n);
+    prog(40 * i / n);
     if (!(await seekT(av, dur * (i + 0.5) / n, 3000))) miss++;
     if (miss > n * 0.3) throw new Error('ভিডিওর অনেক অংশ ব্রাউজার ধরতে পারছে না (কোডেক/ফাইল সমস্যা)');
     g.drawImage(av, 0, 0, cn.width, cn.height);
     shots.push({ i, dataUrl: cn.toDataURL('image/jpeg', 0.6) });
   }
-  prog(65);
-  const res = await askGemini(key, model, shots);
-  prog(90);
-  const arr = Array.isArray(res) ? res : (res.frames || []);
-  const by = new Map(arr.map(r => [Number(r.i), r]));
+  const CH = 10, got = [], nParts = Math.ceil(shots.length / CH);
+  let bad = 0;
+  for (let s = 0; s < shots.length; s += CH) {
+    const no = s / CH + 1;
+    try {
+      const res = await askGemini(key, model, shots.slice(s, s + CH), c.name + ' · অংশ ' + no + '/' + nParts);
+      got.push(...(Array.isArray(res) ? res : ((res && res.frames) || [])));
+    } catch (e) {
+      if (run.cancel) throw e;
+      bad++; log('✗ ' + c.name + ' অংশ ' + no + ': ' + e.message); if (e.busy) break;
+    }
+    prog(40 + 50 * Math.min(s + CH, shots.length) / shots.length);
+  }
+  const by = new Map(got.map(r => [Number(r.i), r]));
   const out = [];
   for (const s of shots) {
     const p = by.get(s.i);
@@ -324,7 +341,7 @@ async function analyzeClip(c, key, model, n) {
       eye: clamp(fv(p.eye, 1), 0, 1), smile: clamp(fv(p.smile, 0), 0, 1), mouth: clamp(fv(p.mouth, 0), 0, 1)
     });
   }
-  if (!out.length) throw new Error('মডেল কোনো ফ্রেমের ফল দেয়নি');
+  if (!out.length) throw new Error('কোনো অংশ থেকেই ফল আসেনি (' + bad + 'টি অংশ ব্যর্থ)');
   prog(100);
   return out;
 }
@@ -357,6 +374,7 @@ async function startAnalysis() {
     }
     rebuildPool(); renderClips(); progressAll();
   }
+  av.style.display = 'none';
   const cancelled = run.cancel;
   run = null;
   $('barFill').style.width = '0%';
@@ -371,6 +389,26 @@ function cancelRun() {
   if (run.ctrl) run.ctrl.abort();
   say('বাতিল করা হচ্ছে…', 'err');
 }
+$('testBtn').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) return say('আগে API key দিন।', 'err');
+  const cn = document.createElement('canvas'); cn.width = 64; cn.height = 64;
+  const g = cn.getContext('2d'); g.fillStyle = '#888'; g.fillRect(0, 0, 64, 64);
+  const t0 = Date.now(), ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 30000);
+  say('সংযোগ পরীক্ষা হচ্ছে…');
+  try {
+    const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with JSON {"ok":true} only.' }, { inline_data: { mime_type: 'image/jpeg', data: cn.toDataURL('image/jpeg', 0.5).split(',')[1] } }] }], generationConfig: { responseMimeType: 'application/json' } });
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent($('model').value) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body, signal: ctrl.signal });
+    clearTimeout(tm);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((d.error && d.error.message) || 'HTTP ' + r.status);
+    say('সংযোগ ঠিক আছে। উত্তর এসেছে ' + ((Date.now() - t0) / 1000).toFixed(1) + ' সেকেন্ডে।', 'ok');
+  } catch (e) {
+    clearTimeout(tm);
+    const sec = Math.round((Date.now() - t0) / 1000);
+    say('সংযোগ পরীক্ষা ব্যর্থ (' + sec + ' সেকেন্ড): ' + (e.name === 'AbortError' ? '৩০ সেকেন্ডে উত্তর আসেনি' : e.message), 'err');
+  }
+};
 $('anaBtn').onclick = () => (run ? cancelRun() : startAnalysis());
 
 /* pool: head clips give the pose, blink and smile clips give their own actions */

@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="bn" data-theme="dark">
 <head>
@@ -104,6 +103,8 @@ kbd{padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7r
   <aside>
     <div class="card">
       <h2>AI সেটিংস</h2>
+      <label for="method">বিশ্লেষণ পদ্ধতি</label>
+      <select id="method"><option value="local" selected>ফ্রি — ব্রাউজারে (কী লাগে না)</option><option value="gemini">Gemini API (কী দরকার)</option></select>
       <label for="key">Gemini API key</label>
       <input id="key" type="password" autocomplete="off" placeholder="AIza…">
       <label class="chk"><input type="checkbox" id="remember"> এই ব্রাউজারে key মনে রাখুন</label>
@@ -298,6 +299,90 @@ async function askGemini(key, model, shots, label) {
   }
   throw new Error('বারবার চেষ্টার পরও উত্তর আসেনি');
 }
+let FL = null;
+function playCapture(el, dur, n, cn, report, onGrab) {
+  return new Promise((ok, bad) => {
+    const g = cn.getContext('2d'), shots = [], targets = Array.from({ length: n }, (_, i) => dur * (i + 0.5) / n);
+    const rvfc = typeof el.requestVideoFrameCallback === 'function';
+    let last = Date.now(), done = false, watch = 0;
+    const take = () => {
+      const i = shots.length;
+      g.drawImage(el, 0, 0, cn.width, cn.height);
+      if (onGrab) onGrab(cn, i);
+      shots.push({ i, dataUrl: cn.toDataURL('image/jpeg', 0.7) });
+      last = Date.now();
+      report(shots.length / n);
+    };
+    const finish = err => {
+      if (done) return;
+      done = true; clearInterval(watch); el.onended = null; el.pause();
+      if (err) return bad(err);
+      while (shots.length < n) take();
+      ok(shots);
+    };
+    const loop = () => {
+      if (done) return;
+      if (run && run.cancel) return finish(new Error('বাতিল'));
+      while (shots.length < n && el.currentTime >= targets[shots.length] - 0.01) take();
+      if (shots.length >= n) return finish();
+      if (rvfc) el.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
+    };
+    el.onended = () => finish();
+    watch = setInterval(() => {
+      if (Date.now() - last > 8000) finish(new Error('ভিডিও চলছে না বা খুব ধীর (ডিকোড সমস্যা)। ফোনের ক্যামেরায় H.264 (Most compatible) ফরম্যাটে আবার তুলুন'));
+    }, 1000);
+    el.muted = true;
+    el.playbackRate = 2;
+    el.play().then(() => { if (rvfc) el.requestVideoFrameCallback(loop); else requestAnimationFrame(loop); }).catch(e => finish(e));
+  });
+}
+async function getLocal(say2) {
+  if (FL) return FL;
+  say2('ফ্রি বিশ্লেষক লোড হচ্ছে (প্রথমবার একটু সময় লাগে)…');
+  const vis = await import(VISION + '/+esm');
+  const fs = await vis.FilesetResolver.forVisionTasks(VISION + '/wasm');
+  const base = { runningMode: 'IMAGE', numFaces: 1, outputFaceBlendshapes: true };
+  try { FL = await vis.FaceLandmarker.createFromOptions(fs, { ...base, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' } }); }
+  catch (_) { FL = await vis.FaceLandmarker.createFromOptions(fs, { ...base, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'CPU' } }); }
+  return FL;
+}
+async function analyzeLocal(c, n) {
+  const prog = p => { c.pct = Math.round(p); progressAll(); renderClips(); };
+  const det = await getLocal(say);
+  av.style.display = 'block';
+  av.src = c.url;
+  await loadMeta(av);
+  const dur = av.duration;
+  if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি');
+  const k = Math.min(1, 480 / av.videoWidth), cn = document.createElement('canvas');
+  cn.width = Math.round(av.videoWidth * k); cn.height = Math.round(av.videoHeight * k);
+  const found = new Map();
+  const shots = await playCapture(av, dur, n, cn, p => prog(90 * p), (cvs, i) => {
+    try {
+      const res = det.detect(cvs), L = res.faceLandmarks && res.faceLandmarks[0];
+      if (!L) return;
+      const cats = (res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories) || [];
+      const sc = nm => { const q = cats.find(x => x.categoryName === nm); return q ? q.score : 0; };
+      const midX = (L[33].x + L[263].x) / 2, eyeW = Math.abs(L[263].x - L[33].x) || 0.01;
+      const faceH = Math.abs(L[152].y - L[10].y) || 0.01;
+      found.set(i, {
+        yaw: clamp(Math.asin(clamp(2 * (L[1].x - midX) / eyeW, -1, 1)) * 57.2958, -45, 45),
+        pitch: clamp(((L[1].y - L[10].y) / faceH - 0.5) * 90, -30, 30),
+        eye: clamp(1 - Math.max(sc('eyeBlinkLeft'), sc('eyeBlinkRight')), 0, 1),
+        smile: clamp((sc('mouthSmileLeft') + sc('mouthSmileRight')) / 2, 0, 1),
+        mouth: clamp(sc('jawOpen'), 0, 1)
+      });
+    } catch (_) { /* skip a frame the detector cannot read */ }
+  });
+  const out = [];
+  for (const s of shots) {
+    const f = found.get(s.i);
+    if (f) out.push({ src: c.id, img: await loadImg(s.dataUrl), dataUrl: s.dataUrl, ...f });
+  }
+  if (!out.length) throw new Error('কোনো ফ্রেমে মুখ শনাক্ত হয়নি। আলো ভালো করুন বা মুখ ক্যামেরার কাছে রাখুন।');
+  prog(100);
+  return out;
+}
 async function analyzeClip(c, key, model, n) {
   const prog = p => { c.pct = Math.round(p); progressAll(); renderClips(); };
   av.style.display = 'block';
@@ -307,16 +392,7 @@ async function analyzeClip(c, key, model, n) {
   if (!isFinite(dur) || dur <= 0) throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি');
   const k = Math.min(1, 320 / av.videoWidth), cn = document.createElement('canvas');
   cn.width = Math.round(av.videoWidth * k); cn.height = Math.round(av.videoHeight * k);
-  const g = cn.getContext('2d'), shots = [];
-  let miss = 0;
-  for (let i = 0; i < n; i++) {
-    if (run.cancel) throw new Error('বাতিল');
-    prog(40 * i / n);
-    if (!(await seekT(av, dur * (i + 0.5) / n, 3000))) miss++;
-    if (miss > n * 0.3) throw new Error('ভিডিওর অনেক অংশ ব্রাউজার ধরতে পারছে না (কোডেক/ফাইল সমস্যা)');
-    g.drawImage(av, 0, 0, cn.width, cn.height);
-    shots.push({ i, dataUrl: cn.toDataURL('image/jpeg', 0.6) });
-  }
+  const shots = await playCapture(av, dur, n, cn, p => prog(40 * p));
   const CH = 10, got = [], nParts = Math.ceil(shots.length / CH);
   let bad = 0;
   for (let s = 0; s < shots.length; s += CH) {
@@ -326,7 +402,8 @@ async function analyzeClip(c, key, model, n) {
       got.push(...(Array.isArray(res) ? res : ((res && res.frames) || [])));
     } catch (e) {
       if (run.cancel) throw e;
-      bad++; log('✗ ' + c.name + ' অংশ ' + no + ': ' + e.message); if (e.busy) break;
+      bad++; log('✗ ' + c.name + ' অংশ ' + no + ': ' + e.message);
+      if (e.busy) break;
     }
     prog(40 + 50 * Math.min(s + CH, shots.length) / shots.length);
   }
@@ -335,24 +412,21 @@ async function analyzeClip(c, key, model, n) {
   for (const s of shots) {
     const p = by.get(s.i);
     if (!p) continue;
-    out.push({
-      src: c.id, img: await loadImg(s.dataUrl), dataUrl: s.dataUrl,
-      yaw: clamp(fv(p.yaw, 0), -45, 45), pitch: clamp(fv(p.pitch, 0), -30, 30),
-      eye: clamp(fv(p.eye, 1), 0, 1), smile: clamp(fv(p.smile, 0), 0, 1), mouth: clamp(fv(p.mouth, 0), 0, 1)
-    });
+    out.push({ src: c.id, img: await loadImg(s.dataUrl), dataUrl: s.dataUrl, yaw: clamp(fv(p.yaw, 0), -45, 45), pitch: clamp(fv(p.pitch, 0), -30, 30), eye: clamp(fv(p.eye, 1), 0, 1), smile: clamp(fv(p.smile, 0), 0, 1), mouth: clamp(fv(p.mouth, 0), 0, 1) });
   }
   if (!out.length) throw new Error('কোনো অংশ থেকেই ফল আসেনি (' + bad + 'টি অংশ ব্যর্থ)');
   prog(100);
   return out;
 }
+
 function progressAll() {
   const all = clips.length || 1, done = clips.filter(c => c.status === 'done').length;
   const b = clips.find(c => c.status === 'busy');
   $('barFill').style.width = Math.round((done + (b ? b.pct / 100 : 0)) / all * 100) + '%';
 }
 async function startAnalysis() {
-  const key = $('key').value.trim();
-  if (!key) return say('আগে Gemini API key দিন।', 'err');
+  const method = $('method').value, key = $('key').value.trim();
+  if (method === 'gemini' && !key) return say('Gemini পদ্ধতিতে API key লাগে। অথবা "ফ্রি — ব্রাউজারে" বাছুন।', 'err');
   if (!clips.length) return say('আগে ভিডিও ক্লিপ যোগ করুন।', 'err');
   clips.forEach(c => { if (c.status === 'error') c.status = 'pending'; });
   if (!clips.some(c => c.status === 'pending')) return say('সব ক্লিপ আগেই তৈরি।', 'ok');
@@ -364,19 +438,21 @@ async function startAnalysis() {
     const c = clips.find(x => x.status === 'pending');
     if (!c) break;
     c.status = 'busy'; c.pct = 0; renderClips();
+    const nn = c.role === 'blink' ? Math.max(40, n) : n;
     try {
-      c.frames = await analyzeClip(c, key, model, c.role === 'blink' ? Math.max(40, n) : n);
+      c.frames = method === 'local' ? await analyzeLocal(c, nn) : await analyzeClip(c, key, model, nn);
       c.status = 'done'; okN++;
       log('✓ ' + c.name + ' — ' + c.frames.length + ' ফ্রেম');
     } catch (e) {
       if (run.cancel) c.status = 'pending';
       else { c.status = 'error'; c.err = e.message; errs.push(c.name + ': ' + e.message); log('✗ ' + c.name + ' — ' + e.message); }
     }
+    av.style.display = 'none';
     rebuildPool(); renderClips(); progressAll();
   }
-  av.style.display = 'none';
   const cancelled = run.cancel;
   run = null;
+  av.style.display = 'none';
   $('barFill').style.width = '0%';
   rebuildPool(); renderClips();
   if (cancelled) say('বিশ্লেষণ বাতিল হয়েছে। বাকি ক্লিপ আবার চালানো যাবে।', 'err');
